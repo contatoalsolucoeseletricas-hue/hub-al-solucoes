@@ -1,0 +1,53 @@
+{
+  "name": "AL Enterprise Multi-Completo",
+  "short_name": "AL Enterprise",
+  "description": "ERP Inviolável, Offline-First e Sem Mensalidades Abusivas - Cofre A1 Zero-Knowledge, MRP, NF-e, OR-Tools",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#05080e",
+  "theme_color": "#0f172a",
+  "orientation": "portrait-primary",
+  "scope": "/",
+  "lang": "pt-BR",
+  "dir": "ltr",
+  "categories": ["business", "finance", "productivity"],
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "PDV Rápido",
+      "short_name": "PDV",
+      "description": "Abrir PDV para venda rápida",
+      "url": "/pdv",
+      "icons": [{ "src": "/favicon.svg", "sizes": "192x192" }]
+    },
+    {
+      "name": "Cofre A1",
+      "short_name": "Cofre",
+      "description": "Gerenciar certificado digital no Cofre RAM",
+      "url": "/cofre",
+      "icons": [{ "src": "/favicon.svg", "sizes": "192x192" }]
+    },
+    {
+      "name": "Estoque",
+      "short_name": "Estoque",
+      "description": "Consultar estoque e curva ABC",
+      "url": "/estoque",
+      "icons": [{ "src": "/favicon.svg", "sizes": "192x192" }]
+    }
+  ],
+  "related_applications": [],
+  "prefer_related_applications": false,
+  "edge_side_panel": {
+    "preferred_width": 400
+  },
+  "launch_handler": {
+    "client_mode": "focus-existing"
+  }
+}

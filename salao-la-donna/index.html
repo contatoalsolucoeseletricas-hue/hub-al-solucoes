@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Salão La Donna — Cabelos e Unhas em Canoas/RS</title>
+<meta name="description" content="Cabelo e unhas com horário marcado em Canoas/RS. Atendimento direto no WhatsApp sem espera.">
+<style>
+  :root {
+    --bg: #0b0a0f; --panel: #14121b; --border: #2a2438; --text: #f8fafc;
+    --muted: #a1a1aa; --gold: #e2b887; --chrome: linear-gradient(135deg,#fef3c7,#d4a373 60%,#f8fafc);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: var(--bg); color: var(--text); font-family: system-ui, -apple-system, sans-serif; overflow-x: hidden; line-height: 1.5; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 20px 16px 64px; }
+  header { display: flex; justify-content: space-between; align-items: center; padding: 14px 0 24px; border-bottom: 1px solid var(--border); flex-wrap: wrap; gap: 10px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.1rem; }
+  .badge { font-size: .75rem; padding: 4px 10px; border: 1px solid var(--border); border-radius: 999px; color: var(--gold); background: #1a1523; }
+  h1 { font-size: clamp(1.65rem, 4.5vw, 2.45rem); line-height: 1.15; margin: 26px 0 12px; background: var(--chrome); -webkit-background-clip: text; color: transparent; }
+  .lead { color: var(--muted); max-width: 60ch; margin-bottom: 22px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; }
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 18px; transition: border-color 200ms cubic-bezier(0.23, 1, 0.32, 1), transform 200ms cubic-bezier(0.23, 1, 0.32, 1); }
+  .card h2 { font-size: 1.08rem; margin-bottom: 12px; }
+  .tabs { display: flex; gap: 8px; margin-bottom: 14px; }
+  .tab { flex: 1; padding: 9px 12px; border-radius: 10px; border: 1px solid var(--border); background: #0f0d15; color: var(--muted); cursor: pointer; font-weight: 600; transition: border-color 200ms cubic-bezier(0.23, 1, 0.32, 1), background-color 200ms cubic-bezier(0.23, 1, 0.32, 1), color 200ms cubic-bezier(0.23, 1, 0.32, 1); }
+  .tab.ativa { border-color: var(--gold); color: var(--text); background: #1f1929; }
+  .tab:active, .item:active, .hora:active, .btn:active { transform: scale(0.97); }
+  .lista { display: grid; gap: 8px; }
+  .item { display: flex; justify-content: space-between; align-items: center; padding: 11px 12px; border: 1px solid var(--border); border-radius: 10px; background: #100e17; cursor: pointer; transition: border-color 200ms cubic-bezier(0.23, 1, 0.32, 1), background-color 200ms cubic-bezier(0.23, 1, 0.32, 1); }
+  .item.sel { border-color: var(--gold); background: #211a2b; }
+  .item small { color: var(--muted); display: block; font-size: .78rem; }
+  .preco { color: var(--gold); font-weight: 700; font-size: .95rem; white-space: nowrap; }
+  label { display: block; font-size: .85rem; color: var(--muted); margin: 12px 0 5px; }
+  input { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); background: #0d0b12; color: var(--text); font-size: .95rem; }
+  .horas { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 8px; }
+  .hora { padding: 8px 4px; text-align: center; border: 1px solid var(--border); border-radius: 9px; background: #0f0d15; color: var(--text); cursor: pointer; font-size: .86rem; transition: border-color 200ms cubic-bezier(0.23, 1, 0.32, 1), background-color 200ms cubic-bezier(0.23, 1, 0.32, 1), color 200ms cubic-bezier(0.23, 1, 0.32, 1); }
+  .hora.sel { border-color: var(--gold); background: #261e30; color: var(--gold); font-weight: 700; }
+  .resumo { margin-top: 14px; padding: 12px; border-radius: 11px; border: 1px solid #382c47; background: #171322; font-size: .9rem; }
+  .btn { width: 100%; padding: 13px 16px; border: 0; border-radius: 12px; background: #16a34a; color: #fff; font-weight: 700; font-size: .95rem; cursor: pointer; margin-top: 14px; transition: background-color 200ms cubic-bezier(0.23, 1, 0.32, 1), transform 100ms cubic-bezier(0.23, 1, 0.32, 1); }
+  .btn:hover { background: #15803d; }
+  .aviso { margin-top: 10px; font-size: .83rem; color: #86efac; min-height: 20px; }
+  footer { margin-top: 30px; padding-top: 16px; border-top: 1px solid var(--border); font-size: .82rem; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+<script src="../al_clone_shield.js" defer></script>
+<script src="../assets/al_assistente_vendas.js" defer></script>
+</head>
+<body data-projeto="salao-la-donna" data-regras="0% maquiagem e 0% dia da noiva; somente cabelos e unhas">
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <defs><linearGradient id="ldChrome" x1="0" y1="0" x2="24" y2="24"><stop offset="0%" stop-color="#fef3c7"/><stop offset="100%" stop-color="#94a3b8"/></linearGradient></defs>
+        <path d="M13 2L4 14h7l-1 8 10-12h-7l0-8z" stroke="url(#ldChrome)" stroke-width="2" stroke-linejoin="round"/>
+      </svg>
+      <span>LA DONNA STUDIO · HAIR &amp; NAILS</span>
+    </div>
+    <span class="badge">Exclusivo Cabelos &amp; Unhas · Canoas/RS</span>
+  </header>
+
+  <h1>Cabelo tratado e unhas prontas sem esperar na fila.</h1>
+  <p class="lead">Atendimento dedicado em cabelos e manicure/pedicure em Canoas. Escolha o serviço, o dia e confirme o horário direto no WhatsApp.</p>
+
+  <div class="grid">
+    <div class="card">
+      <h2>1. Escolha os serviços</h2>
+      <div class="tabs">
+        <button type="button" class="tab ativa" data-cat="cabelo">Cabelos</button>
+        <button type="button" class="tab" data-cat="unhas">Unhas</button>
+      </div>
+      <div class="lista" id="listaServicos"></div>
+    </div>
+
+    <div class="card">
+      <h2>2. Data e horário</h2>
+      <label for="nomeCliente">Seu nome</label>
+      <input id="nomeCliente" type="text" placeholder="Ex.: Helena">
+
+      <label for="dataInput">Escolha o dia</label>
+      <input id="dataInput" type="date">
+
+      <label>Horário preferido</label>
+      <div class="horas" id="horasBox">
+        <button type="button" class="hora sel" data-h="09:00">09:00</button>
+        <button type="button" class="hora" data-h="10:30">10:30</button>
+        <button type="button" class="hora" data-h="14:00">14:00</button>
+        <button type="button" class="hora" data-h="16:30">16:30</button>
+      </div>
+
+      <label for="whatsSalon">WhatsApp do Salão (com DDD)</label>
+      <input id="whatsSalon" type="text" value="5551981350575">
+
+      <div class="resumo" id="resumoBox">Selecione ao menos 1 serviço de Cabelos ou Unhas.</div>
+      <button type="button" class="btn" id="btnAgendar">Confirmar horário direto no WhatsApp</button>
+      <div class="aviso" id="avisoBox"></div>
+    </div>
+  </div>
+
+  <footer>
+    <span>La Donna Studio · Hair &amp; Nails · Canoas/RS</span>
+    <span>Atendimento no dia conforme agenda · Cabelos e Unhas</span>
+  </footer>
+</div>
+
+<script>
+(function(){
+  // Catálogo estritamente Cabelos e Unhas (0% maquiagem / 0% noivas)
+  const CATALOGO = {
+    cabelo: [
+      { id: 'c1', nome: 'Escova Modelada + Lavagem', desc: 'Finalização com brilho e proteção térmica', valor: 75 },
+      { id: 'c2', nome: 'Hidratação Profunda + Escova', desc: 'Reposição de massa para fios ressecados', valor: 110 },
+      { id: 'c3', nome: 'Corte Feminino + Finalização', desc: 'Alinhamento de pontas e movimento natural', valor: 90 },
+      { id: 'c4', nome: 'Coloração / Retoque de Raiz', desc: 'Cobertura uniforme e tratamento pós-cor', valor: 150 }
+    ],
+    unhas: [
+      { id: 'u1', nome: 'Pé e Mão Clássico', desc: 'Cuticulagem limpa e esmaltação durável', valor: 65 },
+      { id: 'u2', nome: 'Esmaltação em Gel (Mãos)', desc: 'Secagem na cabine, brilho por 15+ dias', valor: 85 },
+      { id: 'u3', nome: 'Spa dos Pés + Pedicure', desc: 'Esfoliação, hidratação e unhas feitas', valor: 70 },
+      { id: 'u4', nome: 'Manutenção Fibra / Gel', desc: 'Nivelamento fino com acabamento natural', valor: 110 }
+    ]
+  };
+
+  let catAtiva = 'cabelo';
+  const selecionados = new Set(['c1', 'u1']);
+  let horaEscolhida = '09:00';
+
+  const dataInput = document.getElementById('dataInput');
+  const amanha = new Date(Date.now() + 86400000).toISOString().split('T')[0];
+  dataInput.value = amanha;
+
+  function todosItens() { return [...CATALOGO.cabelo, ...CATALOGO.unhas]; }
+
+  function renderLista() {
+    const box = document.getElementById('listaServicos');
+    box.innerHTML = '';
+    CATALOGO[catAtiva].forEach(it => {
+      const div = document.createElement('div');
+      div.className = 'item' + (selecionados.has(it.id) ? ' sel' : '');
+      div.innerHTML = `<div><strong>${it.nome}</strong><small>${it.desc}</small></div><span class="preco">R$ ${it.valor}</span>`;
+      div.addEventListener('click', () => {
+        if (selecionados.has(it.id)) selecionados.delete(it.id);
+        else selecionados.add(it.id);
+        renderLista();
+        atualizarResumo();
+      });
+      box.appendChild(div);
+    });
+  }
+
+  function atualizarResumo() {
+    const itens = todosItens().filter(x => selecionados.has(x.id));
+    const resumo = document.getElementById('resumoBox');
+    if (!itens.length) {
+      resumo.textContent = 'Selecione pelo menos 1 serviço de Cabelos ou Unhas.';
+      return null;
+    }
+    const total = itens.reduce((s, x) => s + x.valor, 0);
+    const nomes = itens.map(x => x.nome).join(' + ');
+    resumo.innerHTML = `<strong>Resumo:</strong> ${nomes}<br><span style="color:#e2b887;">Estimativa: R$ ${total},00 · ${dataInput.value} às ${horaEscolhida}</span>`;
+    return { itens, total };
+  }
+
+  document.querySelectorAll('.tab').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab').forEach(b => b.classList.remove('ativa'));
+      btn.classList.add('ativa');
+      catAtiva = btn.dataset.cat;
+      renderLista();
+    });
+  });
+
+  document.querySelectorAll('.hora').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.hora').forEach(b => b.classList.remove('sel'));
+      btn.classList.add('sel');
+      horaEscolhida = btn.dataset.h;
+      atualizarResumo();
+    });
+  });
+
+  dataInput.addEventListener('change', atualizarResumo);
+
+  document.getElementById('btnAgendar').addEventListener('click', () => {
+    const dados = atualizarResumo();
+    const aviso = document.getElementById('avisoBox');
+    if (!dados) { aviso.textContent = 'Escolha pelo menos 1 serviço antes de enviar.'; return; }
+    const nome = document.getElementById('nomeCliente').value.trim() || 'Cliente';
+    const num = (document.getElementById('whatsSalon').value || '5551981350575').replace(/\D/g, '');
+    const listaTxt = dados.itens.map(x => `• ${x.nome} (R$ ${x.valor})`).join('\n');
+    const msg = `Oi La Donna Studio! Sou ${nome} e quero agendar:\n${listaTxt}\nData: ${dataInput.value} às ${horaEscolhida}\nTotal estimado: R$ ${dados.total},00`;
+    aviso.textContent = 'Abrindo WhatsApp para confirmar seu horário...';
+    window.open('https://wa.me/' + num + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+  });
+
+  renderLista();
+  atualizarResumo();
+})();
+</script>
+</body>
+</html>

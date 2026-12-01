@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Gerador novo_projeto_al.py — AL Soluções</title>
+<style>
+:root{
+  --bg:#05080e;--bg-elevated:#080d16;--card:#0a101a;--card-hover:#0d1624;
+  --border:#1a283c;--border-bright:#22344a;--text:#eaf0f8;--text-muted:#6b7b90;
+  --accent:#8b5cf6;--accent-dim:#6d28d9;--gold:#ffd700;--gold-dim:#e6c200;
+  --success:#22C55E;--warning:#F59E0B;--danger:#EF4444;--purple:#8B5CF6;
+  --input-bg:#060b14;--input-border:#1a283c;--hover:#0d1624;
+  --radius:12px;--radius-sm:8px;--shadow:0 4px 24px rgba(0,0,0,0.6);
+  --shadow-glow:0 0 32px rgba(0,212,255,0.12);--transition:150ms ease;
+  --font:"Inter","IBM Plex Sans",system-ui,-apple-system,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{font-size:14px;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.55;min-height:100vh}
+.wrap{max-width:900px;margin:0 auto;padding:24px 16px}
+
+/* Header */
+.header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px;background:linear-gradient(135deg,#04070c 0%,#060b12 100%);border:1px solid var(--border);border-radius:var(--radius);margin-bottom:24px;position:relative}
+.header::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(0,212,255,0.02),transparent);pointer-events:none}
+.logo-wrap{display:flex;align-items:center;gap:12px}
+.logo-metallic{width:44px;height:44px;background:linear-gradient(135deg,#c8d0e0 0%,#8090a8 20%,#c8d0e0 40%,#607088 60%,#c8d0e0 80%,#506078 100%);border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;letter-spacing:-0.5px;color:#0a101a;text-shadow:0 1px 2px rgba(255,255,255,0.4),0 -1px 2px rgba(0,0,0,0.3);box-shadow:0 2px 10px rgba(0,0,0,0.5),inset 0 1px 0 rgba(255,255,255,0.5),inset 0 -1px 0 rgba(0,0,0,0.3);position:relative;overflow:hidden}
+.logo-metallic::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,0.4) 0%,transparent 40%,rgba(0,0,0,0.25) 100%)}
+.logo-metallic::after{content:'';position:absolute;inset:2px;border-radius:10px;border:1px solid rgba(255,255,255,0.15)}
+.logo-text{font-weight:700;font-size:18px;letter-spacing:0.3px;background:linear-gradient(135deg,#eaf0f8 0%,#9ab0c8 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.subtitle-top{font-size:12px;color:var(--text-muted);font-weight:500;letter-spacing:0.3px}
+
+/* Content */
+.content{display:flex;flex-direction:column;gap:20px}
+.card-main{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:28px;position:relative;overflow:hidden}
+.card-main::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--accent)}
+.card-header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:16px}
+.card-icon{width:56px;height:56px;background:var(--input-bg);border:1px solid var(--border);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:28px;flex-shrink:0}
+.card-tag{font-size:10px;padding:4px 10px;border-radius:999px;font-weight:600;letter-spacing:0.3px;text-transform:uppercase;white-space:nowrap;background:linear-gradient(135deg,var(--accent) 0%,var(--accent-dim) 100%);color:#05080e}
+.card-title{margin:0 0 8px;font-size:22px;font-weight:700;color:var(--text);letter-spacing:-0.2px}
+.card-desc{font-size:14px;color:var(--text-muted);line-height:1.6;margin-bottom:20px}
+
+/* Status & Meta */
+.status-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px;padding-bottom:16px;border-bottom:1px solid var(--border)}
+.status-badge{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:600;padding:4px 10px;border-radius:999px}
+.status-dot{width:8px;height:8px;border-radius:50%}
+.status-dot.online{background:var(--success);box-shadow:0 0 8px var(--success)}
+.status-dot.private{background:var(--warning);box-shadow:0 0 8px var(--warning)}
+.status-dot.blueprint{background:var(--purple);box-shadow:0 0 8px var(--purple)}
+
+/* Sections */
+.section{margin-bottom:24px}
+.section-title{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;color:var(--text-muted);margin-bottom:12px}
+.grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.meta-item{background:var(--input-bg);border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px}
+.meta-label{font-size:11px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.3px;margin-bottom:4px}
+.meta-value{font-size:13px;color:var(--text);font-family:monospace;word-break:break-all}
+
+/* Features */
+.feature-list{display:flex;flex-direction:column;gap:8px}
+.feature{display:flex;align-items:flex-start;gap:10px;font-size:13px;color:var(--text);padding:10px;background:var(--input-bg);border:1px solid var(--border);border-radius:var(--radius-sm)}
+.feature::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--accent);flex-shrink:0;margin-top:4px}
+
+/* Tools Matrix */
+.tools-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.tool-card{background:var(--input-bg);border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px;text-align:center;transition:transform,border-color var(--transition)}
+.tool-card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.tool-name{font-size:11px;font-weight:600;color:var(--accent);text-transform:uppercase;letter-spacing:0.3px;margin-bottom:4px}
+.tool-desc{font-size:11px;color:var(--text-muted);line-height:1.4}
+
+/* Actions */
+.actions{display:flex;gap:12px;flex-wrap:wrap;padding-top:16px;border-top:1px solid var(--border)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;border-radius:var(--radius-sm);font-weight:600;font-size:13px;text-decoration:none;transition:transform,border-color var(--transition);border:none;cursor:pointer}
+.btn-primary{background:linear-gradient(135deg,var(--accent) 0%,var(--accent-dim) 100%);color:#05080e;box-shadow:0 2px 8px rgba(0,212,255,0.2)}
+.btn-primary:hover{transform:translateY(-1px);box-shadow:0 4px 16px rgba(0,212,255,0.35)}
+.btn-secondary{background:var(--input-bg);border:1px solid var(--border);color:var(--text)}
+.btn-secondary:hover{border-color:var(--accent);color:var(--accent)}
+
+/* Footer */
+.footer{margin-top:40px;padding:20px;text-align:center;color:var(--text-muted);font-size:11.5px;border-top:1px solid var(--border)}
+.footer a{color:var(--accent);text-decoration:none}
+.footer a:hover{text-decoration:underline}
+
+/* Responsive */
+@media (max-width:640px){
+  .header{flex-direction:column;gap:12px;text-align:center}
+  .actions{flex-direction:column}
+  .btn{justify-content:center}
+  .card-main{padding:20px}
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:0.01ms !important;transition-duration:0.01ms !important}
+}
+</style>
+<script src="../../assets/al_assistente_vendas.js" defer></script>
+</head>
+<body data-projeto="gerador-novo-projeto-al-py" data-regras="">
+<div class="wrap">
+  <!-- Header -->
+  <header class="header" role="banner">
+    <div class="logo-wrap">
+      <div class="logo-metallic" aria-hidden="true">AL</div>
+      <div>
+        <div class="logo-text">Hub AL Soluções</div>
+        <div class="subtitle-top">Projeto Individual • Motores IA & Blindagem</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Content -->
+  <main class="content">
+    <article class="card-main">
+      <div class="card-header">
+        <span class="card-icon" aria-hidden="true">🛡️</span>
+        <span class="card-tag">Motores IA & Blindagem</span>
+      </div>
+      <h1 class="card-title">Gerador novo_projeto_al.py</h1>
+      <p class="card-desc">Script CLI para scaffolding padronizado de novos projetos.</p>
+
+      <div class="status-row">
+        <span class="status-badge">
+          <span class="status-dot blueprint"></span>
+          <span>Blueprint Oracle 24 GB</span>
+        </span>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Matriz de Ferramentas Ativas</div>
+        <div class="grid-2">
+          <div class="meta-item">
+            <div class="meta-label">Dell i3-4005U (3,91 GB RAM)</div>
+            <div class="meta-value">Python, Jinja2, Click</div>
+          </div>
+          <div class="meta-item">
+            <div class="meta-label">Oracle Cloud ARM64 (24 GB RAM)</div>
+            <div class="meta-value">Valkey, Gitea</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Stack Tecnológica (Pipeline R121-R124)</div>
+        <div class="tools-grid">
+          <div class="tool-card"><div class="tool-name">Python</div><div class="tool-desc">uv + Ruff (Rust)</div></div>
+          <div class="tool-card"><div class="tool-name">Web</div><div class="tool-desc">pnpm + Vite + Biome</div></div>
+          <div class="tool-card"><div class="tool-name">AppSec</div><div class="tool-desc">Gitleaks + Semgrep</div></div>
+          <div class="tool-card"><div class="tool-name">IA</div><div class="tool-desc">LiteLLM Router</div></div>
+          <div class="tool-card"><div class="tool-name">Dados</div><div class="tool-desc">DuckDB + Parquet + Docling</div></div>
+          <div class="tool-card"><div class="tool-name">Busca</div><div class="tool-desc">Orama (client-side)</div></div>
+          <div class="tool-card"><div class="tool-name">Geo</div><div class="tool-desc">PostGIS + OpenStreetMap</div></div>
+          <div class="tool-card"><div class="tool-name">Rede</div><div class="tool-desc">Tailscale + Cloudflare</div></div>
+          <div class="tool-card"><div class="tool-name">Mídia</div><div class="tool-desc">FFmpeg + Groq Whisper</div></div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Funcionalidades Principais</div>
+        <div class="feature-list">
+          <div class="feature">Python</div>
+          <div class="feature">Jinja2</div>
+          <div class="feature">Click</div>
+          <div class="feature">Valkey</div>
+          <div class="feature">Gitea</div>
+
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Segurança & Conformidade</div>
+        <div class="feature-list">
+          <div class="feature">MODO_EXECUCAO_REAL = False (Simulação obrigatória)</div>
+          <div class="feature">Zero chaves no frontend • Cofre Argon2id/AES-256-GCM</div>
+          <div class="feature">al_clone_shield.js ativo (Modo Fantasia fora de domínios autorizados)</div>
+          <div class="feature">LGPD nativo: anonimização + Blur on Blur</div>
+          <div class="feature">R$ 0,00 custo de licença • 100% Local-First</div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <a href="../../index.html" class="btn btn-secondary" target="_blank" rel="noopener">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/><path d="M5 12h14"/></svg>
+          Voltar ao Hub Central
+        </a>
+        <a href="hub-al-solucoes/projetos/gerador-novo-projeto-al-py/index.html" class="btn btn-primary" target="_blank" rel="noopener">
+          Acessar Projeto
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a>
+      </div>
+    </article>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>MODO_EXECUCAO_REAL = False | Zero Custódia | Zero Chaves no Frontend | <a href="#">AL® Studio</a></p>
+    <p style="margin-top:4px;">Gerado em 30/11/2026 22:59:18 • Deploy: GitHub Pages • <a href="https://github.com/contatoalsolucoeseletricas-hue/hub-al-solucoes" target="_blank" rel="noopener">Repositório</a></p>
+  </footer>
+</div>
+
+<!-- AL Clone Shield (Anti-Clonagem) -->
+<script>(function(){'use strict';const CONFIG={modo:'FANTASIA',dominiosAutorizados:['contatoalsolucoeseletricas-hue.github.io','localhost','127.0.0.1'],pixOficial:'andre8166@hotmail.com',urlHubOficial:'https://contatoalsolucoeseletricas-hue.github.io/'};function aplicarModoFantasia(){document.body.innerHTML='<div style="display:flex;justify-content:center;align-items:center;height:100vh;font-family:sans-serif;background:#f4f4f9;color:#333;"><div style="text-align:center;"><h1>Servi\u00e7o Indispon\u00edvel</h1><p>Esta p\u00e1gina n\u00e3o pode ser carregada neste ambiente.</p></div></div>';}function protegerProducao(ehDev){if(ehDev)return;window.addEventListener('contextmenu',e=>e.preventDefault());window.addEventListener('dragstart',e=>e.preventDefault());window.addEventListener('keydown',e=>{if(e.key==='F12'||(e.ctrlKey&&(e.key==='u'||e.key==='U'||e.key==='s'||e.key==='S'))){e.preventDefault();}});setInterval(()=>{const inicio=performance.now();debugger;if(performance.now()-inicio>100)aplicarModoFantasia();},1000);}function validarAmbiente(){const hostAtual=window.location.hostname.toLowerCase();const ehDev=hostAtual==='localhost'||hostAtual==='127.0.0.1';const ehAutorizado=CONFIG.dominiosAutorizados.some(dom=>hostAtual===dom||hostAtual.endsWith('.'+dom));protegerProducao(ehDev);if(!ehAutorizado){console.warn('[AL Clone Shield] Alerta: Dom\u00ednio n\u00e3o autorizado detectado:',hostAtual);document.querySelectorAll('[data-pix]').forEach(el=>{el.textContent=CONFIG.pixOficial;if(el.tagName==='INPUT')el.value=CONFIG.pixOficial;});if(CONFIG.modo==='FANTASIA'){aplicarModoFantasia();}else if(CONFIG.modo==='REDIRECT'){setTimeout(()=>{window.location.href=CONFIG.urlHubOficial;},2000);}}}if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',validarAmbiente);}else{validarAmbiente();}})();</script>
+</body>
+</html>

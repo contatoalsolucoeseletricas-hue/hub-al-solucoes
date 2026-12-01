@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vigiador de Vagas — Mercado Livre RS | AL SOLUÇÕES</title>
+  <style>
+    :root {
+      --bg-dark: #0a0a0f;
+      --bg-card: #11111a;
+      --border: #2a2a3e;
+      --text-primary: #e8e8f0;
+      --text-muted: #8888a0;
+      --accent-metal: linear-gradient(135deg, #c9c9d4 0%, #7a7a8a 50%, #c9c9d4 100%);
+      --accent-success: #22c55e;
+      --accent-warning: #f59e0b;
+      --accent-error: #ef4444;
+      --focus-ring: 0 0 0 2px #3b82f6;
+      --transition-fast: 150ms cubic-bezier(0.23, 1, 0.32, 1);
+      --shadow-card: 0 4px 24px rgba(0,0,0,0.4);
+    }
+    
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg-dark);
+      color: var(--text-primary);
+      min-height: 100vh;
+      padding: 24px;
+      line-height: 1.6;
+    }
+    
+    .al-card-filter {
+      max-width: 900px;
+      margin: 0 auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: var(--shadow-card);
+    }
+    
+    .al-brand-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    
+    .al-badge-metal {
+      background: var(--accent-metal);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    
+    .al-title {
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+    
+    .al-chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+    
+    .al-chip {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      cursor: pointer;
+      transition:transform,border-color var(--transition-fast);
+    }
+    
+    .al-chip:hover {
+      border-color: var(--accent-metal);
+      color: var(--text-primary);
+    }
+    
+    .al-chip.al-chip-active {
+      background: var(--accent-metal);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      border-color: transparent;
+      font-weight: 600;
+    }
+    
+    .al-grid-vagas {
+      display: grid;
+      gap: 16px;
+    }
+    
+    .al-vaga-card {
+      background: var(--bg-dark);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      transition:transform,border-color var(--transition-fast);
+    }
+    
+    .al-vaga-card:hover {
+      border-color: #3a3a4e;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+    }
+    
+    .al-empty-card {
+      text-align: center;
+      padding: 32px 16px;
+    }
+    
+    .al-card-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    
+    .al-tag {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    
+    .al-tag-success {
+      background: rgba(34, 197, 94, 0.15);
+      color: var(--accent-success);
+      border: 1px solid rgba(34, 197, 94, 0.3);
+    }
+    
+    .al-tag-muted {
+      background: rgba(136, 136, 160, 0.15);
+      color: var(--text-muted);
+      border: 1px solid rgba(136, 136, 160, 0.3);
+    }
+    
+    .al-city {
+      font-size: 12px;
+      color: var(--text-muted);
+      background: rgba(255,255,255,0.05);
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+    
+    .al-vaga-titulo {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text-primary);
+    }
+    
+    .al-vaga-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+    
+    .al-btn-primary, .al-btn-secondary {
+      display: inline-block;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      transition:transform,border-color var(--transition-fast);
+      border: none;
+      cursor: pointer;
+    }
+    
+    .al-btn-primary {
+      background: var(--accent-metal);
+      color: #0a0a0f;
+    }
+    
+    .al-btn-primary:hover {
+      filter: brightness(1.1);
+      transform: translateY(-1px);
+    }
+    
+    .al-btn-secondary {
+      background: transparent;
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+    
+    .al-btn-secondary:hover {
+      color: var(--text-primary);
+      border-color: #3a3a4e;
+    }
+    
+    .al-empty-text {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin: 12px 0;
+    }
+    
+    @media (max-width: 640px) {
+      .al-card-filter { padding: 16px; }
+      .al-title { font-size: 18px; }
+      .al-chip { padding: 6px 12px; font-size: 12px; }
+    }
+  </style>
+<script src="../../assets/al_assistente_vendas.js" defer></script>
+</head>
+<body data-projeto="vagas-mercado-livre-rs" data-regras="">
+  <div class="al-card-filter al-theme-dark" data-hub-item="59">
+    <div class="al-brand-header">
+      <span class="al-badge-metal">AL SOLUÇÕES</span>
+      <h3 class="al-title">Vigiador de Vagas — Mercado Livre RS (#59)</h3>
+    </div>
+    
+    <div class="al-chip-group">
+      <button class="al-chip al-chip-active" data-filter="all">Todas as Cidades</button>
+      <button class="al-chip" data-filter="nova_santa_rita">Nova Santa Rita (CD)</button>
+      <button class="al-chip" data-filter="sapucaia_do_sul">Sapucaia do Sul</button>
+      <button class="al-chip" data-filter="porto_alegre">Porto Alegre</button>
+    </div>
+
+    <div id="vagas-container" class="al-grid-vagas">
+      <div class="al-vaga-card al-empty-card">
+        <span class="al-tag al-tag-muted">Carregando...</span>
+        <p class="al-empty-text">Buscando vagas mais recentes...</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="../../js/al_clone_shield.js"></script>
+  <script>
+    // Integração dedicada com motor de busca instantânea Órama (< 30 KB) em hub-al-solucoes/projetos/vagas-mercado-livre-rs/index.html
+    async function carregarDados() {
+      try {
+        const response = await fetch('dados_vagas.json');
+        if (response.ok) {
+          return await response.json();
+        }
+      } catch (e) {
+        console.warn('Dados locais não encontrados, usando fallback');
+      }
+      return {};
+    }
+
+    function renderizarVagasML(dados) {
+      const container = document.getElementById('vagas-container');
+      container.innerHTML = '';
+
+      Object.keys(dados).forEach(cidadeKey => {
+        const item = dados[cidadeKey];
+        if (item.status === 'SEM_VAGA_ABERTA_HOJE') {
+          container.innerHTML += `
+            <div class="al-vaga-card al-empty-card">
+              <span class="al-tag al-tag-muted">${item.cidade}</span>
+              <p class="al-empty-text">SEM VAGA ABERTA HOJE</p>
+              <a href="${item.url_busca_oficial}" target="_blank" rel="noopener" class="al-btn-secondary">
+                Checar Portal Oficial ML ↗
+              </a>
+            </div>
+          `;
+        } else {
+          item.vagas.forEach(vaga => {
+            container.innerHTML += `
+              <div class="al-vaga-card">
+                <div class="al-card-head">
+                  <span class="al-tag al-tag-success">${vaga.status}</span>
+                  <span class="al-city">${vaga.cidade}</span>
+                </div>
+                <h4 class="al-vaga-titulo">${vaga.titulo}</h4>
+                <p class="al-vaga-meta">Fonte: ${vaga.fonte} | ${vaga.data_captura}</p>
+                <a href="${vaga.url}" target="_blank" rel="noopener" class="al-btn-primary">
+                  Candidatar-se Direto ↗
+                </a>
+              </div>
+            `;
+          });
+        }
+      });
+
+      if (Object.keys(dados).length === 0) {
+        container.innerHTML = `
+          <div class="al-vaga-card al-empty-card">
+            <span class="al-tag al-tag-muted">Aguardando coleta</span>
+            <p class="al-empty-text">Nenhum dado disponível ainda. Execute o coletor para buscar vagas.</p>
+          </div>
+        `;
+      }
+      
+      configurarFiltros();
+    }
+
+    function configurarFiltros() {
+      const chips = document.querySelectorAll('.al-chip');
+      const cards = document.querySelectorAll('.al-vaga-card');
+      
+      chips.forEach(chip => {
+        chip.addEventListener('click', () => {
+          chips.forEach(c => c.classList.remove('al-chip-active'));
+          chip.classList.add('al-chip-active');
+          
+          const filtro = chip.dataset.filter;
+          cards.forEach(card => {
+            if (filtro === 'all') {
+              card.style.display = '';
+            } else {
+              const cidadeTag = card.querySelector('.al-city, .al-tag-muted');
+              if (cidadeTag) {
+                const texto = cidadeTag.textContent.toLowerCase();
+                const match = texto.includes(filtro.replace('_', ' ')) || 
+                             (filtro === 'nova_santa_rita' && texto.includes('nova santa rita')) ||
+                             (filtro === 'sapucaia_do_sul' && texto.includes('sapucaia do sul')) ||
+                             (filtro === 'porto_alegre' && texto.includes('porto alegre'));
+                card.style.display = match ? '' : 'none';
+              } else {
+                card.style.display = 'none';
+              }
+            }
+          });
+        });
+      });
+    }
+
+    // Carregar dados na inicialização
+    document.addEventListener('DOMContentLoaded', async () => {
+      const dados = await carregarDados();
+      renderizarVagasML(dados);
+    });
+  </script>
+</body>
+</html>

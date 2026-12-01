@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AL Social Studio 360 - Ecossistema AL</title>
+  <style>
+    :root {
+      --bg-obsidian: #0D1117;
+      --panel-bg: #161B22;
+      --border-color: #30363D;
+      --text-main: #C9D1D9;
+      --text-bright: #F0F6FC;
+      --accent-blue: #58A6FF;
+      --accent-green: #238636;
+      --metallic-grad: linear-gradient(135deg, #8A9BA8 0%, #D8E2EA 50%, #637381 100%);
+      --metallic-border: linear-gradient(135deg, #C8D0E0 0%, #8090A8 40%, #C8D0E0 80%);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg-obsidian);
+      color: var(--text-main);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      padding: 20px;
+      line-height: 1.5;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border-color);
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .brand-title {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--text-bright);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .badge-metallic {
+      background: var(--metallic-grad);
+      color: #000;
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .status-pill {
+      font-size: 0.75rem;
+      padding: 4px 10px;
+      border-radius: 12px;
+      background: var(--accent-green);
+      color: #FFF;
+      font-weight: 600;
+    }
+
+    .grid-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 900px) {
+      .grid-container { grid-template-columns: 1fr; }
+    }
+
+    .panel {
+      background: var(--panel-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .panel-title {
+      font-size: 1rem;
+      color: var(--accent-blue);
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 6px;
+      font-weight: 600;
+    }
+
+    label { display: block; font-size: 0.8rem; margin: 8px 0 4px; color: var(--text-main); }
+    input, select, textarea {
+      width: 100%;
+      padding: 8px 10px;
+      background: #0D1117;
+      border: 1px solid var(--border-color);
+      color: var(--text-bright);
+      border-radius: 4px;
+      font-size: 0.85rem;
+      font-family: inherit;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent-blue);
+    }
+
+    button {
+      background: var(--accent-green);
+      color: white;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: 600;
+      margin-top: 12px;
+      width: 100%;
+      font-size: 0.85rem;
+      transition: background 0.15s;
+    }
+    button:hover { background: #2EA043; }
+    button:disabled { background: #484d55; cursor: not-allowed; }
+
+    canvas {
+      width: 100%;
+      max-width: 360px;
+      height: 360px;
+      border: 1px solid var(--border-color);
+      background: #000;
+      display: block;
+      margin: 10px auto;
+      border-radius: 4px;
+    }
+
+    .output-box {
+      background: #0D1117;
+      border: 1px solid var(--border-color);
+      padding: 10px;
+      border-radius: 4px;
+      font-family: 'Fira Code', 'Consolas', monospace;
+      font-size: 0.75rem;
+      white-space: pre-wrap;
+      max-height: 300px;
+      overflow-y: auto;
+      color: var(--text-main);
+      margin-top: 8px;
+      flex: 1;
+    }
+
+    .layer-controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .layer-toggle {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.75rem;
+      padding: 6px 8px;
+      background: #0D1117;
+      border: 1px solid var(--border-color);
+      border-radius: 4px;
+    }
+
+    .layer-toggle input[type="checkbox"] { width: 14px; height: 14px; accent-color: var(--accent-green); }
+
+    .tab-buttons {
+      display: flex;
+      gap: 4px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 4px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      background: transparent;
+      color: var(--text-muted);
+      border: none;
+      border-bottom: 2px solid transparent;
+      padding: 8px 4px;
+      margin-top: 0;
+      font-size: 0.75rem;
+    }
+    .tab-btn.active {
+      color: var(--accent-blue);
+      border-bottom-color: var(--accent-blue);
+    }
+    .tab-btn:hover { background: transparent; color: var(--text-bright); }
+
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+
+    .demo-badge {
+      font-size: 0.65rem;
+      background: #373d47;
+      color: #8b949e;
+      padding: 2px 6px;
+      border-radius: 3px;
+      margin-left: 8px;
+    }
+
+    .pix-display {
+      background: #0D1117;
+      border: 1px solid var(--border-color);
+      padding: 8px;
+      border-radius: 4px;
+      font-family: monospace;
+      font-size: 0.7rem;
+      margin-top: 8px;
+      word-break: break-all;
+    }
+
+    .slide-preview {
+      background: #0D1117;
+      border: 1px solid var(--border-color);
+      border-radius: 4px;
+      padding: 8px;
+      margin: 6px 0;
+      font-size: 0.75rem;
+    }
+    .slide-preview h5 { color: var(--accent-blue); margin-bottom: 4px; font-size: 0.8rem; }
+    .slide-preview .rodape { color: #8b949e; font-size: 0.65rem; margin-top: 4px; }
+
+    .week-day {
+      background: #0D1117;
+      border: 1px solid var(--border-color);
+      border-radius: 4px;
+      padding: 8px;
+      margin: 6px 0;
+      font-size: 0.75rem;
+    }
+    .week-day .day-header { display: flex; justify-content: space-between; margin-bottom: 4px; }
+    .week-day .day-name { color: var(--accent-blue); font-weight: 600; }
+    .week-day .day-canal { color: #8b949e; font-size: 0.7rem; }
+    .week-day .tema { margin: 4px 0; }
+    .week-day .cta { color: var(--accent-green); font-size: 0.7rem; margin-top: 4px; }
+
+    .footer-note {
+      margin-top: 20px;
+      padding: 12px;
+      background: var(--panel-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      font-size: 0.7rem;
+      color: #8b949e;
+      text-align: center;
+    }
+
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #0D1117; }
+    ::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #484d55; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand-title">
+      <span class="badge-metallic">AL</span> Social Studio 360
+      <span class="demo-badge">R115</span>
+    </div>
+    <div class="status-pill" id="system-status">MODO DEMO / MODO_EXECUCAO_REAL=FALSE</div>
+  </header>
+
+  <div class="grid-container">
+    <!-- Painel 1: Editor de Camadas HTML5 Canvas -->
+    <div class="panel">
+      <h2 class="panel-title">Editor de Artes em Camadas (Canvas 2D)</h2>
+      
+      <div class="tab-buttons">
+        <button class="tab-btn active" data-tab="canvas-editor">Editor Visual</button>
+        <button class="tab-btn" data-tab="canvas-config">Configurações</button>
+      </div>
+
+      <div class="tab-content active" id="tab-canvas-editor">
+        <label>Título da Arte</label>
+        <input type="text" id="canvas-title" value="MANUTENÇÃO PREVENTIVA PMOC" oninput="renderCanvas()">
+        
+        <label>Preço / Chamada PIX</label>
+        <input type="text" id="canvas-price" value="R$ 150,00 - PIX: andre8166@hotmail.com" oninput="renderCanvas()">
+
+        <label>Cor de Fundo</label>
+        <select id="canvas-bg" onchange="renderCanvas()">
+          <option value="#1A365D">Azul Corporativo</option>
+          <option value="#1A202C">Cinza Obsidian</option>
+          <option value="#742A2A">Vermelho Alerta</option>
+          <option value="#14532D">Verde Sucesso</option>
+        </select>
+
+        <div class="layer-controls" style="margin-top: 8px;">
+          <label class="layer-toggle"><input type="checkbox" id="layer-bg" checked onchange="renderCanvas()"> Camada 0: Fundo</label>
+          <label class="layer-toggle"><input type="checkbox" id="layer-frame" checked onchange="renderCanvas()"> Camada 1: Moldura Metálica</label>
+          <label class="layer-toggle"><input type="checkbox" id="layer-brand" checked onchange="renderCanvas()"> Camada 2: Marca Metálica</label>
+          <label class="layer-toggle"><input type="checkbox" id="layer-title" checked onchange="renderCanvas()"> Camada 3: Título</label>
+          <label class="layer-toggle"><input type="checkbox" id="layer-pix" checked onchange="renderCanvas()"> Camada 4: Bloco PIX</label>
+        </div>
+
+        <canvas id="studio-canvas" width="400" height="400" aria-label="Preview da arte para redes sociais"></canvas>
+        <button onclick="exportarArte()">Exportar Arte (PNG)</button>
+      </div>
+
+      <div class="tab-content" id="tab-canvas-config">
+        <label>Formato de Exportação</label>
+        <select id="export-format">
+          <option value="png">PNG (Transparente)</option>
+          <option value="webp">WebP (Comprimido)</option>
+        </select>
+        
+        <label>Qualidade (WebP)</label>
+        <input type="range" id="webp-quality" min="0.5" max="1.0" step="0.1" value="0.9">
+        <div style="font-size: 0.7rem; color: #8b949e;">Qualidade: <span id="quality-value">0.9</span></div>
+
+        <label>Dimensões (px)</label>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+          <input type="number" id="canvas-width" value="400" min="200" max="1080">
+          <input type="number" id="canvas-height" value="400" min="200" max="1920">
+        </div>
+        <button onclick="aplicarDimensoes()">Aplicar Dimensões</button>
+      </div>
+    </div>
+
+    <!-- Painel 2: Gerador de Semana Inteligente & Motor de Carrossel -->
+    <div class="panel" style="display: flex; flex-direction: column;">
+      <h2 class="panel-title">Semana Inteligente & Motor de Carrossel</h2>
+      
+      <div class="tab-buttons">
+        <button class="tab-btn active" data-tab="semana">Semana Inteligente</button>
+        <button class="tab-btn" data-tab="carrossel">Notícia → Carrossel</button>
+        <button class="tab-btn" data-tab="funil">Funil PIX</button>
+      </div>
+
+      <div class="tab-content active" id="tab-semana">
+        <label>Nicho de Atuação</label>
+        <input type="text" id="nicho-input" value="Soluções Elétricas e Refrigeração">
+        
+        <label>Objetivo da Campanha</label>
+        <input type="text" id="objetivo-input" value="Captação de Contratos Comerciais">
+        
+        <label>Modo de Operação</label>
+        <select id="modo-input">
+          <option value="Autonomo">Autônomo (IA completa)</option>
+          <option value="Semiautonomo">Semiautônomo (IA sugere, operador aprova)</option>
+          <option value="Manual">Manual (Operador define temas)</option>
+        </select>
+
+        <button onclick="gerarSemana()">Gerar 7 Dias de Conteúdo (R$ 0,00)</button>
+
+        <label style="margin-top: 15px;">Plano Semanal Gerado</label>
+        <div class="output-box" id="semana-output" style="flex: 1; min-height: 200px;">// Aguardando comando do operador...</div>
+      </div>
+
+      <div class="tab-content" id="tab-carrossel">
+        <label>Título da Notícia / Alerta</label>
+        <input type="text" id="carrossel-titulo" value="Nova NR-10 Publicada">
+        
+        <label>Conteúdo Bruto da Notícia</label>
+        <textarea id="carrossel-conteudo" rows="4" placeholder="Cole o texto da notícia ou alerta aqui...">O Ministério do Trabalho publicou a atualização da Norma Regulamentadora NR-10, que estabelece requisitos mínimos de segurança em instalações e serviços em eletricidade. As mudanças incluem novos requisitos de capacitação, procedimentos de trabalho e documentação obrigatória.</textarea>
+        
+        <label>Nome do Cliente / Marca</label>
+        <input type="text" id="carrossel-cliente" value="AL Soluções Elétricas">
+        
+        <label>Chave PIX (opcional)</label>
+        <input type="text" id="carrossel-pix" value="andre8166@hotmail.com">
+        
+        <button onclick="gerarCarrossel()">Gerar Carrossel 4 Lâminas</button>
+
+        <label style="margin-top: 15px;">Prévia das Lâminas</label>
+        <div class="output-box" id="carrossel-output" style="flex: 1; min-height: 200px;">// Aguardando geração...</div>
+      </div>
+
+      <div class="tab-content" id="tab-funil">
+        <label>ID do Post (Instagram/Meta)</label>
+        <input type="text" id="funil-post-id" value="POST_123456">
+        
+        <label>Palavra-chave do Gatilho</label>
+        <select id="funil-palavra-chave">
+          <option value="QUERO">QUERO</option>
+          <option value="TUTORIAL">TUTORIAL</option>
+          <option value="ORCAMENTO">ORÇAMENTO</option>
+          <option value="OFERTA">OFERTA</option>
+          <option value="SIM">SIM</option>
+          <option value="ACESSO">ACESSO</option>
+        </select>
+        
+        <label>Mensagem de Direct / DM</label>
+        <input type="text" id="funil-mensagem" value="Aqui está seu material exclusivo!">
+        
+        <label>Valor da Oferta (R$)</label>
+        <input type="number" id="funil-valor" value="99.00" step="0.01" min="0">
+        
+        <label>Chave PIX Destino</label>
+        <input type="text" id="funil-pix" value="andre8166@hotmail.com">
+        
+        <button onclick="criarFunilPix()">Configurar Funil PIX</button>
+
+        <label style="margin-top: 15px;">Resultado do Funil</label>
+        <div class="output-box" id="funil-output" style="flex: 1; min-height: 150px;">// Aguardando configuração...</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-note">
+    <strong>AL Social Studio 360 R115</strong> — MODO_EXECUCAO_REAL = False | Zero Custo API | RAM < 120MB | HTML5 Canvas 2D + SVG | FastAPI Single Worker | Chave PIX: andre8166@hotmail.com | Marca Metálica AL
+  </div>
+
+  <script>
+    // ==================== ESTADO GLOBAL ====================
+    const API_BASE = 'https://hub.alsolucoes.invalid';
+    let modoDemo = true; // True quando API local não responde
+
+    // ==================== UTILITÁRIOS ====================
+    function showTab(tabName) {
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tabName);
+      });
+      document.querySelectorAll('.tab-content').forEach(content => {
+        content.classList.toggle('active', content.id === 'tab-' + tabName);
+      });
+    }
+
+    function setOutput(elementId, text) {
+      document.getElementById(elementId).textContent = text;
+    }
+
+    function appendOutput(elementId, text) {
+      const el = document.getElementById(elementId);
+      el.textContent += '\n' + text;
+    }
+
+    async function fetchAPI(endpoint, payload) {
+      try {
+        const response = await fetch(API_BASE + endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+          signal: AbortSignal.timeout(30000) // 30s timeout
+        });
+        const data = await response.json();
+        modoDemo = false;
+        document.getElementById('system-status').textContent = 'ONLINE / API CONECTADA';
+        document.getElementById('system-status').style.background = '#238636';
+        return data;
+      } catch (err) {
+        if (!modoDemo) {
+          modoDemo = true;
+          document.getElementById('system-status').textContent = 'MODO DEMO / API OFFLINE';
+          document.getElementById('system-status').style.background = '#f59e0b';
+        }
+        throw err;
+      }
+    }
+
+    // ==================== TABS ====================
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => showTab(btn.dataset.tab));
+    });
+
+    // ==================== EDITOR CANVAS ====================
+    function renderCanvas() {
+      const canvas = document.getElementById('studio-canvas');
+      const ctx = canvas.getContext('2d');
+      
+      const title = document.getElementById('canvas-title').value;
+      const price = document.getElementById('canvas-price').value;
+      const bgColor = document.getElementById('canvas-bg').value;
+      
+      const showBg = document.getElementById('layer-bg').checked;
+      const showFrame = document.getElementById('layer-frame').checked;
+      const showBrand = document.getElementById('layer-brand').checked;
+      const showTitle = document.getElementById('layer-title').checked;
+      const showPix = document.getElementById('layer-pix').checked;
+
+      const w = canvas.width;
+      const h = canvas.height;
+
+      // Limpa canvas
+      ctx.clearRect(0, 0, w, h);
+
+      // Camada 0: Fundo
+      if (showBg) {
+        ctx.fillStyle = bgColor;
+        ctx.fillRect(0, 0, w, h);
+      }
+
+      // Camada 1: Moldura Metálica AL
+      if (showFrame) {
+        const grad = ctx.createLinearGradient(0, 0, w, h);
+        grad.addColorStop(0, '#C8D0E0');
+        grad.addColorStop(0.5, '#D8E2EA');
+        grad.addColorStop(1, '#637381');
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = 8;
+        ctx.strokeRect(10, 10, w - 20, h - 20);
+        
+        // Brilho interno
+        ctx.strokeStyle = 'rgba(255,255,255,0.3)';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(14, 14, w - 28, h - 28);
+      }
+
+      // Camada 2: Marca Metálica
+      if (showBrand) {
+        const grad = ctx.createLinearGradient(0, 0, w, 0);
+        grad.addColorStop(0, '#8A9BA8');
+        grad.addColorStop(0.5, '#D8E2EA');
+        grad.addColorStop(1, '#637381');
+        ctx.fillStyle = grad;
+        ctx.font = 'bold 12px Inter, sans-serif';
+        ctx.fillText('ECOSSISTEMA AL — MARCA REGISTRADA', 25, 35);
+        
+        // Logo AL pequeno
+        ctx.font = 'bold 10px Inter, sans-serif';
+        ctx.fillText('AL', w - 45, 35);
+      }
+
+      // Camada 3: Título Central
+      if (showTitle && title) {
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = 'bold 18px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        // Quebra de linha automática para títulos longos
+        const maxWidth = w - 50;
+        const words = title.split(' ');
+        let line = '';
+        let y = 180;
+        
+        for (let i = 0; i < words.length; i++) {
+          const testLine = line + words[i] + ' ';
+          const metrics = ctx.measureText(testLine);
+          if (metrics.width > maxWidth && i > 0) {
+            ctx.fillText(line, w/2, y);
+            line = words[i] + ' ';
+            y += 26;
+          } else {
+            line = testLine;
+          }
+        }
+        ctx.fillText(line, w/2, y);
+        ctx.textAlign = 'start';
+      }
+
+      // Camada 4: Bloco de Oferta / PIX
+      if (showPix && price) {
+        const boxY = h - 80;
+        const boxH = 55;
+        const boxX = 25;
+        const boxW = w - 50;
+        
+        // Fundo verde do botão
+        const grad = ctx.createLinearGradient(boxX, boxY, boxX, boxY + boxH);
+        grad.addColorStop(0, '#2EA043');
+        grad.addColorStop(1, '#238636');
+        ctx.fillStyle = grad;
+        ctx.fillRect(boxX, boxY, boxW, boxH);
+        
+        // Borda metálica sutil
+        ctx.strokeStyle = '#D8E2EA';
+        ctx.lineWidth = 1;
+        ctx.strokeRect(boxX, boxY, boxW, boxH);
+        
+        // Texto do PIX
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = 'bold 12px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(price, w/2, boxY + 32);
+        ctx.textAlign = 'start';
+      }
+    }
+
+    function exportarArte() {
+      const canvas = document.getElementById('studio-canvas');
+      const format = document.getElementById('export-format').value;
+      const quality = parseFloat(document.getElementById('webp-quality').value);
+      
+      const mimeType = format === 'webp' ? 'image/webp' : 'image/png';
+      const image = canvas.toDataURL(mimeType, quality);
+      
+      const link = document.createElement('a');
+      link.download = `arte_social_studio_360.${format}`;
+      link.href = image;
+      link.click();
+    }
+
+    function aplicarDimensoes() {
+      const canvas = document.getElementById('studio-canvas');
+      const w = parseInt(document.getElementById('canvas-width').value) || 400;
+      const h = parseInt(document.getElementById('canvas-height').value) || 400;
+      canvas.width = Math.min(Math.max(w, 200), 1080);
+      canvas.height = Math.min(Math.max(h, 200), 1920);
+      renderCanvas();
+    }
+
+    document.getElementById('webp-quality').addEventListener('input', (e) => {
+      document.getElementById('quality-value').textContent = e.target.value;
+    });
+
+    // ==================== SEMANA INTELIGENTE ====================
+    async function gerarSemana() {
+      const output = document.getElementById('semana-output');
+      setOutput('semana-output', 'Conectando ao backend FastAPI (1 Worker)...');
+      
+      const payload = {
+        nicho: document.getElementById('nicho-input').value,
+        objetivo: document.getElementById('objetivo-input').value,
+        modo: document.getElementById('modo-input').value
+      };
+
+      try {
+        const data = await fetchAPI('/semana-inteligente', payload);
+        
+        // Renderiza visualmente
+        let html = '';
+        data.forEach((dia, idx) => {
+          html += `<div class="week-day">
+            <div class="day-header">
+              <span class="day-name">${dia.dia}</span>
+              <span class="day-canal">${dia.canal}</span>
+            </div>
+            <div class="tema"><strong>Tema:</strong> ${dia.tema}</div>
+            <div class="tema"><strong>Legenda:</strong> ${dia.legenda}</div>
+            <div class="tema"><strong>Hashtags:</strong> ${dia.hashtags.join(' ')}</div>
+            <div class="tema"><strong>Horário:</strong> ${dia.horario_sugerido}</div>
+            <div class="cta"><strong>CTA:</strong> ${dia.cta}</div>
+          </div>`;
+        });
+        output.innerHTML = html;
+        
+        // Também mostra JSON
+        setOutput('semana-output', output.innerHTML + '\n\n---\nJSON:\n' + JSON.stringify(data, null, 2));
+      } catch (err) {
+        // Fallback local
+        const fallback = gerarFallbackSemana(payload.nicho, payload.objetivo, payload.modo);
+        let html = '';
+        fallback.forEach(dia => {
+          html += `<div class="week-day">
+            <div class="day-header"><span class="day-name">${dia.dia}</span><span class="day-canal">${dia.canal}</span></div>
+            <div class="tema"><strong>Tema:</strong> ${dia.tema}</div>
+            <div class="cta"><strong>CTA:</strong> ${dia.cta}</div>
+          </div>`;
+        });
+        output.innerHTML = html + '\n\n---\n// API Local FastAPI Indisponível. Exibindo Mock de Fallback:\n' + JSON.stringify(fallback, null, 2);
+      }
+    }
+
+    function gerarFallbackSemana(nicho, objetivo, modo) {
+      const dias = ["Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sábado", "Domingo"];
+      const canais = ["Instagram Feed", "Reels/Shorts", "WhatsApp Status", "Instagram Carrossel", "TikTok", "Instagram Stories", "YouTube Shorts"];
+      const ctases = ["OFERTA", "QUERO", "TUTORIAL", "ORÇAMENTO", "SIM", "DESCONTO", "ACESSO"];
+      
+      return dias.map((dia, idx) => ({
+        dia: dia,
+        canal: canais[idx],
+        tema: `Pilar ${idx+1}: Estratégia de ${objetivo} para ${nicho}`,
+        legenda: `Conteúdo de alto impacto para ${nicho}. Saiba mais sobre ${objetivo}. Responda este post!`,
+        hashtags: ["#EcossistemaAL", `#${nicho.replace(/\s+/g, '')}`, "#NegociosLocal"],
+        horario_sugerido: `${8 + (idx % 4):02d}:30`,
+        cta: `Comente ${ctases[idx]} para receber a condição especial via Direct com PIX ${nicho}.`
+      }));
+    }
+
+    // ==================== CARROSSEL ====================
+    async function gerarCarrossel() {
+      const output = document.getElementById('carrossel-output');
+      setOutput('carrossel-output', 'Processando notícia...');
+      
+      const payload = {
+        titulo_noticia: document.getElementById('carrossel-titulo').value,
+        conteudo_bruto: document.getElementById('carrossel-conteudo').value,
+        nome_cliente: document.getElementById('carrossel-cliente').value,
+        chave_pix: document.getElementById('carrossel-pix').value
+      };
+
+      try {
+        const data = await fetchAPI('/noticia-para-carrossel', payload);
+        
+        let html = '';
+        data.forEach(slide => {
+          html += `<div class="slide-preview">
+            <h5>Lâmina ${slide.numero_laminas}: ${slide.titulo}</h5>
+            <div>${slide.corpo}</div>
+            <div class="rodape">${slide.rodape}</div>
+          </div>`;
+        });
+        output.innerHTML = html;
+      } catch (err) {
+        const fallback = gerarFallbackCarrossel(payload.titulo_noticia, payload.conteudo_bruto, payload.nome_cliente, payload.chave_pix);
+        let html = '';
+        fallback.forEach(slide => {
+          html += `<div class="slide-preview">
+            <h5>Lâmina ${slide.numero_laminas}: ${slide.titulo}</h5>
+            <div>${slide.corpo}</div>
+            <div class="rodape">${slide.rodape}</div>
+          </div>`;
+        });
+        output.innerHTML = html + '\n\n---\n// API Local FastAPI Indisponível. Exibindo Fallback Local.';
+      }
+    }
+
+    function gerarFallbackCarrossel(titulo, conteudo, cliente, pix) {
+      return [
+        { numero_laminas: 1, titulo: titulo.toUpperCase(), corpo: "ALERTA IMPORTANTE PARA O SEU SETOR: Veja os impactos dessa medida imediata.", rodape: `Fonte: Notícia Oficial | Marca: ${cliente}` },
+        { numero_laminas: 2, titulo: "ENTENDA OS DETALHES", corpo: conteudo.substring(0, 150) + "...", rodape: `Marca: ${cliente}` },
+        { numero_laminas: 3, titulo: "COMO ISSO AFETA SEU BOLSO?", corpo: "Ajustes necessários no seu planejamento imediato para evitar prejuízos.", rodape: `Marca: ${cliente}` },
+        { numero_laminas: 4, titulo: "AÇÃO RECOMENDADA", corpo: "Fale com nossos especialistas agora e resolva esta pendência em 1 clique.", rodape: `PIX: ${pix} | Marca Metálica AL` }
+      ];
+    }
+
+    // ==================== FUNIL PIX ====================
+    async function criarFunilPix() {
+      const output = document.getElementById('funil-output');
+      setOutput('funil-output', 'Configurando funil PIX...');
+      
+      const payload = {
+        post_id: document.getElementById('funil-post-id').value,
+        palavra_chave: document.getElementById('funil-palavra-chave').value,
+        mensagem_direct: document.getElementById('funil-mensagem').value,
+        valor_oferta: parseFloat(document.getElementById('funil-valor').value),
+        chave_pix: document.getElementById('funil-pix').value
+      };
+
+      try {
+        const data = await fetchAPI('/funil-comentario-pix', payload);
+        
+        let html = `<div style="line-height: 1.8;">
+          <strong>Status:</strong> ${data.status}<br>
+          <strong>Post ID:</strong> ${data.post_id}<br>
+          <strong>Gatilho:</strong> ${data.trigger}<br>
+          <strong>Resposta Direct:</strong> ${data.direct_response}<br>
+          <strong>Link Leve:</strong> <a href="${data.link_leve_url}" target="_blank" style="color: var(--accent-blue);">${data.link_leve_url}</a><br>
+          <strong>Chave PIX:</strong> ${data.pix_destinatario}<br>
+          <strong>Valor Oferta:</strong> R$ ${data.valor_oferta.toFixed(2)}<br>
+          <strong>Payload:</strong> ${data.payload_size_kb} KB<br>
+          <strong>Modo:</strong> ${data.modo_execucao}
+        </div>`;
+        
+        if (data.landing_page_html) {
+          html += `<br><strong>Landing Page HTML (Preview):</strong><br><textarea readonly style="width:100%;height:100px;background:#0D1117;border:1px solid var(--border-color);color:var(--text-main);padding:8px;border-radius:4px;font-size:0.65rem;">${data.landing_page_html.substring(0, 500)}...</textarea>`;
+        }
+        
+        output.innerHTML = html;
+      } catch (err) {
+        const fallback = gerarFallbackFunil(payload.post_id, payload.palavra_chave, payload.mensagem_direct, payload.valor_oferta, payload.chave_pix);
+        let html = `<div style="line-height: 1.8;">
+          <strong>Status:</strong> ${fallback.status}<br>
+          <strong>Post ID:</strong> ${fallback.post_id}<br>
+          <strong>Gatilho:</strong> ${fallback.trigger}<br>
+          <strong>Resposta Direct:</strong> ${fallback.direct_response}<br>
+          <strong>Link Leve:</strong> <a href="${fallback.link_leve_url}" target="_blank" style="color: var(--accent-blue);">${fallback.link_leve_url}</a><br>
+          <strong>Chave PIX:</strong> ${fallback.pix_destinatario}<br>
+          <strong>Valor Oferta:</strong> R$ ${fallback.valor_oferta.toFixed(2)}<br>
+          <strong>Payload:</strong> ${fallback.payload_size_kb} KB<br>
+          <strong>Modo:</strong> ${fallback.modo_execucao}
+        </div>`;
+        output.innerHTML = html + '\n\n---\n// API Local FastAPI Indisponível. Exibindo Fallback Local.';
+      }
+    }
+
+    function gerarFallbackFunil(post_id, palavra_chave, mensagem_direct, valor_oferta, chave_pix) {
+      const link_leve_hash = `link_leve_${Math.abs(hashCode(post_id)) % 10000}`;
+      const url_link_leve = `https://contatoalsolucoeseletricas-hue.github.io/hub-al-solucoes/l/${link_leve_hash}`;
+      return {
+        status: "FUNIL_CONFIGURADO",
+        post_id: post_id,
+        trigger: palavra_chave,
+        direct_response: `${mensagem_direct} Acesse seu orçamento leve: ${url_link_leve}`,
+        link_leve_url: url_link_leve,
+        pix_destinatario: chave_pix,
+        valor_oferta: valor_oferta,
+        payload_size_kb: 14.2,
+        modo_execucao: "SIMULATION_MODE"
+      };
+    }
+
+    function hashCode(str) {
+      let hash = 0;
+      for (let i = 0; i < str.length; i++) {
+        const char = str.charCodeAt(i);
+        hash = ((hash << 5) - hash) + char;
+        hash = hash & hash;
+      }
+      return hash;
+    }
+
+    // ==================== INICIALIZAÇÃO ====================
+    renderCanvas();
+    
+    // Verifica se API está online ao carregar
+    fetch(API_BASE + '/health', { method: 'GET', signal: AbortSignal.timeout(3000) })
+      .then(r => r.json())
+      .then(data => {
+        if (data.status === 'HEALTHY') {
+          modoDemo = false;
+          document.getElementById('system-status').textContent = 'ONLINE / API CONECTADA';
+          document.getElementById('system-status').style.background = '#238636';
+        }
+      })
+      .catch(() => {
+        modoDemo = true;
+        document.getElementById('system-status').textContent = 'MODO DEMO / API OFFLINE';
+        document.getElementById('system-status').style.background = '#f59e0b';
+      });
+  </script>
+</body>
+</html>

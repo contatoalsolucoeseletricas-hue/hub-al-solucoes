@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>VigiaJus Nacional 24h — Fase 2: 5 Melhorias Competitivas + Hub Integration</title>
+<style>
+:root{--bg:#05080e;--bg-elevated:#080d16;--card:#0a101a;--card-hover:#0d1624;--border:#1a283c;--border-bright:#22344a;--text:#eaf0f8;--text-muted:#6b7b90;--accent:#38bdf8;--accent-dim:#0ea5e9;--success:#10b981;--warning:#f59e0b;--danger:#ef4444;--gold:#fbbf24;--input-bg:#060b14;--input-border:#1a283c;--hover:#0d1624;--radius:12px;--radius-sm:8px;--shadow:0 4px 24px rgba(0,0,0,0.6);--shadow-glow:0 0 32px rgba(56,189,248,0.15);--transition:150ms ease;--font:"Inter","IBM Plex Sans",system-ui,-apple-system,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{font-size:14px;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.55;min-height:100vh}
+.wrap{max-width:1100px;margin:0 auto;padding:24px 16px}
+
+.header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px;background:linear-gradient(135deg,#04070c 0%,#060b12 100%);border:1px solid var(--border);border-radius:var(--radius);margin-bottom:24px;position:relative}
+.header::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(56,189,248,0.03),transparent);pointer-events:none}
+.logo-wrap{display:flex;align-items:center;gap:12px}
+.logo-shield{width:44px;height:44px;background:linear-gradient(135deg,#1a2a40 0%,#0f172a 50%,#1a2a40 100%);border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;letter-spacing:-0.5px;color:#38bdf8;text-shadow:0 0 12px rgba(56,189,248,0.5);border:1px solid var(--border-bright);position:relative}
+.logo-shield::before{content:'';position:absolute;inset:1px;border-radius:10px;border:1px solid rgba(56,189,248,0.15)}
+.logo-text{font-weight:700;font-size:18px;letter-spacing:0.3px;background:linear-gradient(135deg,#eaf0f8 0%,#38bdf8 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.subtitle-top{font-size:12px;color:var(--text-muted);font-weight:500;letter-spacing:0.3px}
+
+.section{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:24px;margin-bottom:20px}
+.section h2{margin:0 0 16px;font-size:18px;font-weight:700;color:var(--gold);display:flex;align-items:center;gap:10px}
+.section h2::before{content:'';width:4px;height:24px;background:linear-gradient(180deg,var(--accent),var(--gold));border-radius:2px}
+.section p{color:var(--text-muted);margin-bottom:12px;line-height:1.6}
+.section ul{margin-left:20px;color:var(--text);line-height:1.8}
+.section li{margin-bottom:6px}
+.section code{background:var(--input-bg);padding:2px 6px;border-radius:4px;font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--accent)}
+.badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:10px;font-weight:600;letter-spacing:0.2px;margin-right:6px;margin-bottom:6px}
+.badge.primary{background:rgba(56,189,248,0.15);color:var(--accent);border:1px solid rgba(56,189,248,0.3)}
+.badge.success{background:rgba(16,185,129,0.15);color:var(--success);border:1px solid rgba(16,185,129,0.3)}
+.badge.warning{background:rgba(245,158,11,0.15);color:var(--warning);border:1px solid rgba(245,158,11,0.3)}
+.badge.info{background:rgba(251,191,36,0.15);color:var(--gold);border:1px solid rgba(251,191,36,0.3)}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:16px}
+.feature-card{background:var(--bg-elevated);border:1px solid var(--border);border-radius:var(--radius);padding:20px;transition:transform var(--transition),box-shadow var(--transition),border-color var(--transition)}
+.feature-card:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:var(--border-bright)}
+.feature-card h3{margin:0 0 8px;font-size:14px;color:var(--gold);display:flex;align-items:center;gap:8px}
+.feature-card p{font-size:12px;color:var(--text-muted);margin:0}
+.kpi-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-top:16px}
+.kpi{background:var(--input-bg);border:1px solid var(--border);border-radius:var(--radius);padding:16px;text-align:center}
+.kpi-val{font-size:24px;font-weight:800;color:var(--accent);letter-spacing:-0.5px}
+.kpi-lbl{font-size:10px;color:var(--text-muted);margin-top:4px;text-transform:uppercase;letter-spacing:0.5px}
+
+.footer{margin-top:40px;padding:20px;text-align:center;color:var(--text-muted);font-size:11.5px;border-top:1px solid var(--border)}
+.footer a{color:var(--accent);text-decoration:none}
+.footer a:hover{text-decoration:underline}
+
+@media(max-width:640px){
+  .header{flex-direction:column;gap:12px;text-align:center}
+  .grid{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:0.01ms!important;transition-duration:0.01ms!important}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="header" role="banner">
+<div class="logo-wrap">
+<div class="logo-shield" aria-hidden="true">🛡</div>
+<div>
+<div class="logo-text">VigiaJus Nacional 24h — Fase 2</div>
+<div class="subtitle-top">5 Melhorias Competitivas a Custo Zero + Integração Hub Central AL Soluções</div>
+</div>
+</div>
+</header>
+
+<section class="section">
+<h2>Visão Geral da Fase 2 (R109)</h2>
+<p>A Fase 2 do <strong>VigiaJus Nacional 24h</strong> entrega 5 melhorias competitivas a <strong>custo R$ 0,00</strong>, mantendo a arquitetura <strong>Local-First</strong>, <strong>Zero-Knowledge</strong> (Cofre A1 :9090) e <strong>LGPD nativo</strong>. O motor primário oficial é o <strong>DJEN/PJe Comunica</strong> (Res. CNJ 455/2022), com DataJud como fonte complementar.</p>
+
+<div class="kpi-row">
+<div class="kpi"><div class="kpi-val">5</div><div class="kpi-lbl">Melhorias (P1–P5)</div></div>
+<div class="kpi"><div class="kpi-val">R$ 0,00</div><div class="kpi-lbl">Custo Total</div></div>
+<div class="kpi"><div class="kpi-val">3</div><div class="kpi-lbl">Tools MCP Nativo</div></div>
+<div class="kpi"><div class="kpi-val">100%</div><div class="kpi-lbl">LGPD Retention</div></div>
+</div>
+</section>
+
+<section class="section">
+<h2>Arquitetura Oficial (Ajuste Obrigatório)</h2>
+<div class="grid">
+<div class="feature-card">
+<h3>⚖ Motor Primário: DJEN/PJe Comunica</h3>
+<p>Captura de intimações publicadas e contagem de prazos fatais em conformidade com <strong>Resolução CNJ nº 455/2022</strong>. Fonte oficial e obrigatória.</p>
+</div>
+<div class="feature-card">
+<h3>📊 Fonte Complementar: DataJud</h3>
+<p>Uso secundário/suplementar para movimentações processuais públicas <strong>não publicadas em diário</strong>. Omite CPFs/Partes e tem latência inerente na remessa pelos tribunais.</p>
+</div>
+<div class="feature-card">
+<h3>🔐 Interface MNI Autenticada (Cofre Local Go :9090)</h3>
+<p>Conexão <strong>mTLS direta</strong> com Certificado Digital A1 hospedado <strong>exclusivamente no cofre local</strong>. <strong>Proibido</strong> envio de .pfx ou chave privada para servidor externo/nuvem.</p>
+</div>
+</div>
+</section>
+
+<section class="section">
+<h2>As 5 Melhorias Competitivas (P1–P5)</h2>
+<div class="grid">
+<div class="feature-card">
+<h3><span class="badge primary">P1</span> Calculadora Prazos CPC/CLT</h3>
+<p>Integração <code>BrasilAPI Feriados</code> + cache local JSON offline. Cálculo automático dias úteis <strong>CPC Art.219/220</strong> (recesso 20/dez–20/jan) e <strong>CLT Art.775</strong>. Gera <strong>texto de tempestividade</strong> pronto para petição.</p>
+</div>
+<div class="feature-card">
+<h3><span class="badge primary">P2</span> Resumo/Minuta via AL AI Cockpit</h3>
+<p>Endpoint local <code>https://hub.alsolucoes.invalid/v1/chat/completions</code> (modelo <code>auto-free</code>). Classificação: <strong>Intimação, Contagem de Prazo, Sentença/Decisão, Mero Expediente</strong>. Síntese executiva <strong>3 linhas</strong> + minuta preliminar adequada ao tipo.</p>
+</div>
+<div class="feature-card">
+<h3><span class="badge primary">P3</span> Link Cliente Ultraleve (<20KB)</h3>
+<p>Interface estática servida localmente. Acesso via <strong>token opaco</strong> (hash único por processo, sem senha). Tradução automática para <strong>Português claro</strong> (remove juridiquês).</p>
+</div>
+<div class="feature-card">
+<h3><span class="badge primary">P4</span> MCP Server Nativo</h3>
+<p><code>vigiajus_mcp.py</code> em FastMCP (stdio/HTTP). 3 tools: <code>consultar_djen_oab</code>, <code>calcular_prazo_cpc</code>, <code>resumir_andamento_ia</code>. Integração direta com clientes MCP (Claude, Cursor, etc.).</p>
+</div>
+<div class="feature-card">
+<h3><span class="badge primary">P5</span> Anonimizador LGPD Go</h3>
+<p>Engine <strong>local</strong> (Regex/máscara) executada <strong>antes</strong> de payloads para IA. Substitui CPF/CNPJ/RG/Telefone/Email/Nomes por <strong>tokens ordenados</strong> <code>[CPF_1]</code>, <code>[NOME_1]</code>, <code>[CNPJ_1]</code>. Restauração exclusiva no retorno. <strong>Exportável</strong> para Radar Sindical Pro e La Donna Studio.</p>
+</div>
+<div class="feature-card">
+<h3><span class="badge info">HUB</span> Integração BACEN SGS</h3>
+<p>Importação índices <strong>INPC (188)</strong>, <strong>IPCA (433)</strong>, <strong>SELIC (11/432)</strong> via infraestrutura Radar Sindical Pro. Cálculo liquidação prévia <strong>Precatórios/RPVs 70+</strong>. Dashboard Hub com identidade visual Dark Theme AL.</p>
+</div>
+</div>
+</section>
+
+<section class="section">
+<h2>Endpoints & Portas (Resumo)</h2>
+<div class="grid">
+<div class="feature-card"><h3>🌐 Hub Central</h3><p><code>hub-al-solucoes/vigiajus-fase2/index.html</code> — Card integrado ao dashboard AL Soluções</p></div>
+<div class="feature-card"><h3>🐍 Python API Fase 2</h3><p><code>:8001</code> — <code>/api/v1/prazos/cpc</code>, <code>/api/v1/ia/analisar-publicacao</code>, <code>/api/v1/cliente/processo</code>, <code>/api/v1/lgpd/anonimizar</code></p></div>
+<div class="feature-card"><h3>🔐 Cofre Local Go</h3><p><code>:9090</code> — A1 mTLS, AES-256-GCM, Botão de Pânico (PIN 2400). <strong>Não exposto no Hub público</strong></p></div>
+<div class="feature-card"><h3>🤖 AL AI Cockpit</h3><p><code>:8787</code> — Gateway <code>auto-free</code>, 11 provedores, Lazy Wake-Up <code>@engenharia</code>. <strong>Não exposto no Hub público</strong></p></div>
+<div class="feature-card"><h3>📡 Anonimizador Go</h3><p><code>:9091</code> — <code>/anonimizar</code>, <code>/restaurar</code>. Reutilizável Radar/La Donna.</p></div>
+<div class="feature-card"><h3>🔧 MCP Server</h3><p><code>vigiajus_mcp.py</code> — stdio/HTTP local. Tools: <code>consultar_djen_oab</code>, <code>calcular_prazo_cpc</code>, <code>resumir_andamento_ia</code></p></div>
+</div>
+</section>
+
+<section class="section">
+<h2>Segurança & Compliance</h2>
+<div class="grid">
+<div class="feature-card"><h3><span class="badge success">✓</span> Zero Custódia</h3><p>Nenhuma chave, token ou credencial no frontend/GitHub. Cofre A1 apenas na RAM local.</p></div>
+<div class="feature-card"><h3><span class="badge success">✓</span> LGPD 100% Retention</h3><p>Anonimização <strong>antes</strong> de enviar para IA. Restauração <strong>após</strong> resposta. Zero vazamento CPF/CNPJ.</p></div>
+<div class="feature-card"><h3><span class="badge success">✓</span> MODO_EXECUCAO_REAL = False</h3><p>Executor apenas simula. Margem isolada. Teto alavancagem no .env local.</p></div>
+<div class="feature-card"><h3><span class="badge success">✓</span> Identidade Visual AL</h3><p>Dark Theme, acabamentos cinza metálico, tipografia Inter/IBM Plex Sans.</p></div>
+</div>
+</section>
+
+<section class="section">
+<h2>Como Testar Localmente</h2>
+<div class="grid">
+<div class="feature-card"><h3>1. Iniciar AL AI Cockpit</h3><p><code>cd produtos/al_ai_cockpit && python cockpit_gateway.py</code> → <code>https://hub.alsolucoes.invalid</code></p></div>
+<div class="feature-card"><h3>2. Iniciar API Fase 2</h3><p><code>cd produtos/vigiajus_fase2 && python api_fase2.py</code> → <code>https://hub.alsolucoes.invalid</code></p></div>
+<div class="feature-card"><h3>3. Iniciar Anonimizador Go</h3><p><code>cd produtos/vigiajus_fase2 && go run anonimizador_lgpd.go</code> → <code>https://hub.alsolucoes.invalid</code></p></div>
+<div class="feature-card"><h3>4. Testar MCP</h3><p><code>cd produtos/vigiajus_fase2 && python vigiajus_mcp.py</code> (stdio para clientes MCP)</p></div>
+</div>
+<p style="margin-top:16px;color:var(--text-muted);font-size:12px">Para Cofre A1 (:9090) e Go Worker (:8080), usar binários compilados da Fase 1 (<code>main.go</code>, <code>cofre_local.go</code>).</p>
+</section>
+
+<footer class="footer">
+<p>VigiaJus Nacional 24h — Fase 2 (R109) • AL Soluções • Custo R$ 0,00 • Local-First • Zero-Knowledge</p>
+<p style="margin-top:4px;"><a href="../index.html">← Voltar ao Hub AL Soluções</a> | <a href="../vigiajus-nacional-24h/index.html">Fase 1 (Torre de Controle)</a></p>
+</footer>
+</div>
+</body>
+</html>

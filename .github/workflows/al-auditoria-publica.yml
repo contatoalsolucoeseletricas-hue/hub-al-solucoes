@@ -1,0 +1,56 @@
+name: CI Auditoria Publica Zero Bug
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  audit-and-validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout do código
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Gitleaks (Anti-Vazamento de Segredos)
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Semgrep Security Scan
+        uses: returntocorp/semgrep-action@v1
+        with:
+          config: p/secrets p/javascript
+
+      - name: Validar Tamanho Máximo de Páginas HTML (< 100 KB)
+        run: |
+          echo "Verificando tamanho de arquivos HTML públicos..."
+          LARGE_FILES=$(find . -maxdepth 3 -name "*.html" -size +100k)
+          if [ -n "$LARGE_FILES" ]; then
+            echo "ERRO: Arquivos HTML excedem o limite de 100 KB:"
+            echo "$LARGE_FILES"
+            exit 1
+          else
+            echo "OK: Todos os HTMLs públicos estão dentro do limite (< 100 KB)."
+          fi
+
+      - name: Barrar transition: all em HTML e CSS Públicos
+        run: |
+          echo "Verificando uso ineficiente de transition: all em arquivos web públicos..."
+          TRANSITION_ALL=$(grep -rnE "transition:\s*all" --include="*.html" --include="*.css" . || true)
+          if [ -n "$TRANSITION_ALL" ]; then
+            echo "ERRO: Uso de 'transition: all' detectado nos seguintes arquivos:"
+            echo "$TRANSITION_ALL"
+            exit 1
+          else
+            echo "OK: Nenhum 'transition: all' encontrado."
+          fi
+
+      - name: Checagem de Links Quebrados (HTMLProofer)
+        uses: chupshev/html-proofer-action@v2.0.2
+        with:
+          path: "."
+          args: "--allow-hash-href --check-html --empty-alt-ignore"
