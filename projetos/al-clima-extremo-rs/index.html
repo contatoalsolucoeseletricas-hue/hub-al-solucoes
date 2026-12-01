@@ -210,7 +210,7 @@
     map.flyTo({ center: [lon, lat], zoom: 9 });
     
     try {
-      const res = await fetch(`http://localhost:8000/api/analyze?lat=${lat}&lon=${lon}&city=${encodeURIComponent(city)}&state=${encodeURIComponent(state)}`);
+      const res = await fetch(`https://hub.alsolucoes.invalid/api/analyze?lat=${lat}&lon=${lon}&city=${encodeURIComponent(city)}&state=${encodeURIComponent(state)}`);
       if (res.ok) {
         const data = await res.json();
         renderDashboard(data);
