@@ -662,7 +662,7 @@
         tema: `Pilar ${idx+1}: Estratégia de ${objetivo} para ${nicho}`,
         legenda: `Conteúdo de alto impacto para ${nicho}. Saiba mais sobre ${objetivo}. Responda este post!`,
         hashtags: ["#EcossistemaAL", `#${nicho.replace(/\s+/g, '')}`, "#NegociosLocal"],
-        horario_sugerido: `${8 + (idx % 4):02d}:30`,
+        horario_sugerido: `${String(8 + (idx % 4)).padStart(2, '0')}:30`,
         cta: `Comente ${ctases[idx]} para receber a condição especial via Direct com PIX ${nicho}.`
       }));
     }

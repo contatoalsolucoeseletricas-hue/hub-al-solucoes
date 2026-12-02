@@ -1,205 +1,608 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>Super-App AL Soluções Master — AL Soluções</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070c17">
+<title>AL Soluções Master — Super-App Unificado (Doc 120)</title>
 <style>
-:root{
-  --bg:#05080e;--bg-elevated:#080d16;--card:#0a101a;--card-hover:#0d1624;
-  --border:#1a283c;--border-bright:#22344a;--text:#eaf0f8;--text-muted:#6b7b90;
-  --accent:#22c55e;--accent-dim:#16a34a;--gold:#ffd700;--gold-dim:#e6c200;
-  --success:#22C55E;--warning:#F59E0B;--danger:#EF4444;--purple:#8B5CF6;
-  --input-bg:#060b14;--input-border:#1a283c;--hover:#0d1624;
-  --radius:12px;--radius-sm:8px;--shadow:0 4px 24px rgba(0,0,0,0.6);
-  --shadow-glow:0 0 32px rgba(0,212,255,0.12);--transition:150ms ease;
-  --font:"Inter","IBM Plex Sans",system-ui,-apple-system,sans-serif;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{font-size:14px;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
-body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.55;min-height:100vh}
-.wrap{max-width:900px;margin:0 auto;padding:24px 16px}
+  * { box-sizing: border-box; }
+  :root {
+    --bg: #070c17;
+    --card: #0d1626;
+    --card-border: #1c2b44;
+    --blue: #2563eb;
+    --blue-light: #60a5fa;
+    --amber: #f59e0b;
+    --cyan: #06b6d4;
+    --emerald: #10b981;
+    --rose: #f43f5e;
+    --text: #f8fafc;
+    --text-muted: #94a3b8;
+  }
+  html, body {
+    margin: 0; padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+  header {
+    background: linear-gradient(135deg, #091220, #131c30);
+    border-bottom: 1px solid var(--card-border);
+    padding: 22px 16px;
+  }
+  .header-wrap {
+    max-width: 1240px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .brand-logo {
+    width: 48px;
+    height: 48px;
+    background: #000;
+    border: 2px solid var(--blue-light);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 20px;
+    color: var(--blue-light);
+    position: relative;
+    box-shadow: 0 0 15px rgba(37,99,235,0.4);
+  }
+  .brand-logo span.ray {
+    color: var(--amber);
+    position: absolute;
+    font-size: 14px;
+    right: 4px;
+    top: 4px;
+  }
+  .brand-text h1 {
+    margin: 0 0 4px;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #fff;
+  }
+  .brand-text p {
+    margin: 0;
+    font-size: 12.5px;
+    color: var(--text-muted);
+  }
+  .badge-master {
+    background: rgba(37,99,235,0.15);
+    border: 1px solid var(--blue-light);
+    color: #93c5fd;
+    padding: 6px 14px;
+    border-radius: 99px;
+    font-size: 11.5px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
 
-/* Header */
-.header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px;background:linear-gradient(135deg,#04070c 0%,#060b12 100%);border:1px solid var(--border);border-radius:var(--radius);margin-bottom:24px;position:relative}
-.header::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(0,212,255,0.02),transparent);pointer-events:none}
-.logo-wrap{display:flex;align-items:center;gap:12px}
-.logo-metallic{width:44px;height:44px;background:linear-gradient(135deg,#c8d0e0 0%,#8090a8 20%,#c8d0e0 40%,#607088 60%,#c8d0e0 80%,#506078 100%);border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;letter-spacing:-0.5px;color:#0a101a;text-shadow:0 1px 2px rgba(255,255,255,0.4),0 -1px 2px rgba(0,0,0,0.3);box-shadow:0 2px 10px rgba(0,0,0,0.5),inset 0 1px 0 rgba(255,255,255,0.5),inset 0 -1px 0 rgba(0,0,0,0.3);position:relative;overflow:hidden}
-.logo-metallic::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,0.4) 0%,transparent 40%,rgba(0,0,0,0.25) 100%)}
-.logo-metallic::after{content:'';position:absolute;inset:2px;border-radius:10px;border:1px solid rgba(255,255,255,0.15)}
-.logo-text{font-weight:700;font-size:18px;letter-spacing:0.3px;background:linear-gradient(135deg,#eaf0f8 0%,#9ab0c8 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.subtitle-top{font-size:12px;color:var(--text-muted);font-weight:500;letter-spacing:0.3px}
+  .nav-tabs {
+    max-width: 1240px;
+    margin: 0 auto;
+    display: flex;
+    gap: 6px;
+    padding: 12px 16px;
+    overflow-x: auto;
+    border-bottom: 1px solid var(--card-border);
+    background: #09111f;
+  }
+  .tab-btn {
+    background: none;
+    border: 1px solid transparent;
+    color: var(--text-muted);
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.2s;
+  }
+  .tab-btn.active, .tab-btn:hover {
+    background: var(--card);
+    border-color: var(--card-border);
+    color: #fff;
+  }
+  .tab-btn.active {
+    border-color: var(--blue-light);
+    color: #93c5fd;
+    background: #0e1b33;
+  }
 
-/* Content */
-.content{display:flex;flex-direction:column;gap:20px}
-.card-main{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:28px;position:relative;overflow:hidden}
-.card-main::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--accent)}
-.card-header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:16px}
-.card-icon{width:56px;height:56px;background:var(--input-bg);border:1px solid var(--border);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:28px;flex-shrink:0}
-.card-tag{font-size:10px;padding:4px 10px;border-radius:999px;font-weight:600;letter-spacing:0.3px;text-transform:uppercase;white-space:nowrap;background:linear-gradient(135deg,var(--accent) 0%,var(--accent-dim) 100%);color:#05080e}
-.card-title{margin:0 0 8px;font-size:22px;font-weight:700;color:var(--text);letter-spacing:-0.2px}
-.card-desc{font-size:14px;color:var(--text-muted);line-height:1.6;margin-bottom:20px}
+  .wrap {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 24px 16px;
+  }
+  .tab-pane { display: none; }
+  .tab-pane.active { display: block; }
 
-/* Status & Meta */
-.status-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px;padding-bottom:16px;border-bottom:1px solid var(--border)}
-.status-badge{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:600;padding:4px 10px;border-radius:999px}
-.status-dot{width:8px;height:8px;border-radius:50%}
-.status-dot.online{background:var(--success);box-shadow:0 0 8px var(--success)}
-.status-dot.private{background:var(--warning);box-shadow:0 0 8px var(--warning)}
-.status-dot.blueprint{background:var(--purple);box-shadow:0 0 8px var(--purple)}
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 20px;
+  }
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+  }
+  .grid-4 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+  }
 
-/* Sections */
-.section{margin-bottom:24px}
-.section-title{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;color:var(--text-muted);margin-bottom:12px}
-.grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
-.meta-item{background:var(--input-bg);border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px}
-.meta-label{font-size:11px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.3px;margin-bottom:4px}
-.meta-value{font-size:13px;color:var(--text);font-family:monospace;word-break:break-all}
+  .box {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+  }
+  .box-title {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: #fff;
+  }
 
-/* Features */
-.feature-list{display:flex;flex-direction:column;gap:8px}
-.feature{display:flex;align-items:flex-start;gap:10px;font-size:13px;color:var(--text);padding:10px;background:var(--input-bg);border:1px solid var(--border);border-radius:var(--radius-sm)}
-.feature::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--accent);flex-shrink:0;margin-top:4px}
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  th {
+    padding: 10px;
+    border-bottom: 1px solid var(--card-border);
+    color: var(--text-muted);
+    text-align: left;
+    font-size: 11px;
+    text-transform: uppercase;
+  }
+  td {
+    padding: 11px 10px;
+    border-bottom: 1px solid #16243d;
+    color: #cbd5e1;
+  }
+  tr:last-child td { border-bottom: none; }
 
-/* Tools Matrix */
-.tools-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
-.tool-card{background:var(--input-bg);border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px;text-align:center;transition:transform,border-color var(--transition)}
-.tool-card:hover{border-color:var(--accent);transform:translateY(-2px)}
-.tool-name{font-size:11px;font-weight:600;color:var(--accent);text-transform:uppercase;letter-spacing:0.3px;margin-bottom:4px}
-.tool-desc{font-size:11px;color:var(--text-muted);line-height:1.4}
+  .btn {
+    background: var(--blue);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 18px;
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn:hover { background: #1d4ed8; }
+  .btn-amber { background: var(--amber); color: #070c17; }
+  .btn-amber:hover { background: #d97706; }
+  .btn-emerald { background: var(--emerald); color: #070c17; }
+  .btn-emerald:hover { background: #059669; }
 
-/* Actions */
-.actions{display:flex;gap:12px;flex-wrap:wrap;padding-top:16px;border-top:1px solid var(--border)}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;border-radius:var(--radius-sm);font-weight:600;font-size:13px;text-decoration:none;transition:transform,border-color var(--transition);border:none;cursor:pointer}
-.btn-primary{background:linear-gradient(135deg,var(--accent) 0%,var(--accent-dim) 100%);color:#05080e;box-shadow:0 2px 8px rgba(0,212,255,0.2)}
-.btn-primary:hover{transform:translateY(-1px);box-shadow:0 4px 16px rgba(0,212,255,0.35)}
-.btn-secondary{background:var(--input-bg);border:1px solid var(--border);color:var(--text)}
-.btn-secondary:hover{border-color:var(--accent);color:var(--accent)}
+  .status-tag {
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 6px;
+  }
+  .tag-ok { background: rgba(16, 185, 129, 0.2); color: #34d399; }
+  .tag-warn { background: rgba(245, 158, 11, 0.2); color: #fbbf24; }
+  .tag-blue { background: rgba(59, 130, 246, 0.2); color: #93c5fd; }
 
-/* Footer */
-.footer{margin-top:40px;padding:20px;text-align:center;color:var(--text-muted);font-size:11.5px;border-top:1px solid var(--border)}
-.footer a{color:var(--accent);text-decoration:none}
-.footer a:hover{text-decoration:underline}
-
-/* Responsive */
-@media (max-width:640px){
-  .header{flex-direction:column;gap:12px;text-align:center}
-  .actions{flex-direction:column}
-  .btn{justify-content:center}
-  .card-main{padding:20px}
-}
-
-/* Reduced motion */
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation-duration:0.01ms !important;transition-duration:0.01ms !important}
-}
+  footer {
+    text-align: center;
+    font-size: 12px;
+    color: var(--text-muted);
+    padding: 40px 16px;
+    border-top: 1px solid var(--card-border);
+    margin-top: 40px;
+  }
 </style>
-<script src="../../assets/al_assistente_vendas.js" defer></script>
+<link rel="icon" type="image/png" href="favicon_AL.png">
+<link rel="apple-touch-icon" href="favicon_AL_192.png">
 </head>
-<body data-projeto="super-app-al-solucoes-master" data-regras="">
-<div class="wrap">
-  <!-- Header -->
-  <header class="header" role="banner">
-    <div class="logo-wrap">
-      <div class="logo-metallic" aria-hidden="true">AL</div>
-      <div>
-        <div class="logo-text">Hub AL Soluções</div>
-        <div class="subtitle-top">Projeto Individual • Sites, ERPs, Apps & Grepolis</div>
+<body>
+
+<header>
+  <div class="header-wrap">
+    <div class="brand">
+      <div class="brand-logo">
+        AL<span class="ray">⚡</span>
+      </div>
+      <div class="brand-text">
+        <h1>AL Soluções Master — Super-App Unificado</h1>
+        <p>Elétrica BT/MT · Ar-Condicionado/PMOC · Construção Civil · PCM Industrial · Marketplace</p>
       </div>
     </div>
-  </header>
+    <div class="badge-master">
+      <span>★ 4 PILARES INTEGRADOS</span>
+      <span>•</span>
+      <span>REDE CREDENCIADA R$ 33/MÊS ANTI-LEILÃO</span>
+    </div>
+  </div>
+</header>
 
-  <!-- Content -->
-  <main class="content">
-    <article class="card-main">
-      <div class="card-header">
-        <span class="card-icon" aria-hidden="true">🌐</span>
-        <span class="card-tag">Sites, ERPs, Apps & Grepolis</span>
-      </div>
-      <h1 class="card-title">Super-App AL Soluções Master</h1>
-      <p class="card-desc">Ponto focal corporativo de integração de serviços AL.</p>
-
-      <div class="status-row">
-        <span class="status-badge">
-          <span class="status-dot online"></span>
-          <span>Online GitHub Pages</span>
-        </span>
-      </div>
-
-      <div class="section">
-        <div class="section-title">Matriz de Ferramentas Ativas</div>
-        <div class="grid-2">
-          <div class="meta-item">
-            <div class="meta-label">Dell i3-4005U (3,91 GB RAM)</div>
-            <div class="meta-value">React, Vite, TanStack Query</div>
-          </div>
-          <div class="meta-item">
-            <div class="meta-label">Oracle Cloud ARM64 (24 GB RAM)</div>
-            <div class="meta-value">Valkey, NATS, Meilisearch</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="section">
-        <div class="section-title">Stack Tecnológica (Pipeline R121-R124)</div>
-        <div class="tools-grid">
-          <div class="tool-card"><div class="tool-name">Python</div><div class="tool-desc">uv + Ruff (Rust)</div></div>
-          <div class="tool-card"><div class="tool-name">Web</div><div class="tool-desc">pnpm + Vite + Biome</div></div>
-          <div class="tool-card"><div class="tool-name">AppSec</div><div class="tool-desc">Gitleaks + Semgrep</div></div>
-          <div class="tool-card"><div class="tool-name">IA</div><div class="tool-desc">LiteLLM Router</div></div>
-          <div class="tool-card"><div class="tool-name">Dados</div><div class="tool-desc">DuckDB + Parquet + Docling</div></div>
-          <div class="tool-card"><div class="tool-name">Busca</div><div class="tool-desc">Orama (client-side)</div></div>
-          <div class="tool-card"><div class="tool-name">Geo</div><div class="tool-desc">PostGIS + OpenStreetMap</div></div>
-          <div class="tool-card"><div class="tool-name">Rede</div><div class="tool-desc">Tailscale + Cloudflare</div></div>
-          <div class="tool-card"><div class="tool-name">Mídia</div><div class="tool-desc">FFmpeg + Groq Whisper</div></div>
-        </div>
-      </div>
-
-      <div class="section">
-        <div class="section-title">Funcionalidades Principais</div>
-        <div class="feature-list">
-          <div class="feature">React</div>
-          <div class="feature">Vite</div>
-          <div class="feature">TanStack Query</div>
-          <div class="feature">Valkey</div>
-          <div class="feature">NATS</div>
-          <div class="feature">Meilisearch</div>
-
-        </div>
-      </div>
-
-      <div class="section">
-        <div class="section-title">Segurança & Conformidade</div>
-        <div class="feature-list">
-          <div class="feature">MODO_EXECUCAO_REAL = False (Simulação obrigatória)</div>
-          <div class="feature">Zero chaves no frontend • Cofre Argon2id/AES-256-GCM</div>
-          <div class="feature">al_clone_shield.js ativo (Modo Fantasia fora de domínios autorizados)</div>
-          <div class="feature">LGPD nativo: anonimização + Blur on Blur</div>
-          <div class="feature">R$ 0,00 custo de licença • 100% Local-First</div>
-        </div>
-      </div>
-
-      <div class="actions">
-        <a href="../../index.html" class="btn btn-secondary" target="_blank" rel="noopener">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/><path d="M5 12h14"/></svg>
-          Voltar ao Hub Central
-        </a>
-        <a href="https://contatoalsolucoeseletricas-hue.github.io/super-app-al-solucoes-master/" class="btn btn-primary" target="_blank" rel="noopener">
-          Acessar Projeto
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-        </a>
-      </div>
-    </article>
-  </main>
-
-  <!-- Footer -->
-  <div data-selo-transparencia="1" style="margin:10px 0;padding:8px 12px;border-radius:8px;background:#0f172a;border:1px solid #1e293b;color:#cbd5e1;font:600 12px/1.4 system-ui,sans-serif">⚪ Vitrine Pública (Motor roda local no Dell / Fase 2 VPS)</div><footer class="footer">
-    <p>MODO_EXECUCAO_REAL = False | Zero Custódia | Zero Chaves no Frontend | <a href="#">AL® Studio</a></p>
-    <p style="margin-top:4px;">Gerado em 30/11/2026 22:59:18 • Deploy: GitHub Pages • <a href="https://github.com/contatoalsolucoeseletricas-hue/hub-al-solucoes" target="_blank" rel="noopener">Repositório</a></p>
-  </footer>
+<div class="nav-tabs">
+  <button class="tab-btn active" onclick="setMasterTab('pilares')">🏛️ 4 Pilares Técnicos</button>
+  <button class="tab-btn" onclick="setMasterTab('marketplace')">🏆 10 Concorrentes Superados</button>
+  <button class="tab-btn" onclick="setMasterTab('profissionais')">👷 Recursos do Sistemade Profissionais</button>
+  <button class="tab-btn" onclick="setMasterTab('civil')">🏗️ Construção Civil &amp; RDO</button>
+  <button class="tab-btn" onclick="setMasterTab('industrial')">⚙️ PCM Industrial &amp; NR-33</button>
+  <button class="tab-btn" onclick="setMasterTab('plano')">💳 Plano R$ 33/mês &amp; Pix</button>
 </div>
 
-<!-- AL Clone Shield (Anti-Clonagem) -->
-<script>(function(){'use strict';const CONFIG={modo:'FANTASIA',dominiosAutorizados:['contatoalsolucoeseletricas-hue.github.io','localhost','127.0.0.1'],pixOficial:'andre8166@hotmail.com',urlHubOficial:'https://contatoalsolucoeseletricas-hue.github.io/'};function aplicarModoFantasia(){document.body.innerHTML='<div style="display:flex;justify-content:center;align-items:center;height:100vh;font-family:sans-serif;background:#f4f4f9;color:#333;"><div style="text-align:center;"><h1>Servi\u00e7o Indispon\u00edvel</h1><p>Esta p\u00e1gina n\u00e3o pode ser carregada neste ambiente.</p></div></div>';}function protegerProducao(ehDev){if(ehDev)return;window.addEventListener('contextmenu',e=>e.preventDefault());window.addEventListener('dragstart',e=>e.preventDefault());window.addEventListener('keydown',e=>{if(e.key==='F12'||(e.ctrlKey&&(e.key==='u'||e.key==='U'||e.key==='s'||e.key==='S'))){e.preventDefault();}});setInterval(()=>{const inicio=performance.now();debugger;if(performance.now()-inicio>100)aplicarModoFantasia();},1000);}function validarAmbiente(){const hostAtual=window.location.hostname.toLowerCase();const ehDev=hostAtual==='localhost'||hostAtual==='127.0.0.1';const ehAutorizado=CONFIG.dominiosAutorizados.some(dom=>hostAtual===dom||hostAtual.endsWith('.'+dom));protegerProducao(ehDev);if(!ehAutorizado){console.warn('[AL Clone Shield] Alerta: Dom\u00ednio n\u00e3o autorizado detectado:',hostAtual);document.querySelectorAll('[data-pix]').forEach(el=>{el.textContent=CONFIG.pixOficial;if(el.tagName==='INPUT')el.value=CONFIG.pixOficial;});if(CONFIG.modo==='FANTASIA'){aplicarModoFantasia();}else if(CONFIG.modo==='REDIRECT'){setTimeout(()=>{window.location.href=CONFIG.urlHubOficial;},2000);}}}if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',validarAmbiente);}else{validarAmbiente();}})();</script>
+<main class="wrap">
+
+  <!-- ABA 1: OS 4 PILARES TÉCNICOS UNIFICADOS -->
+  <div id="mtab-pilares" class="tab-pane active">
+    <div class="grid-4" style="margin-bottom: 20px;">
+      <div class="box" style="border-top: 3px solid var(--amber);">
+        <div style="font-size: 26px; margin-bottom: 8px;">⚡</div>
+        <b style="font-size: 15px; color: #fff; display: block;">Pilar A: Elétrica BT &amp; MT</b>
+        <p style="font-size: 11.5px; color: var(--text-muted); line-height: 1.5; margin: 6px 0 12px;">
+          NBR 5410, NBR 14039, 27 RICs Brasil, Dutotec 40%, SPDA NBR 5419:2026, PPCI e Leitor de Foto/PDF.
+        </p>
+        <span class="status-tag tag-ok">✓ 100% Homologado</span>
+      </div>
+
+      <div class="box" style="border-top: 3px solid var(--cyan);">
+        <div style="font-size: 26px; margin-bottom: 8px;">❄️</div>
+        <b style="font-size: 15px; color: #fff; display: block;">Pilar B: Clima &amp; PMOC</b>
+        <p style="font-size: 11.5px; color: var(--text-muted); line-height: 1.5; margin: 6px 0 12px;">
+          PMOC Lei 13.589/2018, Carga Térmica BTU, Ficha Viva QR Code na evaporadora e Orçamento 3 Opções.
+        </p>
+        <span class="status-tag tag-ok">✓ 100% Homologado</span>
+      </div>
+
+      <div class="box" style="border-top: 3px solid var(--emerald);">
+        <div style="font-size: 26px; margin-bottom: 8px;">🏗️</div>
+        <b style="font-size: 15px; color: #fff; display: block;">Pilar C: Construção Civil</b>
+        <p style="font-size: 11.5px; color: var(--text-muted); line-height: 1.5; margin: 6px 0 12px;">
+          RDO Digital off-line com GPS/Horário, Pinos em Planta Baixa (Fieldwire) e Calculadora de Concreto.
+        </p>
+        <span class="status-tag tag-ok">✓ 100% Homologado</span>
+      </div>
+
+      <div class="box" style="border-top: 3px solid var(--rose);">
+        <div style="font-size: 26px; margin-bottom: 8px;">⚙️</div>
+        <b style="font-size: 15px; color: #fff; display: block;">Pilar D: PCM Industrial</b>
+        <p style="font-size: 11.5px; color: var(--text-muted); line-height: 1.5; margin: 6px 0 12px;">
+          Árvore de Ativos com QR Code, MTBF/MTTR, LOTO (Bloqueio/Etiquetagem) e Permissão de Trabalho NR-33/NR-35.
+        </p>
+        <span class="status-tag tag-ok">✓ 100% Homologado</span>
+      </div>
+    </div>
+
+    <div class="box">
+      <div class="box-title">
+        <span>Matriz de Integração Central — Todos os 4 Pilares no Mesmo Painel</span>
+        <span style="font-size: 11px; color: var(--cyan);">Sem fragmentação de softwares</span>
+      </div>
+      <p style="font-size: 13px; color: #cbd5e1; line-height: 1.6;">
+        O <b>AL Soluções Master</b> unifica o canteiro de obras, a subestação de média tensão, as rotinas de higienização de ar-condicionado e a manutenção preventiva das linhas de fábrica em um único ecossistema PWA, com suporte completo para celular (POCO / MIUI 14) e desktop, operando 100% em rede local com espelho permanente 24h.
+      </p>
+    </div>
+  </div>
+
+  <!-- ABA 2: 10 CONCORRENTES SUPERADOS -->
+  <div id="mtab-marketplace" class="tab-pane">
+    <div class="box">
+      <div class="box-title">
+        <span>Benchmark: Os 10 Principais Concorrentes Superados em 1 Só Super-App</span>
+        <span style="font-size: 11px; color: var(--emerald); font-weight: bold;">R$ 0,00 de Custo de Plataforma</span>
+      </div>
+      <div style="overflow-x: auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Concorrente</th>
+              <th>Nicho / Mercado</th>
+              <th>Modelo Tradicional Abusivo</th>
+              <th>Superação no AL Soluções Master</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>1. GetNinjas</b></td>
+              <td>Marketplace Geral (BR)</td>
+              <td>Cobra "moedas" por lead sem garantia de fechar</td>
+              <td><span style="color: #34d399;">Acesso 100% gratuito sem leilão predatório</span></td>
+            </tr>
+            <tr>
+              <td><b>2. Triider</b></td>
+              <td>Reformas &amp; Manutenção</td>
+              <td>Retenção de comissão de até 20% do serviço</td>
+              <td><span style="color: #34d399;">Contato direto e pagamento integral ao técnico</span></td>
+            </tr>
+            <tr>
+              <td><b>3. Engehall (Meu Ajudante)</b></td>
+              <td>Elétrica Predial</td>
+              <td>Orçamentos básicos sem suite completa</td>
+              <td><span style="color: #34d399;">Suite BT/MT com 27 RICs, Dutotec e DXF/PDF</span></td>
+            </tr>
+            <tr>
+              <td><b>4. Habitissimo</b></td>
+              <td>Obras &amp; Reformas</td>
+              <td>Venda do mesmo contato para 4 ou 5 concorrentes</td>
+              <td><span style="color: #34d399;">Regra Anti-Leilão: 1 cliente = 1 técnico qualificado</span></td>
+            </tr>
+            <tr>
+              <td><b>5. Cronoshare</b></td>
+              <td>Serviços Locais</td>
+              <td>Cobrança por visualização de número</td>
+              <td><span style="color: #34d399;">Geolocalização em tempo real sem taxa por clique</span></td>
+            </tr>
+            <tr>
+              <td><b>6. Produttivo</b></td>
+              <td>Gestão PMOC</td>
+              <td>Assinatura mensal cara por usuário</td>
+              <td><span style="color: #34d399;">PMOC completo vitalício com QR Code e laudo ART</span></td>
+            </tr>
+            <tr>
+              <td><b>7. Tractian</b></td>
+              <td>CMMS Industrial</td>
+              <td>Licenciamento enterprise de milhares de reais</td>
+              <td><span style="color: #34d399;">PCM completo, MTBF/MTTR e LOTO a R$ 0,00</span></td>
+            </tr>
+            <tr>
+              <td><b>8. Diário de Obra Online</b></td>
+              <td>RDO Civil</td>
+              <td>Mensalidade por canteiro de obras</td>
+              <td><span style="color: #34d399;">RDO mobile off-line com carimbo GPS ilimitado</span></td>
+            </tr>
+            <tr>
+              <td><b>9. Fieldwire (Hilti)</b></td>
+              <td>Pinos em Planta</td>
+              <td>Cobrança por folha de projeto e usuário</td>
+              <td><span style="color: #34d399;">Pinos as-built em PDF nativo sem restrição</span></td>
+            </tr>
+            <tr>
+              <td><b>10. Checkatrade (UK)</b></td>
+              <td>Validação Técnica</td>
+              <td>Verificação restrita ao Reino Unido</td>
+              <td><span style="color: #34d399;">Dossiê completo com CREA, CFT, NRs, CA e Calibração</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ABA 3: Recursos do SistemaDE PROFISSIONAIS VERIFICADOS -->
+  <div id="mtab-profissionais" class="tab-pane">
+    <div class="box">
+      <div class="box-title">
+        <span>Rede de Profissionais Homologados — Dossiê Técnico Verificado</span>
+        <span style="font-size: 11px; color: var(--emerald);">Garantia AL Soluções</span>
+      </div>
+      <div class="grid-2" style="margin-top: 14px;">
+        
+        <!-- CARD TÉCNICO 1 -->
+        <div style="background: #091222; border: 1.5px solid var(--emerald); border-radius: 14px; padding: 18px;">
+          <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+            <div>
+              <b style="font-size: 16px; color: #fff;">André Luís (Responsável Geral)</b>
+              <div style="font-size: 11.5px; color: var(--amber); margin-top: 2px;">CREA-RS Homologado · Canoas/RS</div>
+            </div>
+            <span class="status-tag tag-ok">✓ VERIFICADO MESTRE</span>
+          </div>
+          <div style="font-size: 12px; line-height: 1.7; color: #cbd5e1; margin-top: 12px;">
+            <div><b>Especialidades:</b> BT/MT, Subestações, PMOC, SPDA NBR 5419, PPCI Bombeiros</div>
+            <div><b>Normas em Dia:</b> NR-10 (Val: 11/2027), NR-10 SEP, NR-35, NR-33</div>
+            <div><b>Instrumentos Calibrados:</b> Fluke True RMS, Megôhmetro 5kV, Termovisor FLIR</div>
+            <div><b>EPIs com CA:</b> Capacete Classe B, Luvas 10kV, Bota Dielétrica</div>
+          </div>
+        </div>
+
+        <!-- CARD TÉCNICO 2 -->
+        <div style="background: #091222; border: 1px solid var(--card-border); border-radius: 14px; padding: 18px;">
+          <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+            <div>
+              <b style="font-size: 16px; color: #fff;">Carlos Eduardo M. (Parceiro Credenciado)</b>
+              <div style="font-size: 11.5px; color: var(--cyan); margin-top: 2px;">CFT/CRT-04 Ativo · Porto Alegre/RS</div>
+            </div>
+            <span class="status-tag tag-ok">✓ CREDENCIADO</span>
+          </div>
+          <div style="font-size: 12px; line-height: 1.7; color: #cbd5e1; margin-top: 12px;">
+            <div><b>Especialidades:</b> Climatização Split/VRF, Manutenção Civil, RDO</div>
+            <div><b>Normas em Dia:</b> NR-35 (Val: 08/2027), NR-10 Básica, ASO Ocupacional</div>
+            <div><b>Instrumentos Calibrados:</b> Bomba de Vácuo 12 CFM, Vacuômetro Digital, Manifold R-32</div>
+            <div><b>Plano Ativo:</b> Credenciado R$ 33/mês (Regra Anti-Leilão Ativa)</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ABA 4: CONSTRUÇÃO CIVIL & RDO -->
+  <div id="mtab-civil" class="tab-pane">
+    <div class="grid-2">
+      <div class="box">
+        <div class="box-title">
+          <span>Relatório Diário de Obra (RDO Digital Off-line)</span>
+          <span style="font-size: 11px; color: var(--emerald);">Carimbo GPS / Horário</span>
+        </div>
+        <div style="font-size: 12.5px; line-height: 1.7; color: #cbd5e1;">
+          <div><b>Obra:</b> Edifício Residencial Parque Canoas #OBRA-104</div>
+          <div><b>Condições Climáticas:</b> Manhã: Ensolarado · Tarde: Nublado (Sem chuva)</div>
+          <div><b>Mão de Obra Própria:</b> 1 Engenheiro, 2 Oficiais Eletricistas, 2 Pedreiros</div>
+          <div><b>Mão de Obra Terceirizada:</b> 3 Pintores (Gesso e Selador)</div>
+          <div><b>Equipamentos em Uso:</b> 1 Andaime Fachadeiro, 1 Betoneira 400L, 2 Furadeiras SDS</div>
+          <div><b>Atividades Realizadas:</b> Conclusão da tubulação de entrada CEEE e fiação da prumada.</div>
+        </div>
+        <button class="btn btn-emerald" style="width: 100%; margin-top: 14px;" onclick="alert('RDO emitido e assinado com carimbo temporal!')">
+          📝 Exportar RDO em PDF com Assinatura Digital
+        </button>
+      </div>
+
+      <div class="box">
+        <div class="box-title">
+          <span>Pinos em Planta Baixa (Estilo Fieldwire)</span>
+          <span style="font-size: 11px; color: var(--cyan);">As-Built Interativo</span>
+        </div>
+        <div style="border: 1px solid var(--card-border); border-radius: 12px; padding: 20px; background: #070d18; text-align: center;">
+          <div style="font-size: 28px; margin-bottom: 6px;">🗺️</div>
+          <b style="font-size: 13px; color: #fff;">Planta Pavimento Tipo (PDF/DWG Vetorizado)</b>
+          <div style="font-size: 11.5px; color: var(--text-muted); margin: 6px 0 12px;">
+            Pino 01: Tomada 20A Bancada Cozinha (Concluída) · Pino 02: Quadro de Distribuição (Montado) · Pino 03: Ponto de Ar Inverter (Pressurizado).
+          </div>
+          <button class="btn" onclick="alert('Planta interativa aberta no celular!')">Visualizar Pinos da Obra</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ABA 5: PCM INDUSTRIAL & NR-33 -->
+  <div id="mtab-industrial" class="tab-pane">
+    <div class="grid-2">
+      <div class="box">
+        <div class="box-title">
+          <span>PCM Industrial &amp; Indicadores de Confiabilidade</span>
+          <span style="font-size: 11px; color: var(--cyan);">Disponibilidade 99.4%</span>
+        </div>
+        <div style="font-size: 13px; line-height: 1.8; color: #cbd5e1;">
+          <div><b>MTBF (Tempo Médio Entre Falhas):</b> 340 horas de operação contínua</div>
+          <div><b>MTTR (Tempo Médio de Reparo):</b> 1.8 horas</div>
+          <div><b>Árvore de Ativos:</b> Linha 02 &gt; Prensa Hidráulica &gt; Unidade Hidráulica 75HP</div>
+          <div><b>Procedimento LOTO:</b> Cadeado Vermelho #04 + Garra de Bloqueio Elétrico 480V</div>
+        </div>
+        <button class="btn btn-amber" style="width: 100%; margin-top: 14px;" onclick="alert('Ordem de Serviço Industrial aberta!')">
+          ⚙️ Abrir OS Industrial com QR Code
+        </button>
+      </div>
+
+      <div class="box">
+        <div class="box-title">
+          <span>Permissão de Entrada e Trabalho (PET) — NR-33 &amp; NR-35</span>
+          <span style="font-size: 11px; color: var(--rose);">Segurança Máxima</span>
+        </div>
+        <div style="font-size: 12.5px; line-height: 1.7; color: #cbd5e1;">
+          <div><b>Espaço Confinado:</b> Caixa Subterrânea de Média Tensão 13.8kV</div>
+          <div><b>Medição de Gases:</b> Oxigênio 20.9% (Normal) · Inflamáveis 0% · CO 0 ppm</div>
+          <div><b>Vigia de Entrada:</b> Treinado e posicionado no acesso exterior com rádio</div>
+          <div><b>Trabalho em Altura (NR-35):</b> Cinto paraquedista duplo talabarte com trava-quedas</div>
+        </div>
+        <button class="btn" style="width: 100%; margin-top: 14px; background: #e11d48;" onclick="alert('PET NR-33 assinada pelo Supervisor de Entrada!')">
+          🛡️ Validar PET NR-33 / NR-35 com Assinatura
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ABA 6: PLANO R$ 33/MÊS & REGRA ANTI-LEILÃO -->
+  <div id="mtab-plano" class="tab-pane">
+    <div class="grid-2">
+      <div class="box" style="border: 2px solid var(--blue-light);">
+        <div class="box-title">
+          <span>Credenciamento Profissional AL Soluções — R$ 33,00 / mês</span>
+          <span style="font-size: 11px; background: rgba(37,99,235,0.2); color: #93c5fd; padding: 2px 8px; border-radius: 6px; font-weight: bold;">PIX AUTOMÁTICO</span>
+        </div>
+        <p style="font-size: 12.5px; color: #cbd5e1; line-height: 1.6;">
+          Diferente dos marketplaces abusivos que cobram por moedas ou arrancam 20% do seu serviço, no <b>AL Soluções Master</b> você paga apenas uma taxa simbólica de manutenção de <b>R$ 33,00 por mês</b> via Pix e recebe clientes diretos no seu WhatsApp!
+        </p>
+
+        <div style="display: flex; gap: 16px; align-items: center; background: #070d18; padding: 14px; border-radius: 12px; margin-top: 10px;">
+          <div style="background: #fff; padding: 8px; border-radius: 8px; flex-shrink: 0;">
+            <svg width="100" height="100" viewBox="0 0 100 100" fill="#070c17">
+              <path d="M0,0 h30 v30 h-30 z M5,5 v20 h20 v-20 z M10,10 h10 v10 h-10 z M70,0 h30 v30 h-30 z M75,5 v20 h20 v-20 z M80,10 h10 v10 h-10 z M0,70 h30 v30 h-30 z M5,75 v20 h20 v-20 z M10,80 h10 v10 h-10 z M40,10 h10 v10 h-10 z M55,5 h10 v15 h-10 z M40,35 h20 v10 h-20 z M10,45 h15 v10 h-15 z M70,40 h15 v20 h-15 z M35,60 h15 v15 h-15 z M60,65 h15 v10 h-15 z M80,75 h15 v15 h-15 z M45,85 h20 v10 h-20 z"/>
+            </svg>
+          </div>
+          <div style="font-size: 12px; line-height: 1.6; color: #cbd5e1;">
+            <div><b>Chave Pix:</b> pix@alsolucoes.eng.br</div>
+            <div><b>Valor Mensalidade:</b> R$ 33,00 (Sem surpresas)</div>
+            <div><b>Benefício:</b> Selo Verificado + Perfil Público no Hub Central</div>
+            <div><b>Ativação:</b> Imediata após envio do comprovante</div>
+          </div>
+        </div>
+
+        <button class="btn btn-emerald" style="width: 100%; margin-top: 14px;" onclick="alert('Chave Pix copiada com sucesso!')">
+          💳 Copiar Código Pix Copia e Cola (R$ 33,00)
+        </button>
+      </div>
+
+      <div class="box">
+        <div class="box-title">
+          <span>Regra Anti-Leilão de Contato (Exclusividade Técnica)</span>
+          <span style="font-size: 11px; color: var(--emerald);">Proteção ao Técnico</span>
+        </div>
+        <div style="font-size: 12.5px; line-height: 1.7; color: #cbd5e1;">
+          <p>
+            No GetNinjas e Habitissimo, o telefone de uma senhora que precisa de um chuveiro é vendido para 4 eletricistas ao mesmo tempo. O resultado é guerra predatória de preços onde ninguém ganha.
+          </p>
+          
+          <div style="background: rgba(16, 185, 129, 0.12); border: 1.5px solid var(--emerald); border-radius: 12px; padding: 16px; color: #34d399; font-weight: 600; line-height: 1.6;">
+            <b>✓ REGRA ANTI-LEILÃO DE CONTATO (DOC 120 — SEÇÃO 7.3):</b><br>
+            • <b>Cliente 100% Grátis (R$ 0,00):</b> O solicitante nunca paga para abrir pedido nem tem seus dados expostos publicamente.<br>
+            • <b>Máximo de 3 a 4 Profissionais Qualificados por Pedido:</b> Em vez de jogar o contato no leilão predatório para 20 concorrentes se canibalizarem, a plataforma direciona o lead exclusivamente para os 3 ou 4 parceiros mais próximos (com NRs em dia, ferramentas calibradas e menor custo de deslocamento R$/km).<br>
+            • <b>Alerta Silencioso de Área de Risco:</b> Cruzamento automático com o mapa de risco de Canoas/POA para segurança do profissional.
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  ⚡ AL Soluções Master · Super-App Unificado · Doc 120 · Canoas/RS · André Luís · CREA-RS
+</footer>
+
+<script>
+  function setMasterTab(name) {
+    document.querySelectorAll('.tab-btn').forEach(b => {
+      b.classList.remove('active');
+      const oc = b.getAttribute('onclick');
+      if (oc && oc.includes("'" + name + "'")) {
+        b.classList.add('active');
+      }
+    });
+    document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+    const tp = document.getElementById('mtab-' + name);
+    if (tp) tp.classList.add('active');
+  }
+</script>
+
+
+<!-- AL_MARCA_REGISTRADA_R78 -->
+<div style="max-width:920px;margin:24px auto 16px;padding:14px 18px;border-radius:14px;border:1px solid #38bdf8;background:linear-gradient(135deg,#09111f,#0f172a);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;box-shadow:0 6px 20px rgba(6,182,212,0.18);">
+  <div style="display:flex;align-items:center;gap:12px;">
+    <img src="logo_AL_transparente.png" alt="AL Oficial" style="height:40px;width:auto;display:block;">
+    <div style="color:#f8fafc;font-family:system-ui,sans-serif;">
+      <div style="font-weight:800;font-size:14px;letter-spacing:0.02em;">Marca Registrada • Patrocinado e Desenvolvido por AL</div>
+      <div style="font-size:12px;color:#94a3b8;">Ecossistema Oficial AL Soluções · Canoas/RS</div>
+    </div>
+  </div>
+  <img src="banner_patrocinado_AL.jpg" alt="Patrocinado por AL" style="height:48px;width:auto;border-radius:8px;border:1px solid rgba(56,189,248,0.4);">
+</div>
+
+<script src="../../al_clone_shield.js" defer></script>
+<script src="../../assets/al_assistente_vendas.js" defer></script>
 </body>
 </html>

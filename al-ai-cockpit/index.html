@@ -739,7 +739,7 @@ async function showProviderModels(pid) {
   }
 }
 
-function renderModelsList(container, pid, models) {
+async function renderModelsList(container, pid, models) {
   const annotations = (await fetchJSON('/dashboard/backup?include_keys=false')).config?.annotations || {};
   container.innerHTML = models.map(m => {
     const key = `${pid}/${m.id}`;
@@ -776,7 +776,7 @@ async function saveAnnotation(pid, modelId, annotation) {
 }
 
 function escapeHtml(text) {
-  return text.replace(/&/g,'&').replace(/</g,'<').replace(/>/g,'>').replace(/"/g,'"').replace(/'/g,''');
+  return text.replace(/&/g,'&').replace(/</g,'<').replace(/>/g,'>').replace(/"/g,'"').replace(/'/g,"'");
 }
 
 // ==================== CARD 4: QUICK START ====================

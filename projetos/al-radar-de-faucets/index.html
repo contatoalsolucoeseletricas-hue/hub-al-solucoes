@@ -2,203 +2,128 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>AL Radar de Faucets — AL Soluções</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AL Radar de Faucets</title>
 <style>
-:root{
-  --bg:#05080e;--bg-elevated:#080d16;--card:#0a101a;--card-hover:#0d1624;
-  --border:#1a283c;--border-bright:#22344a;--text:#eaf0f8;--text-muted:#6b7b90;
-  --accent:#00d4ff;--accent-dim:#009fc4;--gold:#ffd700;--gold-dim:#e6c200;
-  --success:#22C55E;--warning:#F59E0B;--danger:#EF4444;--purple:#8B5CF6;
-  --input-bg:#060b14;--input-border:#1a283c;--hover:#0d1624;
-  --radius:12px;--radius-sm:8px;--shadow:0 4px 24px rgba(0,0,0,0.6);
-  --shadow-glow:0 0 32px rgba(0,212,255,0.12);--transition:150ms ease;
-  --font:"Inter","IBM Plex Sans",system-ui,-apple-system,sans-serif;
-}
 *{box-sizing:border-box;margin:0;padding:0}
-html{font-size:14px;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
-body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.55;min-height:100vh}
-.wrap{max-width:900px;margin:0 auto;padding:24px 16px}
-
-/* Header */
-.header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px;background:linear-gradient(135deg,#04070c 0%,#060b12 100%);border:1px solid var(--border);border-radius:var(--radius);margin-bottom:24px;position:relative}
-.header::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(0,212,255,0.02),transparent);pointer-events:none}
-.logo-wrap{display:flex;align-items:center;gap:12px}
-.logo-metallic{width:44px;height:44px;background:linear-gradient(135deg,#c8d0e0 0%,#8090a8 20%,#c8d0e0 40%,#607088 60%,#c8d0e0 80%,#506078 100%);border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;letter-spacing:-0.5px;color:#0a101a;text-shadow:0 1px 2px rgba(255,255,255,0.4),0 -1px 2px rgba(0,0,0,0.3);box-shadow:0 2px 10px rgba(0,0,0,0.5),inset 0 1px 0 rgba(255,255,255,0.5),inset 0 -1px 0 rgba(0,0,0,0.3);position:relative;overflow:hidden}
-.logo-metallic::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,0.4) 0%,transparent 40%,rgba(0,0,0,0.25) 100%)}
-.logo-metallic::after{content:'';position:absolute;inset:2px;border-radius:10px;border:1px solid rgba(255,255,255,0.15)}
-.logo-text{font-weight:700;font-size:18px;letter-spacing:0.3px;background:linear-gradient(135deg,#eaf0f8 0%,#9ab0c8 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.subtitle-top{font-size:12px;color:var(--text-muted);font-weight:500;letter-spacing:0.3px}
-
-/* Content */
-.content{display:flex;flex-direction:column;gap:20px}
-.card-main{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:28px;position:relative;overflow:hidden}
-.card-main::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--accent)}
-.card-header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:16px}
-.card-icon{width:56px;height:56px;background:var(--input-bg);border:1px solid var(--border);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:28px;flex-shrink:0}
-.card-tag{font-size:10px;padding:4px 10px;border-radius:999px;font-weight:600;letter-spacing:0.3px;text-transform:uppercase;white-space:nowrap;background:linear-gradient(135deg,var(--accent) 0%,var(--accent-dim) 100%);color:#05080e}
-.card-title{margin:0 0 8px;font-size:22px;font-weight:700;color:var(--text);letter-spacing:-0.2px}
-.card-desc{font-size:14px;color:var(--text-muted);line-height:1.6;margin-bottom:20px}
-
-/* Status & Meta */
-.status-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px;padding-bottom:16px;border-bottom:1px solid var(--border)}
-.status-badge{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:600;padding:4px 10px;border-radius:999px}
-.status-dot{width:8px;height:8px;border-radius:50%}
-.status-dot.online{background:var(--success);box-shadow:0 0 8px var(--success)}
-.status-dot.private{background:var(--warning);box-shadow:0 0 8px var(--warning)}
-.status-dot.blueprint{background:var(--purple);box-shadow:0 0 8px var(--purple)}
-
-/* Sections */
-.section{margin-bottom:24px}
-.section-title{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;color:var(--text-muted);margin-bottom:12px}
-.grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
-.meta-item{background:var(--input-bg);border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px}
-.meta-label{font-size:11px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.3px;margin-bottom:4px}
-.meta-value{font-size:13px;color:var(--text);font-family:monospace;word-break:break-all}
-
-/* Features */
-.feature-list{display:flex;flex-direction:column;gap:8px}
-.feature{display:flex;align-items:flex-start;gap:10px;font-size:13px;color:var(--text);padding:10px;background:var(--input-bg);border:1px solid var(--border);border-radius:var(--radius-sm)}
-.feature::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--accent);flex-shrink:0;margin-top:4px}
-
-/* Tools Matrix */
-.tools-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
-.tool-card{background:var(--input-bg);border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px;text-align:center;transition:transform,border-color var(--transition)}
-.tool-card:hover{border-color:var(--accent);transform:translateY(-2px)}
-.tool-name{font-size:11px;font-weight:600;color:var(--accent);text-transform:uppercase;letter-spacing:0.3px;margin-bottom:4px}
-.tool-desc{font-size:11px;color:var(--text-muted);line-height:1.4}
-
-/* Actions */
-.actions{display:flex;gap:12px;flex-wrap:wrap;padding-top:16px;border-top:1px solid var(--border)}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;border-radius:var(--radius-sm);font-weight:600;font-size:13px;text-decoration:none;transition:transform,border-color var(--transition);border:none;cursor:pointer}
-.btn-primary{background:linear-gradient(135deg,var(--accent) 0%,var(--accent-dim) 100%);color:#05080e;box-shadow:0 2px 8px rgba(0,212,255,0.2)}
-.btn-primary:hover{transform:translateY(-1px);box-shadow:0 4px 16px rgba(0,212,255,0.35)}
-.btn-secondary{background:var(--input-bg);border:1px solid var(--border);color:var(--text)}
-.btn-secondary:hover{border-color:var(--accent);color:var(--accent)}
-
-/* Footer */
-.footer{margin-top:40px;padding:20px;text-align:center;color:var(--text-muted);font-size:11.5px;border-top:1px solid var(--border)}
-.footer a{color:var(--accent);text-decoration:none}
-.footer a:hover{text-decoration:underline}
-
-/* Responsive */
-@media (max-width:640px){
-  .header{flex-direction:column;gap:12px;text-align:center}
-  .actions{flex-direction:column}
-  .btn{justify-content:center}
-  .card-main{padding:20px}
-}
-
-/* Reduced motion */
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation-duration:0.01ms !important;transition-duration:0.01ms !important}
-}
+:root{--al-metal:#b8bcc0;--al-metal-dark:#8a8f94;--al-metal-light:#d4d8dc;--al-bg:#0d0d0d;--al-bg-card:#141414;--al-border:#2a2e32;--al-text:#e8ebef;--al-text-dim:#9aa0a6;--al-accent:#00d4aa;--al-warn:#ffb800;--al-danger:#ff4757;--al-radius:8px;--al-transition:150ms ease}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--al-bg);color:var(--al-text);line-height:1.5;min-height:100vh}
+.container{max-width:980px;margin:0 auto;padding:24px 16px}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;padding-bottom:16px;border-bottom:1px solid var(--al-border)}
+.logo{display:flex;align-items:center;gap:10px}
+.logo svg{width:36px;height:36px}
+.logo h1{font-size:1.25rem;font-weight:700;letter-spacing:-0.5px;background:linear-gradient(135deg,var(--al-metal-light) 0%,var(--al-metal) 50%,var(--al-metal-dark) 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.logo span{font-size:0.7rem;font-weight:600;color:var(--al-accent);text-transform:uppercase;letter-spacing:1px}
+.status-badge{font-size:0.7rem;padding:4px 10px;border-radius:999px;background:rgba(0,212,170,0.15);color:var(--al-accent);font-weight:600}
+main{display:grid;gap:16px}
+.panel{background:var(--al-bg-card);border:1px solid var(--al-border);border-radius:var(--al-radius);overflow:hidden}
+.panel-header{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid var(--al-border);background:linear-gradient(90deg,rgba(184,188,192,0.05),transparent)}
+.panel-header h2{font-size:0.9rem;font-weight:600;color:var(--al-metal-light)}
+.platform-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;padding:16px}
+.platform-card{background:var(--al-bg);border:1px solid var(--al-border);border-radius:var(--al-radius);padding:14px;transition:transform var(--al-transition),box-shadow var(--al-transition),border-color var(--al-transition)}
+.platform-card:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,0.4);border-color:var(--al-metal-dark)}
+.platform-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.platform-name{font-weight:600;font-size:0.9rem;color:var(--al-metal-light)}
+.platform-currency{font-size:0.7rem;padding:2px 8px;border-radius:4px;background:rgba(184,188,192,0.15);color:var(--al-metal);font-weight:600}
+.field-row{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--al-border);font-size:0.8rem}
+.field-row:last-child{border-bottom:none}
+.field-label{color:var(--al-text-dim)}
+.field-value{color:var(--al-text);font-weight:500;text-align:right;max-width:60%;word-break:break-all}
+.yield-row .field-value{color:var(--al-accent);font-weight:700}
+.status-row .field-value{font-weight:700}
+.status-pagando{color:var(--al-accent)}
+.status-alerta{color:var(--al-warn)}
+.status-avaliacao{color:var(--al-text-dim)}
+.calculator{padding:16px;border-top:1px solid var(--al-border);background:rgba(184,188,192,0.02)}
+.calculator h3{font-size:0.8rem;font-weight:600;color:var(--al-metal);margin-bottom:12px;text-transform:uppercase;letter-spacing:0.5px}
+.calc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.calc-input{display:flex;flex-direction:column;gap:4px}
+.calc-input label{font-size:0.7rem;color:var(--al-text-dim);text-transform:uppercase;letter-spacing:0.5px}
+.calc-input input{background:var(--al-bg);border:1px solid var(--al-border);border-radius:6px;padding:8px 10px;color:var(--al-text);font-size:0.85rem;outline:none;transition:border-color var(--al-transition)}
+.calc-input input:focus{border-color:var(--al-metal)}
+.calc-result{background:rgba(0,212,170,0.1);border:1px solid var(--al-accent);border-radius:6px;padding:12px;text-align:center}
+.calc-result-value{font-size:1.25rem;font-weight:700;color:var(--al-accent)}
+.calc-result-label{font-size:0.7rem;color:var(--al-text-dim);margin-top:4px}
+.footer{text-align:center;padding:24px 16px;color:var(--al-text-dim);font-size:0.75rem}
+.footer a{color:var(--al-metal);text-decoration:none}
+.footer a:hover{color:var(--al-accent)}
+@media (max-width:480px){.container{padding:16px 12px}.platform-grid{grid-template-columns:1fr}}
 </style>
-<script src="../../assets/al_assistente_vendas.js" defer></script>
 </head>
-<body data-projeto="al-radar-de-faucets" data-regras="">
-<div class="wrap">
-  <!-- Header -->
-  <header class="header" role="banner">
-    <div class="logo-wrap">
-      <div class="logo-metallic" aria-hidden="true">AL</div>
-      <div>
-        <div class="logo-text">Hub AL Soluções</div>
-        <div class="subtitle-top">Projeto Individual • Robôs, Cripto & DeFi</div>
-      </div>
-    </div>
-  </header>
-
-  <!-- Content -->
-  <main class="content">
-    <article class="card-main">
-      <div class="card-header">
-        <span class="card-icon" aria-hidden="true">🤖</span>
-        <span class="card-tag">Robôs, Cripto & DeFi</span>
-      </div>
-      <h1 class="card-title">AL Radar de Faucets</h1>
-      <p class="card-desc">Agregador e validador de micro-recompensas crypto.</p>
-
-      <div class="status-row">
-        <span class="status-badge">
-          <span class="status-dot blueprint"></span>
-          <span>Blueprint Oracle 24 GB</span>
-        </span>
-      </div>
-
-      <div class="section">
-        <div class="section-title">Matriz de Ferramentas Ativas</div>
-        <div class="grid-2">
-          <div class="meta-item">
-            <div class="meta-label">Dell i3-4005U (3,91 GB RAM)</div>
-            <div class="meta-value">Python, aiohttp, BeautifulSoup</div>
-          </div>
-          <div class="meta-item">
-            <div class="meta-label">Oracle Cloud ARM64 (24 GB RAM)</div>
-            <div class="meta-value">Valkey, MinIO</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="section">
-        <div class="section-title">Stack Tecnológica (Pipeline R121-R124)</div>
-        <div class="tools-grid">
-          <div class="tool-card"><div class="tool-name">Python</div><div class="tool-desc">uv + Ruff (Rust)</div></div>
-          <div class="tool-card"><div class="tool-name">Web</div><div class="tool-desc">pnpm + Vite + Biome</div></div>
-          <div class="tool-card"><div class="tool-name">AppSec</div><div class="tool-desc">Gitleaks + Semgrep</div></div>
-          <div class="tool-card"><div class="tool-name">IA</div><div class="tool-desc">LiteLLM Router</div></div>
-          <div class="tool-card"><div class="tool-name">Dados</div><div class="tool-desc">DuckDB + Parquet + Docling</div></div>
-          <div class="tool-card"><div class="tool-name">Busca</div><div class="tool-desc">Orama (client-side)</div></div>
-          <div class="tool-card"><div class="tool-name">Geo</div><div class="tool-desc">PostGIS + OpenStreetMap</div></div>
-          <div class="tool-card"><div class="tool-name">Rede</div><div class="tool-desc">Tailscale + Cloudflare</div></div>
-          <div class="tool-card"><div class="tool-name">Mídia</div><div class="tool-desc">FFmpeg + Groq Whisper</div></div>
-        </div>
-      </div>
-
-      <div class="section">
-        <div class="section-title">Funcionalidades Principais</div>
-        <div class="feature-list">
-          <div class="feature">Python</div>
-          <div class="feature">aiohttp</div>
-          <div class="feature">BeautifulSoup</div>
-          <div class="feature">Valkey</div>
-          <div class="feature">MinIO</div>
-
-        </div>
-      </div>
-
-      <div class="section">
-        <div class="section-title">Segurança & Conformidade</div>
-        <div class="feature-list">
-          <div class="feature">MODO_EXECUCAO_REAL = False (Simulação obrigatória)</div>
-          <div class="feature">Zero chaves no frontend • Cofre Argon2id/AES-256-GCM</div>
-          <div class="feature">al_clone_shield.js ativo (Modo Fantasia fora de domínios autorizados)</div>
-          <div class="feature">LGPD nativo: anonimização + Blur on Blur</div>
-          <div class="feature">R$ 0,00 custo de licença • 100% Local-First</div>
-        </div>
-      </div>
-
-      <div class="actions">
-        <a href="../../index.html" class="btn btn-secondary" target="_blank" rel="noopener">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/><path d="M5 12h14"/></svg>
-          Voltar ao Hub Central
-        </a>
-        <a href="hub-al-solucoes/projetos/al-radar-de-faucets/index.html" class="btn btn-primary" target="_blank" rel="noopener">
-          Acessar Projeto
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-        </a>
-      </div>
-    </article>
-  </main>
-
-  <!-- Footer -->
-  <div data-selo-transparencia="1" style="margin:10px 0;padding:8px 12px;border-radius:8px;background:#0f172a;border:1px solid #1e293b;color:#cbd5e1;font:600 12px/1.4 system-ui,sans-serif">⚪ Vitrine Pública (Motor roda local no Dell / Fase 2 VPS)</div><footer class="footer">
-    <p>MODO_EXECUCAO_REAL = False | Zero Custódia | Zero Chaves no Frontend | <a href="#">AL® Studio</a></p>
-    <p style="margin-top:4px;">Gerado em 30/11/2026 22:59:18 • Deploy: GitHub Pages • <a href="https://github.com/contatoalsolucoeseletricas-hue/hub-al-solucoes" target="_blank" rel="noopener">Repositório</a></p>
-  </footer>
+<body>
+<div class="container">
+<header>
+<div class="logo">
+<svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="36" height="36" rx="8" fill="url(#grad)"/>
+<path d="M10 22V14a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-4v4h-4v-4H12a2 2 0 0 1-2-2Z" fill="#0d0d0d"/>
+<rect x="14" y="10" width="8" height="4" rx="1" fill="#00d4aa"/>
+<defs><linearGradient id="grad" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#d4d8dc"/><stop offset="50%" stop-color="#b8bcc0"/><stop offset="100%" stop-color="#8a8f94"/></linearGradient></defs>
+</svg>
+<h1>AL Radar de Faucets<span>v1.0</span></h1>
 </div>
-
-<!-- AL Clone Shield (Anti-Clonagem) -->
-<script>(function(){'use strict';const CONFIG={modo:'FANTASIA',dominiosAutorizados:['contatoalsolucoeseletricas-hue.github.io','localhost','127.0.0.1'],pixOficial:'andre8166@hotmail.com',urlHubOficial:'https://contatoalsolucoeseletricas-hue.github.io/'};function aplicarModoFantasia(){document.body.innerHTML='<div style="display:flex;justify-content:center;align-items:center;height:100vh;font-family:sans-serif;background:#f4f4f9;color:#333;"><div style="text-align:center;"><h1>Servi\u00e7o Indispon\u00edvel</h1><p>Esta p\u00e1gina n\u00e3o pode ser carregada neste ambiente.</p></div></div>';}function protegerProducao(ehDev){if(ehDev)return;window.addEventListener('contextmenu',e=>e.preventDefault());window.addEventListener('dragstart',e=>e.preventDefault());window.addEventListener('keydown',e=>{if(e.key==='F12'||(e.ctrlKey&&(e.key==='u'||e.key==='U'||e.key==='s'||e.key==='S'))){e.preventDefault();}});setInterval(()=>{const inicio=performance.now();debugger;if(performance.now()-inicio>100)aplicarModoFantasia();},1000);}function validarAmbiente(){const hostAtual=window.location.hostname.toLowerCase();const ehDev=hostAtual==='localhost'||hostAtual==='127.0.0.1';const ehAutorizado=CONFIG.dominiosAutorizados.some(dom=>hostAtual===dom||hostAtual.endsWith('.'+dom));protegerProducao(ehDev);if(!ehAutorizado){console.warn('[AL Clone Shield] Alerta: Dom\u00ednio n\u00e3o autorizado detectado:',hostAtual);document.querySelectorAll('[data-pix]').forEach(el=>{el.textContent=CONFIG.pixOficial;if(el.tagName==='INPUT')el.value=CONFIG.pixOficial;});if(CONFIG.modo==='FANTASIA'){aplicarModoFantasia();}else if(CONFIG.modo==='REDIRECT'){setTimeout(()=>{window.location.href=CONFIG.urlHubOficial;},2000);}}}if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',validarAmbiente);}else{validarAmbiente();}})();</script>
+<span class="status-badge">Event-Driven Static</span>
+</header>
+<main>
+<section class="panel" id="limercoin">
+<div class="panel-header"><h2>Limercoin (via FaucetPay)</h2></div>
+<div class="platform-grid">
+<article class="platform-card">
+<div class="platform-header"><span class="platform-name">Limercoin</span><span class="platform-currency">LMC</span></div>
+<div class="field-row"><span class="field-label">Plataforma / Moeda</span><span class="field-value">Limercoin (LMC)</span></div>
+<div class="field-row"><span class="field-label">Carteira de Saque</span><span class="field-value">FaucetPay (gateway micropagamentos)</span></div>
+<div class="field-row"><span class="field-label">Saque Mínimo</span><span class="field-value">0.0001 LMC</span></div>
+<div class="field-row"><span class="field-label">Limite Diário</span><span class="field-value">50 reivindicações/dia</span></div>
+<div class="field-row"><span class="field-label">Timer entre Claims</span><span class="field-value">15 minutos</span></div>
+<div class="field-row yield-row"><span class="field-label">Yield/Hora Estimado</span><span class="field-value" id="lmc-yield">~0.004 LMC/h</span></div>
+<div class="field-row status-row"><span class="field-label">Status Conformidade</span><span class="field-value status-pagando" id="lmc-status">Pagando</span></div>
+</article>
+</div>
+<div class="calculator">
+<h3>Calculadora de Retorno LMC</h3>
+<div class="calc-grid">
+<div class="calc-input"><label>Claims/hora</label><input type="number" id="lmc-claims" value="4" min="1" max="20" step="1"></div>
+<div class="calc-input"><label>Valor por Claim (LMC)</label><input type="number" id="lmc-value" value="0.001" min="0.0001" max="0.01" step="0.0001"></div>
+<div class="calc-input"><label>Preço LMC (US$)</label><input type="number" id="lmc-price" value="0.0005" min="0.00001" max="1" step="0.00001"></div>
+</div>
+<div class="calc-result" style="margin-top:12px"><div class="calc-result-value" id="lmc-result">$0.002/h</div><div class="calc-result-label">Retorno estimado por hora (USD)</div></div>
+</div>
+</section>
+<section class="panel" id="earnloop">
+<div class="panel-header"><h2>EarnLoop (via FaucetPay)</h2></div>
+<div class="platform-grid">
+<article class="platform-card">
+<div class="platform-header"><span class="platform-name">EarnLoop</span><span class="platform-currency">BTC/DOGE/LTC</span></div>
+<div class="field-row"><span class="field-label">Plataforma / Moeda</span><span class="field-value">EarnLoop (BTC, DOGE, LTC)</span></div>
+<div class="field-row"><span class="field-label">Carteira de Saque</span><span class="field-value">FaucetPay (gateway micropagamentos)</span></div>
+<div class="field-row"><span class="field-label">Saque Mínimo (BTC)</span><span class="field-value">0.000005 BTC</span></div>
+<div class="field-row"><span class="field-label">Saque Mínimo (DOGE)</span><span class="field-value">5 DOGE</span></div>
+<div class="field-row"><span class="field-label">Saque Mínimo (LTC)</span><span class="field-value">0.001 LTC</span></div>
+<div class="field-row"><span class="field-label">Limite Diário</span><span class="field-value">30 claims/dia por moeda</span></div>
+<div class="field-row"><span class="field-label">Timer entre Claims</span><span class="field-value">20 minutos</span></div>
+<div class="field-row yield-row"><span class="field-label">Yield/Hora Estimado</span><span class="field-value" id="el-yield">~0.0000008 BTC/h</span></div>
+<div class="field-row status-row"><span class="field-label">Status Conformidade</span><span class="field-value status-pagando" id="el-status">Pagando</span></div>
+</article>
+</div>
+<div class="calculator">
+<h3>Calculadora de Retorno EarnLoop</h3>
+<div class="calc-grid">
+<div class="calc-input"><label>Moeda</label><input type="text" id="el-coin" value="BTC" readonly style="cursor:not-allowed"></div>
+<div class="calc-input"><label>Claims/hora</label><input type="number" id="el-claims" value="3" min="1" max="10" step="1"></div>
+<div class="calc-input"><label>Valor por Claim</label><input type="number" id="el-value" value="0.00000025" min="0.00000001" max="0.001" step="0.00000001"></div>
+<div class="calc-input"><label>Preço (US$)</label><input type="number" id="el-price" value="98000" min="1000" max="200000" step="100"></div>
+</div>
+<div class="calc-result" style="margin-top:12px"><div class="calc-result-value" id="el-result">$0.074/h</div><div class="calc-result-label">Retorno estimado por hora (USD)</div></div>
+</div>
+</section>
+</main>
+<footer class="footer">AL Radar de Faucets — Arquitetura Estática Orientada a Eventos · Zero Custo · Zero Script Bypass · Proteção Total de Segredos · <a href="https://github.com/AL-Robos" target="_blank">Marca Registrada Metálica AL</a></footer>
+</div>
+<script>
+(function(){function calcLMC(){const c=+document.getElementById('lmc-claims').value||0;const v=+document.getElementById('lmc-value').value||0;const p=+document.getElementById('lmc-price').value||0;const hourly=c*v;const usd=hourly*p;document.getElementById('lmc-yield').textContent='~'+hourly.toFixed(6)+' LMC/h';document.getElementById('lmc-result').textContent='$'+usd.toFixed(6)+'/h'}function calcEL(){const c=+document.getElementById('el-claims').value||0;const v=+document.getElementById('el-value').value||0;const p=+document.getElementById('el-price').value||0;const hourly=c*v;const usd=hourly*p;document.getElementById('el-yield').textContent='~'+hourly.toFixed(8)+' BTC/h';document.getElementById('el-result').textContent='$'+usd.toFixed(3)+'/h'}['lmc-claims','lmc-value','lmc-price'].forEach(id=>document.getElementById(id).addEventListener('input',calcLMC));['el-claims','el-value','el-price'].forEach(id=>document.getElementById(id).addEventListener('input',calcEL));calcLMC();calcEL();})();
+</script>
+<script src="../../al_clone_shield.js" defer></script>
+<script src="../../assets/al_assistente_vendas.js" defer></script>
+<div style="text-align:center;padding:12px 16px;font:700 11px/1.4 system-ui,sans-serif;letter-spacing:1.2px;color:#94a3b8;background:#070b14;border-top:1px solid #1e293b;">⚡ PATROCINADO POR <span style="color:#38bdf8;">AL SOLUÇÕES</span></div>
 </body>
 </html>

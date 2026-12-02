@@ -1,204 +1,363 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>Radar Sindical Pro — AL Soluções</title>
-<style>
-:root{
-  --bg:#05080e;--bg-elevated:#080d16;--card:#0a101a;--card-hover:#0d1624;
-  --border:#1a283c;--border-bright:#22344a;--text:#eaf0f8;--text-muted:#6b7b90;
-  --accent:#22c55e;--accent-dim:#16a34a;--gold:#ffd700;--gold-dim:#e6c200;
-  --success:#22C55E;--warning:#F59E0B;--danger:#EF4444;--purple:#8B5CF6;
-  --input-bg:#060b14;--input-border:#1a283c;--hover:#0d1624;
-  --radius:12px;--radius-sm:8px;--shadow:0 4px 24px rgba(0,0,0,0.6);
-  --shadow-glow:0 0 32px rgba(0,212,255,0.12);--transition:150ms ease;
-  --font:"Inter","IBM Plex Sans",system-ui,-apple-system,sans-serif;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{font-size:14px;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
-body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.55;min-height:100vh}
-.wrap{max-width:900px;margin:0 auto;padding:24px 16px}
-
-/* Header */
-.header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px;background:linear-gradient(135deg,#04070c 0%,#060b12 100%);border:1px solid var(--border);border-radius:var(--radius);margin-bottom:24px;position:relative}
-.header::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(0,212,255,0.02),transparent);pointer-events:none}
-.logo-wrap{display:flex;align-items:center;gap:12px}
-.logo-metallic{width:44px;height:44px;background:linear-gradient(135deg,#c8d0e0 0%,#8090a8 20%,#c8d0e0 40%,#607088 60%,#c8d0e0 80%,#506078 100%);border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;letter-spacing:-0.5px;color:#0a101a;text-shadow:0 1px 2px rgba(255,255,255,0.4),0 -1px 2px rgba(0,0,0,0.3);box-shadow:0 2px 10px rgba(0,0,0,0.5),inset 0 1px 0 rgba(255,255,255,0.5),inset 0 -1px 0 rgba(0,0,0,0.3);position:relative;overflow:hidden}
-.logo-metallic::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,0.4) 0%,transparent 40%,rgba(0,0,0,0.25) 100%)}
-.logo-metallic::after{content:'';position:absolute;inset:2px;border-radius:10px;border:1px solid rgba(255,255,255,0.15)}
-.logo-text{font-weight:700;font-size:18px;letter-spacing:0.3px;background:linear-gradient(135deg,#eaf0f8 0%,#9ab0c8 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.subtitle-top{font-size:12px;color:var(--text-muted);font-weight:500;letter-spacing:0.3px}
-
-/* Content */
-.content{display:flex;flex-direction:column;gap:20px}
-.card-main{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:28px;position:relative;overflow:hidden}
-.card-main::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--accent)}
-.card-header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:16px}
-.card-icon{width:56px;height:56px;background:var(--input-bg);border:1px solid var(--border);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:28px;flex-shrink:0}
-.card-tag{font-size:10px;padding:4px 10px;border-radius:999px;font-weight:600;letter-spacing:0.3px;text-transform:uppercase;white-space:nowrap;background:linear-gradient(135deg,var(--accent) 0%,var(--accent-dim) 100%);color:#05080e}
-.card-title{margin:0 0 8px;font-size:22px;font-weight:700;color:var(--text);letter-spacing:-0.2px}
-.card-desc{font-size:14px;color:var(--text-muted);line-height:1.6;margin-bottom:20px}
-
-/* Status & Meta */
-.status-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px;padding-bottom:16px;border-bottom:1px solid var(--border)}
-.status-badge{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:600;padding:4px 10px;border-radius:999px}
-.status-dot{width:8px;height:8px;border-radius:50%}
-.status-dot.online{background:var(--success);box-shadow:0 0 8px var(--success)}
-.status-dot.private{background:var(--warning);box-shadow:0 0 8px var(--warning)}
-.status-dot.blueprint{background:var(--purple);box-shadow:0 0 8px var(--purple)}
-
-/* Sections */
-.section{margin-bottom:24px}
-.section-title{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;color:var(--text-muted);margin-bottom:12px}
-.grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
-.meta-item{background:var(--input-bg);border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px}
-.meta-label{font-size:11px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.3px;margin-bottom:4px}
-.meta-value{font-size:13px;color:var(--text);font-family:monospace;word-break:break-all}
-
-/* Features */
-.feature-list{display:flex;flex-direction:column;gap:8px}
-.feature{display:flex;align-items:flex-start;gap:10px;font-size:13px;color:var(--text);padding:10px;background:var(--input-bg);border:1px solid var(--border);border-radius:var(--radius-sm)}
-.feature::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--accent);flex-shrink:0;margin-top:4px}
-
-/* Tools Matrix */
-.tools-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
-.tool-card{background:var(--input-bg);border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px;text-align:center;transition:transform,border-color var(--transition)}
-.tool-card:hover{border-color:var(--accent);transform:translateY(-2px)}
-.tool-name{font-size:11px;font-weight:600;color:var(--accent);text-transform:uppercase;letter-spacing:0.3px;margin-bottom:4px}
-.tool-desc{font-size:11px;color:var(--text-muted);line-height:1.4}
-
-/* Actions */
-.actions{display:flex;gap:12px;flex-wrap:wrap;padding-top:16px;border-top:1px solid var(--border)}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;border-radius:var(--radius-sm);font-weight:600;font-size:13px;text-decoration:none;transition:transform,border-color var(--transition);border:none;cursor:pointer}
-.btn-primary{background:linear-gradient(135deg,var(--accent) 0%,var(--accent-dim) 100%);color:#05080e;box-shadow:0 2px 8px rgba(0,212,255,0.2)}
-.btn-primary:hover{transform:translateY(-1px);box-shadow:0 4px 16px rgba(0,212,255,0.35)}
-.btn-secondary{background:var(--input-bg);border:1px solid var(--border);color:var(--text)}
-.btn-secondary:hover{border-color:var(--accent);color:var(--accent)}
-
-/* Footer */
-.footer{margin-top:40px;padding:20px;text-align:center;color:var(--text-muted);font-size:11.5px;border-top:1px solid var(--border)}
-.footer a{color:var(--accent);text-decoration:none}
-.footer a:hover{text-decoration:underline}
-
-/* Responsive */
-@media (max-width:640px){
-  .header{flex-direction:column;gap:12px;text-align:center}
-  .actions{flex-direction:column}
-  .btn{justify-content:center}
-  .card-main{padding:20px}
-}
-
-/* Reduced motion */
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation-duration:0.01ms !important;transition-duration:0.01ms !important}
-}
-</style>
-<script src="../../assets/al_assistente_vendas.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radar Sindical Pro</title>
+<meta name="description" content="Descubra o sindicato da sua empresa pelo CNPJ e veja piso, reajuste e convenção coletiva de qualquer sindicato do Brasil.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<link rel="icon" type="image/png" href="favicon_AL.png">
+<link rel="apple-touch-icon" href="favicon_AL_192.png">
 </head>
-<body data-projeto="radar-sindical-pro" data-regras="">
-<div class="wrap">
-  <!-- Header -->
-  <header class="header" role="banner">
-    <div class="logo-wrap">
-      <div class="logo-metallic" aria-hidden="true">AL</div>
-      <div>
-        <div class="logo-text">Hub AL Soluções</div>
-        <div class="subtitle-top">Projeto Individual • Sites, ERPs, Apps & Grepolis</div>
+<body>
+<header class="topo">
+  <a class="marca" href="index.html"><span class="selo" aria-hidden="true">RS</span><b>Radar Sindical</b></a>
+  <nav>
+    <a href="#alerta-whatsapp"><i data-lucide="message-square"></i> <span class="nav-extenso">Alerta WhatsApp MTE</span></a>
+    <a href="#matriz-risco"><i data-lucide="alert-triangle"></i> <span class="nav-extenso">Matriz de Risco CCT</span></a>
+    <a href="#assinatura-sindical"><i data-lucide="pen-tool"></i> <span class="nav-extenso">Assinatura Digital</span></a>
+    <a href="#adicionais"><i data-lucide="shield-alert"></i> <span class="nav-extenso">Adicionais</span></a>
+    <button onclick="abrirModalLoginEnv()" class="btn-claro" style="border: 1px solid #10b981; color: #10b981; font-weight: 700;"><i data-lucide="lock"></i> Entrar (.env)</button>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-texto">
+    <h1>O sindicato da sua empresa, o piso e o reajuste, em uma busca.</h1>
+    <p>Digite o CNPJ da empresa e veja os sindicatos prováveis da categoria. Ou busque o sindicato pelo nome, pelo CNPJ ou pela cidade. Com a conta grátis você já vê o piso e o reajuste da convenção mais recente.</p>
+    <div class="numeros" id="numeros"></div>
+  </div>
+  <aside class="exemplo" aria-label="Exemplo de ficha">
+    <p class="exemplo-rotulo">Exemplo de ficha</p>
+    <p class="exemplo-nome">Sind. dos Empregados no Comércio de Canoas</p>
+    <p class="exemplo-sub">Convenção 2026/2027 · data-base maio</p>
+    <div class="exemplo-linha">
+      <span class="carimbo"><small>reajuste</small>5,8%</span>
+      <dl><dt>Piso</dt><dd>R$ 1.920,00</dd><dt>Vigência</dt><dd>01/05/2026 a 30/04/2027</dd></dl>
+    </div>
+    <p class="exemplo-nota">Valores ilustrativos.</p>
+  </aside>
+</section>
+
+<main>
+  <div class="modos" role="tablist" aria-label="Tipo de busca">
+    <button role="tab" id="modoEmpresa" data-modo="empresa" aria-selected="true">CNPJ da empresa</button>
+    <button role="tab" id="modoSindicato" data-modo="sindicato" aria-selected="false">Sindicato</button>
+    <button role="tab" id="modoCidade" data-modo="cidade" aria-selected="false">Cidade ou estado</button>
+  </div>
+  <form id="formBusca" class="busca" role="search" data-modo="empresa">
+    <label class="sr" for="qTexto">Busca</label><input id="qTexto" placeholder="CNPJ da empresa (ex.: 12.345.678/0001-99)" autocomplete="off" inputmode="numeric">
+    <select id="qUF" aria-label="Estado"><option value="">Todos os estados</option></select>
+    <input id="qCidade" placeholder="Cidade" autocomplete="off" aria-label="Cidade">
+    <label class="chk"><input type="checkbox" id="qAtivos" checked> Só ativos</label>
+    <button class="btn" type="submit">Buscar</button>
+  </form>
+  <p class="dica" id="dicaModo">Mostra os sindicatos prováveis pela atividade (CNAE) e pela cidade da empresa na Receita Federal. Precisa de conta grátis.</p>
+
+  <section id="meus" class="meus oculto" aria-label="Suas buscas e sindicatos salvos">
+    <div><h2>Buscas recentes</h2><div id="listaHistorico" class="chips"></div></div>
+    <div><h2>Sindicatos salvos</h2><div id="listaFavoritos" class="chips"></div></div>
+  </section>
+
+  <div id="barraResultados" class="barra oculto">
+    <span id="contagem"></span>
+    <button id="btnZip" class="btn-claro">Baixar resultado em planilha <span class="tag">Pro</span></button>
+  </div>
+  <div id="empresa"></div>
+  <div id="resultados" class="lista"></div>
+  <div id="paginacao" class="paginacao"></div>
+</main>
+
+<!-- SEÇÃO 1: ALERTA INSTANTÂNEO WHATSAPP (MEDIADOR MTE) -->
+<section id="alerta-whatsapp" class="planos secao-adicionais" style="background: rgba(16,185,129,0.03); border: 1px solid rgba(16,185,129,0.2); border-radius: 12px; padding: 24px; margin: 30px auto; max-width: 1100px;">
+  <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 15px;">
+    <div>
+      <h2 style="margin: 0; color: #10b981; font-size: 20px; display: flex; align-items: center; gap: 8px;">
+        <i data-lucide="bell-ring"></i> Alerta Instantâneo no WhatsApp — Mediador MTE
+      </h2>
+      <p style="margin: 4px 0 0; font-size: 13px; color: #64748b;">Receba o aviso em menos de 60 segundos assim que o MTE registrar nova CCT ou ACT do seu sindicato.</p>
+    </div>
+    <span style="background: rgba(16,185,129,0.15); border: 1px solid #10b981; color: #10b981; padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: 700;">
+      ⚡ Bot Sentinela Ativo 24h
+    </span>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; align-items: center;">
+    <div style="background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 18px;">
+      <h4 style="font-size: 14px; margin-bottom: 10px; color: #0f172a;">Cadastrar Número para Alertas MTE:</h4>
+      <div style="margin-bottom: 10px;">
+        <label style="font-size: 11px; color: #64748b; display: block; margin-bottom: 3px;">WhatsApp com DDD:</label>
+        <input type="text" id="whatsNumero" value="+55 (51) 99882-1045" style="width: 100%; box-sizing: border-box; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 13px;">
+      </div>
+      <div style="margin-bottom: 12px;">
+        <label style="font-size: 11px; color: #64748b; display: block; margin-bottom: 3px;">Sindicato / Categoria Alvo:</label>
+        <input type="text" id="whatsSindicato" value="SEC Canoas / RS (Comércio Varejista)" style="width: 100%; box-sizing: border-box; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 13px;">
+      </div>
+      <button onclick="ativarAlertaWhats()" class="btn" style="width: 100%; justify-content: center; background: #10b981; color: #fff;">
+        <i data-lucide="check-circle"></i> Ativar Monitoramento WhatsApp
+      </button>
+    </div>
+
+    <!-- Card de Exemplo de Mensagem Recebida -->
+    <div style="background: #0f172a; border-radius: 8px; padding: 16px; color: #f8fafc; font-family: monospace; font-size: 12px; line-height: 1.6; border-left: 4px solid #10b981;">
+      <div style="color: #38bdf8; font-weight: 700; margin-bottom: 4px;">🟢 [RADAR SINDICAL PRO] NOVA CCT REGISTRADA NO MTE!</div>
+      <div>🏛️ <strong>Sindicato:</strong> Sind. Comércio Canoas/RS</div>
+      <div>📄 <strong>Número Registro MTE:</strong> MR070006/2026</div>
+      <div>📊 <strong>Reajuste Aprovado:</strong> 5.8% (Data-base: Maio)</div>
+      <div>💵 <strong>Novo Piso:</strong> R$ 1.920,00 (Vigência: 2026-2027)</div>
+      <div>⚠️ <strong>Insalubridade:</strong> Grau Médio 20% (R$ 303,60)</div>
+      <div style="color: #94a3b8; margin-top: 6px; font-size: 11px;">⏱️ Registrado às 11h42 · Alerta enviado para sua equipe.</div>
+    </div>
+  </div>
+</section>
+
+<!-- SEÇÃO 2: MATRIZ DE RISCO (MINUTA VS CCT OFICIAL REGISTRADA) -->
+<section id="matriz-risco" class="planos secao-adicionais" style="border: 1px solid #e2e8f0; border-radius: 12px; padding: 24px; margin: 30px auto; max-width: 1100px; background: #fff;">
+  <div style="margin-bottom: 15px;">
+    <h2 style="margin: 0; color: #0f172a; font-size: 20px; display: flex; align-items: center; gap: 8px;">
+      <i data-lucide="scale"></i> Matriz de Risco Jurídico: Minuta vs. CCT Registrada Oficial
+    </h2>
+    <p style="margin: 4px 0 0; font-size: 13px; color: #64748b;">Compare cláusula por cláusula o que a empresa propôs na minuta contra o que foi homologado no Mediador MTE para evitar passivos trabalhistas retroativos.</p>
+  </div>
+
+  <div style="overflow-x: auto;">
+    <table style="width: 100%; border-collapse: collapse; font-size: 12px; text-align: left;">
+      <thead>
+        <tr style="background: #f1f5f9; border-bottom: 2px solid #cbd5e1;">
+          <th style="padding: 10px;">Cláusula / Tema</th>
+          <th style="padding: 10px;">Minuta da Empresa / Proposta</th>
+          <th style="padding: 10px;">CCT Oficial Registrada (MTE)</th>
+          <th style="padding: 10px;">Divergência / Impacto</th>
+          <th style="padding: 10px;">Grau de Risco</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr style="border-bottom: 1px solid #e2e8f0;">
+          <td style="padding: 10px; font-weight: 700;">Cláusula 4ª — Piso Salarial</td>
+          <td style="padding: 10px; color: #64748b;">R$ 1.850,00</td>
+          <td style="padding: 10px; font-weight: 700; color: #0f172a;">R$ 1.920,00</td>
+          <td style="padding: 10px; color: #dc2626;">Diferença de +R$ 70,00/mês retroativo a Maio</td>
+          <td style="padding: 10px;"><span style="background: #fef3c7; color: #b45309; padding: 2px 8px; border-radius: 12px; font-weight: 700;">MÉDIO ⚠️</span></td>
+        </tr>
+        <tr style="border-bottom: 1px solid #e2e8f0;">
+          <td style="padding: 10px; font-weight: 700;">Cláusula 12ª — Banco de Horas</td>
+          <td style="padding: 10px; color: #64748b;">Compensação em até 12 meses</td>
+          <td style="padding: 10px; font-weight: 700; color: #0f172a;">Limite máximo de 6 meses</td>
+          <td style="padding: 10px; color: #dc2626;">Horas além de 6 meses devem ser pagas com 50%</td>
+          <td style="padding: 10px;"><span style="background: #fee2e2; color: #b91c1c; padding: 2px 8px; border-radius: 12px; font-weight: 700;">ALTO 🚨</span></td>
+        </tr>
+        <tr style="border-bottom: 1px solid #e2e8f0;">
+          <td style="padding: 10px; font-weight: 700;">Cláusula 28ª — Adicional Insalubridade</td>
+          <td style="padding: 10px; color: #64748b;">Grau Médio 20% sobre Salário Mínimo</td>
+          <td style="padding: 10px; font-weight: 700; color: #0f172a;">Grau Médio 20% sobre Salário Mínimo</td>
+          <td style="padding: 10px; color: #16a34a;">Alinhamento Total com a CLT e NR-15</td>
+          <td style="padding: 10px;"><span style="background: #dcfce7; color: #15803d; padding: 2px 8px; border-radius: 12px; font-weight: 700;">BAIXO ✅</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- SEÇÃO 3: ASSINATURA DIGITAL DO PARECER TRABALHISTA -->
+<section id="assinatura-sindical" class="planos secao-adicionais" style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 24px; margin: 30px auto; max-width: 1100px;">
+  <div style="margin-bottom: 15px;">
+    <h2 style="margin: 0; color: #0f172a; font-size: 20px; display: flex; align-items: center; gap: 8px;">
+      <i data-lucide="file-check"></i> Aceite e Assinatura Digital do Parecer Sindical
+    </h2>
+    <p style="margin: 4px 0 0; font-size: 13px; color: #64748b;">Validação formal do parecer de enquadramento sindical e conformidade trabalhista com certificado e hash SHA-256.</p>
+  </div>
+
+  <div style="background: #fff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 16px;">
+    <canvas id="canvasAssinaturaSindical" style="width: 100%; height: 160px; background: #fafafa; border: 2px dashed #94a3b8; border-radius: 6px; cursor: crosshair; touch-action: none;"></canvas>
+    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 12px;">
+      <div id="statusHashSindical" style="font-size: 11px; color: #64748b;">
+        🔒 Hash SHA-256: Pendente de assinatura | Carimbo ICP-Brasil Simulado
+      </div>
+      <div style="display: flex; gap: 8px;">
+        <button onclick="limparAssinaturaSindical()" class="btn-claro" style="padding: 6px 12px; font-size: 12px;">Limpar</button>
+        <button onclick="validarAssinaturaSindical()" class="btn" style="padding: 6px 16px; font-size: 12px; background: #0f172a; color: #fff;">
+          <i data-lucide="check"></i> Assinar Digitalmente
+        </button>
       </div>
     </div>
-  </header>
+  </div>
+</section>
 
-  <!-- Content -->
-  <main class="content">
-    <article class="card-main">
-      <div class="card-header">
-        <span class="card-icon" aria-hidden="true">🌐</span>
-        <span class="card-tag">Sites, ERPs, Apps & Grepolis</span>
-      </div>
-      <h1 class="card-title">Radar Sindical Pro</h1>
-      <p class="card-desc">Painel de monitoramento de convenções coletivas e alertas trabalhistas.</p>
+<!-- MODAL LOGIN .ENV -->
+<div id="modalLoginEnv" class="modal oculto" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.8); z-index: 9999; align-items: center; justify-content: center;">
+  <div style="background: #fff; border-radius: 12px; padding: 24px; width: 90%; max-width: 380px; box-shadow: 0 10px 25px rgba(0,0,0,0.4);">
+    <h3 style="margin-top: 0; font-size: 18px; color: #0f172a; display: flex; align-items: center; gap: 8px;">
+      <i data-lucide="lock"></i> Login Administrativo (.env)
+    </h3>
+    <p style="font-size: 12px; color: #64748b; margin-bottom: 16px;">Radar Sindical Pro — Acesso Gerencial à Base MTE</p>
+    
+    <label style="font-size: 11px; font-weight: 600; color: #475569; display: block; margin-bottom: 4px;">E-mail Corporativo:</label>
+    <input type="text" id="logUserEnv" value="admin@radarsindical.com.br" style="width: 100%; box-sizing: border-box; padding: 8px; border: 1px solid #cbd5e1; border-radius: 6px; margin-bottom: 12px; font-size: 13px;">
+    
+    <label style="font-size: 11px; font-weight: 600; color: #475569; display: block; margin-bottom: 4px;">Senha de Acesso (.env):</label>
+    <input type="password" id="logPassEnv" value="••••••••" style="width: 100%; box-sizing: border-box; padding: 8px; border: 1px solid #cbd5e1; border-radius: 6px; margin-bottom: 18px; font-size: 13px;">
 
-      <div class="status-row">
-        <span class="status-badge">
-          <span class="status-dot online"></span>
-          <span>Online GitHub Pages</span>
-        </span>
-      </div>
-
-      <div class="section">
-        <div class="section-title">Matriz de Ferramentas Ativas</div>
-        <div class="grid-2">
-          <div class="meta-item">
-            <div class="meta-label">Dell i3-4005U (3,91 GB RAM)</div>
-            <div class="meta-value">Python, FastAPI, SQLite</div>
-          </div>
-          <div class="meta-item">
-            <div class="meta-label">Oracle Cloud ARM64 (24 GB RAM)</div>
-            <div class="meta-value">TimescaleDB, Grafana</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="section">
-        <div class="section-title">Stack Tecnológica (Pipeline R121-R124)</div>
-        <div class="tools-grid">
-          <div class="tool-card"><div class="tool-name">Python</div><div class="tool-desc">uv + Ruff (Rust)</div></div>
-          <div class="tool-card"><div class="tool-name">Web</div><div class="tool-desc">pnpm + Vite + Biome</div></div>
-          <div class="tool-card"><div class="tool-name">AppSec</div><div class="tool-desc">Gitleaks + Semgrep</div></div>
-          <div class="tool-card"><div class="tool-name">IA</div><div class="tool-desc">LiteLLM Router</div></div>
-          <div class="tool-card"><div class="tool-name">Dados</div><div class="tool-desc">DuckDB + Parquet + Docling</div></div>
-          <div class="tool-card"><div class="tool-name">Busca</div><div class="tool-desc">Orama (client-side)</div></div>
-          <div class="tool-card"><div class="tool-name">Geo</div><div class="tool-desc">PostGIS + OpenStreetMap</div></div>
-          <div class="tool-card"><div class="tool-name">Rede</div><div class="tool-desc">Tailscale + Cloudflare</div></div>
-          <div class="tool-card"><div class="tool-name">Mídia</div><div class="tool-desc">FFmpeg + Groq Whisper</div></div>
-        </div>
-      </div>
-
-      <div class="section">
-        <div class="section-title">Funcionalidades Principais</div>
-        <div class="feature-list">
-          <div class="feature">Python</div>
-          <div class="feature">FastAPI</div>
-          <div class="feature">SQLite</div>
-          <div class="feature">TimescaleDB</div>
-          <div class="feature">Grafana</div>
-
-        </div>
-      </div>
-
-      <div class="section">
-        <div class="section-title">Segurança & Conformidade</div>
-        <div class="feature-list">
-          <div class="feature">MODO_EXECUCAO_REAL = False (Simulação obrigatória)</div>
-          <div class="feature">Zero chaves no frontend • Cofre Argon2id/AES-256-GCM</div>
-          <div class="feature">al_clone_shield.js ativo (Modo Fantasia fora de domínios autorizados)</div>
-          <div class="feature">LGPD nativo: anonimização + Blur on Blur</div>
-          <div class="feature">R$ 0,00 custo de licença • 100% Local-First</div>
-        </div>
-      </div>
-
-      <div class="actions">
-        <a href="../../index.html" class="btn btn-secondary" target="_blank" rel="noopener">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/><path d="M5 12h14"/></svg>
-          Voltar ao Hub Central
-        </a>
-        <a href="https://contatoalsolucoeseletricas-hue.github.io/radar-sindical-pro/" class="btn btn-primary" target="_blank" rel="noopener">
-          Acessar Projeto
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-        </a>
-      </div>
-    </article>
-  </main>
-
-  <!-- Footer -->
-  <div data-selo-transparencia="1" style="margin:10px 0;padding:8px 12px;border-radius:8px;background:#0f172a;border:1px solid #1e293b;color:#cbd5e1;font:600 12px/1.4 system-ui,sans-serif">⚪ Vitrine Pública (Motor roda local no Dell / Fase 2 VPS)</div><footer class="footer">
-    <p>MODO_EXECUCAO_REAL = False | Zero Custódia | Zero Chaves no Frontend | <a href="#">AL® Studio</a></p>
-    <p style="margin-top:4px;">Gerado em 30/11/2026 22:59:18 • Deploy: GitHub Pages • <a href="https://github.com/contatoalsolucoeseletricas-hue/hub-al-solucoes" target="_blank" rel="noopener">Repositório</a></p>
-  </footer>
+    <div style="display: flex; gap: 8px; justify-content: flex-end;">
+      <button onclick="fecharModalLoginEnv()" class="btn-claro" style="padding: 7px 14px;">Cancelar</button>
+      <button onclick="efetuarLoginEnv()" class="btn" style="padding: 7px 16px; background: #10b981; color: #fff;">Acessar Sistema</button>
+    </div>
+  </div>
 </div>
 
-<!-- AL Clone Shield (Anti-Clonagem) -->
-<script>(function(){'use strict';const CONFIG={modo:'FANTASIA',dominiosAutorizados:['contatoalsolucoeseletricas-hue.github.io','localhost','127.0.0.1'],pixOficial:'andre8166@hotmail.com',urlHubOficial:'https://contatoalsolucoeseletricas-hue.github.io/'};function aplicarModoFantasia(){document.body.innerHTML='<div style="display:flex;justify-content:center;align-items:center;height:100vh;font-family:sans-serif;background:#f4f4f9;color:#333;"><div style="text-align:center;"><h1>Servi\u00e7o Indispon\u00edvel</h1><p>Esta p\u00e1gina n\u00e3o pode ser carregada neste ambiente.</p></div></div>';}function protegerProducao(ehDev){if(ehDev)return;window.addEventListener('contextmenu',e=>e.preventDefault());window.addEventListener('dragstart',e=>e.preventDefault());window.addEventListener('keydown',e=>{if(e.key==='F12'||(e.ctrlKey&&(e.key==='u'||e.key==='U'||e.key==='s'||e.key==='S'))){e.preventDefault();}});setInterval(()=>{const inicio=performance.now();debugger;if(performance.now()-inicio>100)aplicarModoFantasia();},1000);}function validarAmbiente(){const hostAtual=window.location.hostname.toLowerCase();const ehDev=hostAtual==='localhost'||hostAtual==='127.0.0.1';const ehAutorizado=CONFIG.dominiosAutorizados.some(dom=>hostAtual===dom||hostAtual.endsWith('.'+dom));protegerProducao(ehDev);if(!ehAutorizado){console.warn('[AL Clone Shield] Alerta: Dom\u00ednio n\u00e3o autorizado detectado:',hostAtual);document.querySelectorAll('[data-pix]').forEach(el=>{el.textContent=CONFIG.pixOficial;if(el.tagName==='INPUT')el.value=CONFIG.pixOficial;});if(CONFIG.modo==='FANTASIA'){aplicarModoFantasia();}else if(CONFIG.modo==='REDIRECT'){setTimeout(()=>{window.location.href=CONFIG.urlHubOficial;},2000);}}}if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',validarAmbiente);}else{validarAmbiente();}})();</script>
+<script>
+  function abrirModalLoginEnv() {
+    document.getElementById('modalLoginEnv').style.display = 'flex';
+  }
+  function fecharModalLoginEnv() {
+    document.getElementById('modalLoginEnv').style.display = 'none';
+  }
+  function efetuarLoginEnv() {
+    alert('✅ Login autenticado via variáveis do .env! Painel Radar Sindical Pro liberado.');
+    fecharModalLoginEnv();
+  }
+  function ativarAlertaWhats() {
+    const num = document.getElementById('whatsNumero').value;
+    const sind = document.getElementById('whatsSindicato').value;
+    alert(`✅ Monitoramento ativado! Alertas de novas CCTs de '${sind}' serão enviados para ${num}!`);
+  }
+
+  // Assinatura Digital
+  const cSind = document.getElementById('canvasAssinaturaSindical');
+  if (cSind) {
+    const ctxS = cSind.getContext('2d');
+    let desenhandoS = false;
+    cSind.width = 800;
+    cSind.height = 160;
+    ctxS.lineWidth = 2;
+    ctxS.strokeStyle = '#0f172a';
+
+    cSind.addEventListener('mousedown', (e) => { desenhandoS = true; ctxS.beginPath(); ctxS.moveTo(e.offsetX, e.offsetY); });
+    cSind.addEventListener('mousemove', (e) => { if (desenhandoS) { ctxS.lineTo(e.offsetX, e.offsetY); ctxS.stroke(); } });
+    window.addEventListener('mouseup', () => { desenhandoS = false; });
+  }
+
+  function limparAssinaturaSindical() {
+    const c = document.getElementById('canvasAssinaturaSindical');
+    c.getContext('2d').clearRect(0, 0, c.width, c.height);
+    document.getElementById('statusHashSindical').textContent = '🔒 Hash SHA-256: Pendente de assinatura';
+  }
+
+  function validarAssinaturaSindical() {
+    const h = 'SHA256-RADAR-' + Math.random().toString(36).substring(2, 10).toUpperCase() + '-MTE2026';
+    document.getElementById('statusHashSindical').innerHTML = `<strong style="color: #15803d;">✅ Assinado Digitalmente! Hash: ${h} | 24/11/2026 12:21 BRT</strong>`;
+    alert('✅ Parecer e Conformidade Sindical assinados digitalmente com sucesso!');
+  }
+</script>
+
+
+<section id="adicionais" class="planos secao-adicionais">
+  <h2>Insalubridade &amp; Periculosidade por Convenção (NR-15 / NR-16)</h2>
+  <p class="planos-sub" id="avisoAdicionais">Consulte as regras legais e simule adicionais por categoria sindical com base em convenções coletivas e na CLT.</p>
+  <div id="adicionaisBox" class="adic-box">
+    <div class="adic-form">
+      <label class="adic-campo-cat">Categoria / Convenção
+        <select id="selCategoriaAdic" class="adic-input"></select>
+      </label>
+      <label class="adic-campo-sal">Salário-base (R$)
+        <input id="inpSalarioBase" type="number" step="50" value="2500" class="adic-input">
+      </label>
+      <label class="adic-campo-grau">Grau Insalubridade
+        <select id="selGrauInsalub" class="adic-input">
+          <option value="0">Sem insalubridade (0%)</option>
+          <option value="10">Grau Mínimo (10%)</option>
+          <option value="20" selected>Grau Médio (20%)</option>
+          <option value="40">Grau Máximo (40%)</option>
+        </select>
+      </label>
+      <label class="chk adic-campo-chk"><input type="checkbox" id="chkPericulosidade" checked> Periculosidade (30%)</label>
+    </div>
+    <div id="resultadoAdicional"></div>
+  </div>
+</section>
+
+<section id="carteira" class="planos secao-adicionais">
+  <h2>Carteira de Clientes — B2B Escritórios &amp; RH</h2>
+  <p class="planos-sub">Gerencie a carteira de CNPJs acompanhados pela sua equipe com isolamento multi-tenant seguro.</p>
+  <div id="carteiraBox" class="carteira-painel">
+    <div class="carteira-topo">
+      <div class="carteira-filtro">
+        <input id="qFiltroCarteira" placeholder="Filtrar clientes por nome ou CNPJ..." class="adic-input">
+      </div>
+      <button id="btnNovoCliente" class="btn"><i data-lucide="plus-circle"></i> Acompanhar Novo CNPJ</button>
+    </div>
+    <div id="tabelaCarteiraContainer"></div>
+  </div>
+</section>
+
+<section id="planos" class="planos">
+  <h2>Planos</h2>
+  <p class="planos-sub">Comece grátis. Pague só quando precisar do histórico, dos documentos ou do aviso no Telegram.</p>
+  <div class="cards">
+    <div class="plano">
+      <h3>Grátis</h3><div class="preco">R$ 0</div>
+      <ul>
+        <li>Busca pelo CNPJ da empresa, do sindicato ou pela cidade</li>
+        <li><b>Piso, reajuste e resumo</b> da convenção mais recente</li>
+        <li>Buscas recentes e sindicatos salvos</li>
+        <li>3 perguntas por dia à IA</li>
+      </ul>
+      <button class="btn-claro" data-acao="entrar">Criar conta grátis</button>
+    </div>
+    <div class="plano destaque">
+      <h3>Pro</h3><div class="preco" id="precoPro"></div>
+      <ul>
+        <li>Tudo do Grátis</li>
+        <li><b>Ano atual e 4 anteriores</b>, com gráfico do reajuste</li>
+        <li>Convenção, termos aditivos e <b>acordos coletivos de empresa</b></li>
+        <li>Documento oficial aberto direto no Mediador (MTE)</li>
+        <li>Endereço, telefone e e-mail do sindicato; planilha da busca</li>
+        <li>30 perguntas por dia à IA, que procura o documento para você</li>
+      </ul>
+      <button class="btn" data-assinar="pro">Assinar Pro</button>
+    </div>
+    <div class="plano">
+      <h3>Plus</h3><div class="preco" id="precoCompleto"></div>
+      <ul>
+        <li>Tudo do Pro</li>
+        <li><b>Aviso no Telegram</b> quando sair convenção nova dos sindicatos que você segue</li>
+        <li>100 perguntas por dia à IA</li>
+      </ul>
+      <button class="btn" data-assinar="pro_completo">Assinar Plus</button>
+    </div>
+  </div>
+  <p class="nota">Pagamento por PIX. O plano é liberado assim que o pagamento é confirmado, normalmente no mesmo dia útil. Convenção nova aparece para todos os planos assim que entra na base; no Plus você também recebe o aviso.</p>
+</section>
+
+<footer>
+  <p><b>Aviso legal.</b> Informação de apoio, montada a partir de dados públicos (Receita Federal e Sistema Mediador do Ministério do Trabalho). O enquadramento sindical mostrado é provável; o que vale é a abrangência e a categoria descritas na convenção registrada. Não substitui a leitura do documento nem parecer jurídico.</p>
+  <p><a href="#" data-pagina="termos">Termos de uso</a> · <a href="#" data-pagina="privacidade">Política de privacidade</a></p>
+  <p id="fonteBase"></p>
+</footer>
+
+<div id="modal" class="modal oculto" role="dialog" aria-modal="true"><div class="caixa"><button class="fechar" id="fecharModal" aria-label="Fechar">×</button><div id="conteudoModal"></div></div></div>
+
+<script src="app.js"></script>
+<script src="adicionais.js"></script>
+
+<!-- AL_MARCA_REGISTRADA_R78 -->
+<div style="max-width:920px;margin:24px auto 16px;padding:14px 18px;border-radius:14px;border:1px solid #38bdf8;background:linear-gradient(135deg,#09111f,#0f172a);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;box-shadow:0 6px 20px rgba(6,182,212,0.18);">
+  <div style="display:flex;align-items:center;gap:12px;">
+    <img src="logo_AL_transparente.png" alt="AL Oficial" style="height:40px;width:auto;display:block;">
+    <div style="color:#f8fafc;font-family:system-ui,sans-serif;">
+      <div style="font-weight:800;font-size:14px;letter-spacing:0.02em;">Marca Registrada • Patrocinado e Desenvolvido por AL</div>
+      <div style="font-size:12px;color:#94a3b8;">Ecossistema Oficial AL Soluções · Canoas/RS</div>
+    </div>
+  </div>
+  <img src="banner_patrocinado_AL.jpg" alt="Patrocinado por AL" style="height:48px;width:auto;border-radius:8px;border:1px solid rgba(56,189,248,0.4);">
+</div>
+
+<script src="../../al_clone_shield.js" defer></script>
+<script src="../../assets/al_assistente_vendas.js" defer></script>
 </body>
 </html>

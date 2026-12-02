@@ -3,203 +3,1229 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>AL AI Cockpit 2.0 — AL Soluções</title>
+<title>AL AI Cockpit — Dashboard API + Lazy Wake-Up (R$ 0,00)</title>
 <style>
-:root{
-  --bg:#05080e;--bg-elevated:#080d16;--card:#0a101a;--card-hover:#0d1624;
-  --border:#1a283c;--border-bright:#22344a;--text:#eaf0f8;--text-muted:#6b7b90;
-  --accent:#8b5cf6;--accent-dim:#6d28d9;--gold:#ffd700;--gold-dim:#e6c200;
-  --success:#22C55E;--warning:#F59E0B;--danger:#EF4444;--purple:#8B5CF6;
-  --input-bg:#060b14;--input-border:#1a283c;--hover:#0d1624;
-  --radius:12px;--radius-sm:8px;--shadow:0 4px 24px rgba(0,0,0,0.6);
-  --shadow-glow:0 0 32px rgba(0,212,255,0.12);--transition:150ms ease;
-  --font:"Inter","IBM Plex Sans",system-ui,-apple-system,sans-serif;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{font-size:14px;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
-body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.55;min-height:100vh}
-.wrap{max-width:900px;margin:0 auto;padding:24px 16px}
+  :root {
+    --bg: #03060b;
+    --bg-elevated: #080d16;
+    --card: #0a101a;
+    --border: #152030;
+    --border-bright: #1e2d42;
+    --text: #eaf0f8;
+    --text-muted: #6b7b90;
+    --accent: #00d4ff;
+    --accent-dim: #009fc4;
+    --gold: #ffd700;
+    --gold-dim: #e6c200;
+    --success: #10b981;
+    --warning: #f59e0b;
+    --danger: #ef4444;
+    --input-bg: #060b14;
+    --input-border: #1a283c;
+    --hover: #0d1624;
+    --radius: 10px;
+    --radius-sm: 6px;
+    --shadow: 0 4px 24px rgba(0,0,0,0.6);
+    --shadow-glow: 0 0 32px rgba(0,212,255,0.12);
+    --transition: 150ms ease;
+  }
+  * { box-sizing: border-box; margin:0; padding:0; }
+  html { font-size: 14px; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+  body { font-family: "Inter", "IBM Plex Sans", system-ui, -apple-system, sans-serif; background:var(--bg); color:var(--text); line-height:1.55; min-height:100vh; }
+  .wrap { max-width:1200px; margin:0 auto; padding:16px; }
 
-/* Header */
-.header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px;background:linear-gradient(135deg,#04070c 0%,#060b12 100%);border:1px solid var(--border);border-radius:var(--radius);margin-bottom:24px;position:relative}
-.header::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(0,212,255,0.02),transparent);pointer-events:none}
-.logo-wrap{display:flex;align-items:center;gap:12px}
-.logo-metallic{width:44px;height:44px;background:linear-gradient(135deg,#c8d0e0 0%,#8090a8 20%,#c8d0e0 40%,#607088 60%,#c8d0e0 80%,#506078 100%);border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;letter-spacing:-0.5px;color:#0a101a;text-shadow:0 1px 2px rgba(255,255,255,0.4),0 -1px 2px rgba(0,0,0,0.3);box-shadow:0 2px 10px rgba(0,0,0,0.5),inset 0 1px 0 rgba(255,255,255,0.5),inset 0 -1px 0 rgba(0,0,0,0.3);position:relative;overflow:hidden}
-.logo-metallic::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,0.4) 0%,transparent 40%,rgba(0,0,0,0.25) 100%)}
-.logo-metallic::after{content:'';position:absolute;inset:2px;border-radius:10px;border:1px solid rgba(255,255,255,0.15)}
-.logo-text{font-weight:700;font-size:18px;letter-spacing:0.3px;background:linear-gradient(135deg,#eaf0f8 0%,#9ab0c8 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.subtitle-top{font-size:12px;color:var(--text-muted);font-weight:500;letter-spacing:0.3px}
+  /* Top Bar - Logo Metálico Cromado AL + Raio Amarelo */
+  .top-bar { display:flex; align-items:center; justify-content:space-between; padding:12px 16px; background:linear-gradient(135deg, #050910 0%, #070c16 100%); border-bottom:1px solid var(--border); margin:-16px -16px 16px; border-radius:0 0 var(--radius) var(--radius); position:relative; }
+  .top-bar::before { content:''; position:absolute; inset:0; background:linear-gradient(90deg, transparent, rgba(0,212,255,0.02), transparent); pointer-events:none; }
+  .logo-wrap { display:flex; align-items:center; gap:10px; }
+  .logo-metallic { width:40px; height:40px; background:linear-gradient(135deg, #c8d0e0 0%, #8090a8 20%, #c8d0e0 40%, #607088 60%, #c8d0e0 80%, #506078 100%); border-radius:10px; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:16px; letter-spacing:-0.5px; color:#101824; text-shadow:0 1px 2px rgba(255,255,255,0.4), 0 -1px 2px rgba(0,0,0,0.3); box-shadow:0 2px 10px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.5), inset 0 -1px 0 rgba(0,0,0,0.3); position:relative; overflow:hidden; }
+  .logo-metallic::before { content:''; position:absolute; inset:0; background:linear-gradient(135deg, rgba(255,255,255,0.4) 0%, transparent 40%, rgba(0,0,0,0.25) 100%); }
+  .logo-metallic::after { content:''; position:absolute; inset:2px; border-radius:8px; border:1px solid rgba(255,255,255,0.15); }
+  .logo-text { font-weight:700; font-size:15px; letter-spacing:0.5px; background:linear-gradient(135deg, #eaf0f8 0%, #9ab0c8 100%); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .lightning-bolt { width:28px; height:28px; background:linear-gradient(135deg, #ffd700 0%, #ffb700 50%, #ffd700 100%); clip-path:polygon(50% 0%, 65% 45%, 55% 45%, 70% 100%, 35% 55%, 45% 55%, 30% 100%); filter:drop-shadow(0 2px 4px rgba(255,215,0,0.5)) drop-shadow(0 0 10px rgba(255,215,0,0.4)); animation:pulse-glow 2.5s ease-in-out infinite; }
+  @keyframes pulse-glow { 0%,100% { filter:drop-shadow(0 2px 4px rgba(255,215,0,0.5)) drop-shadow(0 0 10px rgba(255,215,0,0.4)); } 50% { filter:drop-shadow(0 2px 4px rgba(255,215,0,0.6)) drop-shadow(0 0 18px rgba(255,215,0,0.6)); } }
+  .subtitle-top { font-size:11px; color:var(--text-muted); font-weight:500; letter-spacing:0.3px; }
 
-/* Content */
-.content{display:flex;flex-direction:column;gap:20px}
-.card-main{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:28px;position:relative;overflow:hidden}
-.card-main::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--accent)}
-.card-header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:16px}
-.card-icon{width:56px;height:56px;background:var(--input-bg);border:1px solid var(--border);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:28px;flex-shrink:0}
-.card-tag{font-size:10px;padding:4px 10px;border-radius:999px;font-weight:600;letter-spacing:0.3px;text-transform:uppercase;white-space:nowrap;background:linear-gradient(135deg,var(--accent) 0%,var(--accent-dim) 100%);color:#05080e}
-.card-title{margin:0 0 8px;font-size:22px;font-weight:700;color:var(--text);letter-spacing:-0.2px}
-.card-desc{font-size:14px;color:var(--text-muted);line-height:1.6;margin-bottom:20px}
+  .selector-wrap { position:relative; }
+  .selector-btn { display:flex; align-items:center; gap:8px; background:var(--input-bg); border:1px solid var(--input-border); border-radius:var(--radius-sm); padding:8px 14px; font-size:12px; font-weight:600; color:var(--text); cursor:pointer; transition:all var(--transition); min-width:180px; }
+  .selector-btn:hover { border-color:var(--accent); background:var(--hover); box-shadow:var(--shadow-glow); }
+  .selector-btn:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+  .selector-icon { width:18px; height:18px; display:flex; align-items:center; justify-content:center; background:linear-gradient(135deg, var(--accent), var(--accent-dim)); border-radius:4px; color:#03060b; font-size:10px; font-weight:800; }
+  .selector-text { flex:1; text-align:left; }
+  .selector-arrow { width:14px; height:14px; border-right:2px solid var(--text-muted); border-bottom:2px solid var(--text-muted); transform:rotate(45deg); margin-left:4px; transition:transform var(--transition); }
+  .selector-btn[aria-expanded="true"] .selector-arrow { transform:rotate(-135deg) translateY(2px); }
+  .selector-dropdown { position:absolute; top:calc(100% + 6px); right:0; background:var(--card); border:1px solid var(--border-bright); border-radius:var(--radius); padding:8px; min-width:220px; box-shadow:var(--shadow); display:none; z-index:100; animation:slideDown 150ms ease; }
+  @keyframes slideDown { from { opacity:0; transform:translateY(-8px); } to { opacity:1; transform:translateY(0); } }
+  .selector-dropdown.show { display:block; }
+  .selector-option { display:flex; align-items:center; gap:10px; padding:10px 12px; border-radius:var(--radius-sm); font-size:12px; color:var(--text); cursor:pointer; transition:background var(--transition); }
+  .selector-option:hover { background:var(--hover); }
+  .selector-option.active { background:rgba(0,212,255,0.1); color:var(--accent); }
+  .selector-option .dot { width:8px; height:8px; border-radius:50%; background:var(--border); }
+  .selector-option.active .dot { background:var(--accent); box-shadow:0 0 8px var(--accent); }
 
-/* Status & Meta */
-.status-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px;padding-bottom:16px;border-bottom:1px solid var(--border)}
-.status-badge{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:600;padding:4px 10px;border-radius:999px}
-.status-dot{width:8px;height:8px;border-radius:50%}
-.status-dot.online{background:var(--success);box-shadow:0 0 8px var(--success)}
-.status-dot.private{background:var(--warning);box-shadow:0 0 8px var(--warning)}
-.status-dot.blueprint{background:var(--purple);box-shadow:0 0 8px var(--purple)}
-
-/* Sections */
-.section{margin-bottom:24px}
-.section-title{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;color:var(--text-muted);margin-bottom:12px}
-.grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
-.meta-item{background:var(--input-bg);border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px}
-.meta-label{font-size:11px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.3px;margin-bottom:4px}
-.meta-value{font-size:13px;color:var(--text);font-family:monospace;word-break:break-all}
-
-/* Features */
-.feature-list{display:flex;flex-direction:column;gap:8px}
-.feature{display:flex;align-items:flex-start;gap:10px;font-size:13px;color:var(--text);padding:10px;background:var(--input-bg);border:1px solid var(--border);border-radius:var(--radius-sm)}
-.feature::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--accent);flex-shrink:0;margin-top:4px}
-
-/* Tools Matrix */
-.tools-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
-.tool-card{background:var(--input-bg);border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px;text-align:center;transition:transform,border-color var(--transition)}
-.tool-card:hover{border-color:var(--accent);transform:translateY(-2px)}
-.tool-name{font-size:11px;font-weight:600;color:var(--accent);text-transform:uppercase;letter-spacing:0.3px;margin-bottom:4px}
-.tool-desc{font-size:11px;color:var(--text-muted);line-height:1.4}
-
-/* Actions */
-.actions{display:flex;gap:12px;flex-wrap:wrap;padding-top:16px;border-top:1px solid var(--border)}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;border-radius:var(--radius-sm);font-weight:600;font-size:13px;text-decoration:none;transition:transform,border-color var(--transition);border:none;cursor:pointer}
-.btn-primary{background:linear-gradient(135deg,var(--accent) 0%,var(--accent-dim) 100%);color:#05080e;box-shadow:0 2px 8px rgba(0,212,255,0.2)}
-.btn-primary:hover{transform:translateY(-1px);box-shadow:0 4px 16px rgba(0,212,255,0.35)}
-.btn-secondary{background:var(--input-bg);border:1px solid var(--border);color:var(--text)}
-.btn-secondary:hover{border-color:var(--accent);color:var(--accent)}
-
-/* Footer */
-.footer{margin-top:40px;padding:20px;text-align:center;color:var(--text-muted);font-size:11.5px;border-top:1px solid var(--border)}
-.footer a{color:var(--accent);text-decoration:none}
-.footer a:hover{text-decoration:underline}
-
-/* Responsive */
-@media (max-width:640px){
-  .header{flex-direction:column;gap:12px;text-align:center}
-  .actions{flex-direction:column}
-  .btn{justify-content:center}
-  .card-main{padding:20px}
-}
-
-/* Reduced motion */
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation-duration:0.01ms !important;transition-duration:0.01ms !important}
-}
+  .card { background:var(--card); border:1px solid var(--border); border-radius:var(--radius); padding:16px; margin-bottom:12px; transition:box-shadow var(--transition), border-color var(--transition); }
+  .card:hover { border-color:var(--border-bright); box-shadow:var(--shadow); }
+  h1 { margin:0 0 4px; font-size:19px; font-weight:700; background:linear-gradient(135deg, var(--accent) 0%, #7dd3fc 100%); -webkit-background-clip:text; background-clip:text; color:transparent; letter-spacing:-0.3px; }
+  .subtitulo { font-size:11.5px; color:var(--text-muted); margin-bottom:12px; font-weight:400; }
+  h3 { margin:0 0 10px; font-size:13px; font-weight:600; color:var(--gold); letter-spacing:0.2px; }
+  select, textarea, input, button { border-radius:var(--radius-sm); padding:8px 12px; font-size:12.5px; font-family:inherit; }
+  select, textarea, input { background:var(--input-bg); color:var(--text); border:1px solid var(--input-border); width:100%; transition:border-color var(--transition), box-shadow var(--transition); }
+  select:focus, textarea:focus, input:focus { outline:none; border-color:var(--accent); box-shadow:0 0 0 3px rgba(0,212,255,0.15); }
+  button { background:linear-gradient(135deg, var(--accent) 0%, var(--accent-dim) 100%); color:#03060b; border:none; font-weight:600; cursor:pointer; transition:all var(--transition); box-shadow:0 2px 8px rgba(0,212,255,0.2); }
+  button:hover:not(:disabled) { transform:translateY(-1px); box-shadow:0 4px 16px rgba(0,212,255,0.35); }
+  button:active:not(:disabled) { transform:translateY(0); }
+  button:disabled { opacity:0.45; cursor:not-allowed; transform:none; box-shadow:none; }
+  button.secondary { background:var(--hover); color:var(--text-muted); box-shadow:none; }
+  button.secondary:hover:not(:disabled) { background:var(--border); color:var(--text); }
+  button.danger { background:linear-gradient(135deg, var(--danger) 0%, #dc2626 100%); color:#fff; box-shadow:0 2px 8px rgba(239,68,68,0.2); }
+  button.gold { background:linear-gradient(135deg, var(--gold) 0%, var(--gold-dim) 100%); color:#03060b; box-shadow:0 2px 8px rgba(255,215,0,0.2); }
+  button.gold:hover:not(:disabled) { box-shadow:0 4px 16px rgba(255,215,0,0.35); }
+  pre { white-space:pre-wrap; background:#02050a; padding:12px; border-radius:var(--radius-sm); border:1px solid var(--border); min-height:60px; font-size:11px; overflow:auto; font-family:"JetBrains Mono", "Fira Code", monospace; }
+  .tabs { display:flex; gap:4px; margin-bottom:12px; flex-wrap:wrap; }
+  .tab-btn { padding:8px 14px; background:var(--hover); border:1px solid var(--border); border-radius:var(--radius-sm); font-size:11.5px; font-weight:600; color:var(--text-muted); cursor:pointer; transition:all var(--transition); }
+  .tab-btn:hover { color:var(--text); border-color:var(--border-bright); background:var(--bg-elevated); }
+  .tab-btn.active { background:linear-gradient(135deg, var(--accent) 0%, var(--accent-dim) 100%); color:#03060b; border-color:var(--accent); box-shadow:0 2px 8px rgba(0,212,255,0.2); }
+  .tab-panel { display:none; animation:fadeIn 150ms ease; }
+  .tab-panel.active { display:block; }
+  @keyframes fadeIn { from { opacity:0; transform:translateY(4px); } to { opacity:1; transform:translateY(0); } }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px; }
+  .grid-2 { grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); }
+  .grid-4 { grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); }
+  .kpi-card { background:var(--input-bg); border:1px solid var(--border); border-radius:var(--radius); padding:14px; text-align:center; transition:transform var(--transition), box-shadow var(--transition); }
+  .kpi-card:hover { transform:translateY(-2px); box-shadow:var(--shadow); }
+  .kpi-value { font-size:24px; font-weight:800; color:var(--accent); letter-spacing:-0.5px; line-height:1.1; }
+  .kpi-label { font-size:10.5px; color:var(--text-muted); margin-top:4px; font-weight:500; text-transform:uppercase; letter-spacing:0.4px; }
+  .search-box { display:flex; gap:8px; margin-bottom:12px; flex-wrap:wrap; }
+  .search-box input { flex:1; min-width:200px; }
+  .filter-btns { display:flex; gap:6px; flex-wrap:wrap; }
+  .filter-btn { padding:6px 12px; background:var(--hover); border:1px solid var(--border); border-radius:var(--radius-sm); font-size:10.5px; font-weight:600; color:var(--text-muted); cursor:pointer; transition:all var(--transition); }
+  .filter-btn:hover { color:var(--text); border-color:var(--border-bright); background:var(--bg-elevated); }
+  .filter-btn.active { background:linear-gradient(135deg, var(--accent) 0%, var(--accent-dim) 100%); color:#03060b; border-color:var(--accent); box-shadow:0 2px 8px rgba(0,212,255,0.2); }
+  .provider-card { background:var(--input-bg); border:1px solid var(--border); border-radius:var(--radius); padding:12px; position:relative; transition:transform var(--transition), box-shadow var(--transition); }
+  .provider-card:hover { transform:translateY(-2px); box-shadow:var(--shadow); }
+  .provider-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; }
+  .provider-name { font-weight:600; font-size:12.5px; }
+  .provider-status { font-size:9.5px; padding:3px 10px; border-radius:999px; font-weight:600; letter-spacing:0.2px; }
+  .provider-status.active { background:rgba(16,185,129,0.15); color:var(--success); border:1px solid rgba(16,185,129,0.3); }
+  .provider-status.cooldown { background:rgba(245,158,11,0.15); color:var(--warning); border:1px solid rgba(245,158,11,0.3); }
+  .provider-status.missing { background:rgba(239,68,68,0.15); color:var(--danger); border:1px solid rgba(239,68,68,0.3); }
+  .provider-actions { display:flex; gap:6px; flex-wrap:wrap; margin-top:8px; }
+  .provider-actions button { width:auto; padding:6px 10px; font-size:10.5px; }
+  .model-list { margin-top:8px; display:flex; flex-direction:column; gap:4px; }
+  .model-item { display:flex; justify-content:space-between; align-items:center; background:var(--bg); border:1px solid var(--border); border-radius:6px; padding:6px 8px; font-size:11px; }
+  .model-item.disabled { opacity:0.5; }
+  .model-toggle { width:34px; height:18px; background:var(--border); border-radius:999px; position:relative; cursor:pointer; transition:background var(--transition); }
+  .model-toggle.active { background:var(--accent); }
+  .model-toggle::after { content:''; position:absolute; top:1.5px; left:1.5px; width:15px; height:15px; background:#fff; border-radius:50%; transition:left var(--transition); box-shadow:0 1px 3px rgba(0,0,0,0.3); }
+  .model-toggle.active::after { left:17.5px; }
+  .annotation-input { width:100%; margin-top:6px; font-size:10.5px; padding:6px; min-height:34px; resize:vertical; }
+  .playground-form { display:flex; flex-direction:column; gap:10px; }
+  .playground-row { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:10px; }
+  .playground-result { background:var(--bg); border:1px solid var(--border); border-radius:var(--radius-sm); padding:12px; min-height:80px; font-family:"JetBrains Mono", "Fira Code", monospace; font-size:11.5px; white-space:pre-wrap; color:var(--text-muted); }
+  .key-vault-list { display:flex; flex-direction:column; gap:8px; }
+  .key-vault-item { display:flex; justify-content:space-between; align-items:center; background:var(--input-bg); border:1px solid var(--border); border-radius:var(--radius-sm); padding:10px 12px; }
+  .key-vault-info { display:flex; flex-direction:column; gap:2px; }
+  .key-vault-name { font-weight:600; font-size:12.5px; }
+  .key-vault-masked { font-family:"JetBrains Mono", monospace; font-size:10.5px; color:var(--text-muted); }
+  .backup-actions { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px; }
+  .backup-json { background:var(--bg); border:1px solid var(--border); border-radius:var(--radius-sm); padding:12px; max-height:300px; overflow:auto; font-size:10.5px; font-family:"JetBrains Mono", monospace; }
+  .usage-ring { width:110px; height:110px; margin:0 auto 12px; transform:rotate(-90deg); }
+  .usage-ring-bg { fill:none; stroke:var(--border); stroke-width:7; }
+  .usage-ring-fg { fill:none; stroke:var(--accent); stroke-width:7; stroke-linecap:round; transition:stroke-dashoffset 0.8s cubic-bezier(0.4,0,0.2,1); filter:drop-shadow(0 0 6px var(--accent)); }
+  .usage-center { text-align:center; margin-top:-90px; }
+  .usage-pct { font-size:26px; font-weight:800; color:var(--accent); letter-spacing:-0.5px; }
+  .usage-details { font-size:10px; color:var(--text-muted); margin-top:6px; line-height:1.4; }
+  .countdown { font-family:"JetBrains Mono", monospace; font-size:13px; font-weight:600; color:var(--gold); }
+  .quickstart-tabs { display:flex; gap:4px; margin-bottom:8px; flex-wrap:wrap; }
+  .quickstart-tab { padding:6px 12px; background:var(--hover); border:1px solid var(--border); border-radius:var(--radius-sm); font-size:10.5px; font-weight:600; color:var(--text-muted); cursor:pointer; transition:all var(--transition); }
+  .quickstart-tab:hover { color:var(--text); border-color:var(--border-bright); background:var(--bg-elevated); }
+  .quickstart-tab.active { background:linear-gradient(135deg, var(--accent) 0%, var(--accent-dim) 100%); color:#03060b; border-color:var(--accent); box-shadow:0 2px 8px rgba(0,212,255,0.2); }
+  .quickstart-content { display:none; }
+  .quickstart-content.active { display:block; animation:fadeIn 150ms ease; }
+  .copy-btn { width:auto; padding:6px 10px; font-size:10.5px; margin-top:8px; }
+  .setores-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:10px; }
+  .setor-card { background:var(--input-bg); border:1px solid var(--border); border-radius:10px; padding:12px; transition:transform var(--transition), box-shadow var(--transition); }
+  .setor-card:hover { transform:translateY(-2px); box-shadow:var(--shadow); }
+  .setor-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; }
+  .setor-nome { font-weight:600; font-size:12.5px; }
+  .setor-status { font-size:9.5px; padding:2px 8px; border-radius:999px; font-weight:600; letter-spacing:0.2px; }
+  .setor-status[data-status="Ativo"] { background:rgba(16,185,129,0.15); color:var(--success); border:1px solid rgba(16,185,129,0.3); }
+  .setor-status[data-status="Dormindo"] { background:rgba(122,138,163,0.15); color:var(--text-muted); border:1px solid rgba(122,138,163,0.3); }
+  .setor-desc { font-size:10.5px; color:var(--text-muted); margin-bottom:8px; line-height:1.4; }
+  .btn-mencao { width:auto; padding:5px 10px; font-size:10.5px; background:var(--hover); color:var(--accent); border:1px solid var(--border); transition:all var(--transition); }
+  .btn-mencao:hover { background:var(--accent); color:#03060b; border-color:var(--accent); box-shadow:0 2px 8px rgba(0,212,255,0.2); }
+  .status-msg { font-size:10.5px; color:var(--accent); min-height:18px; margin-bottom:8px; }
+  .handoff-badge { display:inline-block; font-size:9.5px; background:linear-gradient(135deg, #7c3aed 0%, #a855f7 100%); color:#fff; padding:2px 8px; border-radius:4px; margin-left:6px; font-weight:600; }
+  .section-title { font-size:12px; font-weight:600; color:var(--gold); margin:0 0 10px; letter-spacing:0.2px; }
+  .toast { position:fixed; bottom:20px; right:20px; background:var(--card); border:1px solid var(--border); border-radius:var(--radius); padding:12px 16px; font-size:11.5px; z-index:1000; display:none; box-shadow:var(--shadow); animation:slideIn 300ms ease; }
+  .toast.show { display:block; }
+  @keyframes slideIn { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
+  @media (max-width: 640px) {
+    .top-bar { flex-direction:column; gap:10px; text-align:center; padding:12px; }
+    .selector-btn { min-width:100%; justify-content:center; }
+    .setores-grid { grid-template-columns:1fr 1fr; }
+    .grid-4 { grid-template-columns:1fr 1fr; }
+    .search-box input { min-width:100%; }
+    .playground-row { grid-template-columns:1fr; }
+    h1 { font-size:17px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration:0.01ms !important; transition-duration:0.01ms !important; }
+  }
 </style>
-<script src="../../assets/al_assistente_vendas.js" defer></script>
 </head>
-<body data-projeto="al-ai-cockpit-2-0" data-regras="">
+<body>
 <div class="wrap">
-  <!-- Header -->
-  <header class="header" role="banner">
+  <!-- Top Bar com Logo Metálico Cromado AL + Raio Amarelo -->
+  <header class="top-bar" role="banner">
     <div class="logo-wrap">
       <div class="logo-metallic" aria-hidden="true">AL</div>
-      <div>
-        <div class="logo-text">Hub AL Soluções</div>
-        <div class="subtitle-top">Projeto Individual • Motores IA & Blindagem</div>
+      <span class="logo-text">AL AI Cockpit</span>
+      <svg class="lightning-bolt" viewBox="0 0 28 28" aria-hidden="true" focusable="false"><polygon points="14,0 18,12 15,12 19,28 9,15 13,15 8,28"/></svg>
+    </div>
+    <div class="subtitle-top">Dashboard API + Lazy Wake-Up • R$ 0,00 • 11 Provedores Oficiais</div>
+    <div class="selector-wrap">
+      <button class="selector-btn" id="model-selector" aria-expanded="false" aria-haspopup="listbox" aria-label="Selecionar modo de modelo">
+        <span class="selector-icon">AI</span>
+        <span class="selector-text" id="selector-text">AL Auto ▾</span>
+        <span class="selector-arrow" aria-hidden="true"></span>
+      </button>
+      <div class="selector-dropdown" id="model-dropdown" role="listbox" aria-label="Opções de modelo">
+        <div class="selector-option active" data-value="auto" role="option" aria-selected="true"><span class="dot"></span>AL Auto (Failover Gratuito)</div>
+        <div class="selector-option" data-value="manual" role="option" aria-selected="false"><span class="dot"></span>Seleção Manual</div>
       </div>
     </div>
   </header>
 
-  <!-- Content -->
-  <main class="content">
-    <article class="card-main">
-      <div class="card-header">
-        <span class="card-icon" aria-hidden="true">🛡️</span>
-        <span class="card-tag">Motores IA & Blindagem</span>
-      </div>
-      <h1 class="card-title">AL AI Cockpit 2.0</h1>
-      <p class="card-desc">Router e balanceador de chamadas de IA via LiteLLM.</p>
+  <div class="card">
+    <h1>Dashboard API — 4 Cards Operacionais</h1>
+    <div class="subtitulo">Ativação sob demanda via @setor · Handoff com resumo ≤150 palavras · 5 Setores · Custo Zero</div>
+  </div>
 
-      <div class="status-row">
-        <span class="status-badge">
-          <span class="status-dot online"></span>
-          <span>Online GitHub Pages</span>
-        </span>
+  <div class="card">
+    <div class="tabs" id="main-tabs" role="tablist" aria-label="Abas principais">
+      <button class="tab-btn active" data-tab="dashboard" role="tab" aria-selected="true" aria-controls="panel-dashboard">📊 Dashboard API</button>
+      <button class="tab-btn" data-tab="organizador" role="tab" aria-selected="false" aria-controls="panel-organizador">🗂️ Organizador</button>
+      <button class="tab-btn" data-tab="playground" role="tab" aria-selected="false" aria-controls="panel-playground">🎮 Playground</button>
+      <button class="tab-btn" data-tab="setores" role="tab" aria-selected="false" aria-controls="panel-setores">⚡ Setores</button>
+      <button class="tab-btn" data-tab="status" role="tab" aria-selected="false" aria-controls="panel-status">📡 Status</button>
+    </div>
+
+    <!-- ==================== DASHBOARD API ==================== -->
+    <div class="tab-panel active" id="panel-dashboard" role="tabpanel">
+      <h3>4 KPIs Estratégicos</h3>
+      <div class="grid grid-4" style="margin-bottom:16px;">
+        <div class="kpi-card">
+          <div class="kpi-value" id="kpi-providers">-</div>
+          <div class="kpi-label">Provedores Oficiais</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value" id="kpi-active-providers">-</div>
+          <div class="kpi-label">Ativos no .env</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value" id="kpi-active-models">-</div>
+          <div class="kpi-label">Modelos Ativos</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value" id="kpi-usage-today">-</div>
+          <div class="kpi-label">Requisições Hoje</div>
+        </div>
       </div>
 
-      <div class="section">
-        <div class="section-title">Matriz de Ferramentas Ativas</div>
-        <div class="grid-2">
-          <div class="meta-item">
-            <div class="meta-label">Dell i3-4005U (3,91 GB RAM)</div>
-            <div class="meta-value">Python, LiteLLM, FastAPI</div>
+      <div class="grid">
+        <!-- Card 1: Chave Única Local -->
+        <div class="card" style="border-left:3px solid var(--gold);">
+          <div class="section-title">🔑 Card 1 — Chave Única Local</div>
+          <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:8px;">
+            <span style="font-family:'JetBrains Mono',monospace; font-size:13px; color:var(--accent);" id="local-key-prefix">al-cockpit-••••</span>
+            <span style="font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--text-muted);" id="local-key-masked">••••••••••••</span>
           </div>
-          <div class="meta-item">
-            <div class="meta-label">Oracle Cloud ARM64 (24 GB RAM)</div>
-            <div class="meta-value">Valkey, Qdrant, Meilisearch</div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button onclick="rotateLocalKey()" title="Gera nova chave local do gateway">🔄 Girar Chave</button>
+            <button class="secondary" onclick="copyToClipboard(document.getElementById('local-key-masked').textContent)">📋 Copiar Prefixo</button>
+          </div>
+          <div class="status-msg" id="local-key-msg"></div>
+        </div>
+
+        <!-- Card 2: Cota e Uso do Dia -->
+        <div class="card" style="border-left:3px solid var(--accent);">
+          <div class="section-title">📈 Card 2 — Cota e Uso do Dia</div>
+          <div class="usage-ring">
+            <svg width="110" height="110" viewBox="0 0 110 110" aria-hidden="true">
+              <circle class="usage-ring-bg" cx="55" cy="55" r="48" />
+              <circle class="usage-ring-fg" cx="55" cy="55" r="48" id="usage-ring-fg" stroke-dasharray="326.7" stroke-dashoffset="326.7" />
+            </svg>
+          </div>
+          <div class="usage-center">
+            <div class="usage-pct" id="usage-pct">0%</div>
+            <div class="countdown" id="reset-countdown">--:--:--</div>
+          </div>
+          <div class="usage-details" id="usage-details">Carregando telemetria...</div>
+        </div>
+
+        <!-- Card 3: Status dos Provedores Oficiais -->
+        <div class="card" style="border-left:3px solid var(--success);">
+          <div class="section-title">🟢 Card 3 — Status dos Provedores Oficiais</div>
+          <div class="search-box" style="margin-bottom:8px;">
+            <input type="text" id="provider-search" placeholder="🔍 Buscar provedor..." oninput="filterProviders()" aria-label="Buscar provedor">
+            <div class="filter-btns">
+              <button class="filter-btn active" data-filter="all" onclick="setProviderFilter('all')">Todos</button>
+              <button class="filter-btn" data-filter="active" onclick="setProviderFilter('active')">Ativos</button>
+              <button class="filter-btn" data-filter="missing" onclick="setProviderFilter('missing')">Sem Chave</button>
+              <button class="filter-btn" data-filter="cooldown" onclick="setProviderFilter('cooldown')">Cooldown</button>
+            </div>
+          </div>
+          <div class="grid grid-2" id="provider-grid" style="max-height:300px; overflow:auto;"></div>
+        </div>
+
+        <!-- Card 4: Quick Start -->
+        <div class="card" style="border-left:3px solid #a855f7;">
+          <div class="section-title">🚀 Card 4 — Quick Start</div>
+          <div style="display:flex; flex-direction:column; gap:8px; margin-bottom:8px;">
+            <div><strong>Base URL:</strong> <code id="quickstart-base-url" style="color:var(--accent);">https://hub.alsolucoes.invalid/v1</code></div>
+            <div><strong>Modelo padrão:</strong> <code id="quickstart-model" style="color:var(--accent);">auto-free</code></div>
+          </div>
+          <div class="quickstart-tabs">
+            <button class="quickstart-tab active" data-qs="curl">cURL</button>
+            <button class="quickstart-tab" data-qs="python">Python</button>
+            <button class="quickstart-tab" data-qs="opencode">OpenCode</button>
+          </div>
+          <div class="quickstart-content active" id="qs-curl">
+            <pre id="qs-curl-content"></pre>
+            <button class="copy-btn" onclick="copyToClipboard(document.getElementById('qs-curl-content').textContent)">📋 Copiar cURL</button>
+          </div>
+          <div class="quickstart-content" id="qs-python">
+            <pre id="qs-python-content"></pre>
+            <button class="copy-btn" onclick="copyToClipboard(document.getElementById('qs-python-content').textContent)">📋 Copiar Python</button>
+          </div>
+          <div class="quickstart-content" id="qs-opencode">
+            <pre id="qs-opencode-content"></pre>
+            <button class="copy-btn" onclick="copyToClipboard(document.getElementById('qs-opencode-content').textContent)">📋 Copiar OpenCode</button>
           </div>
         </div>
       </div>
+    </div>
 
-      <div class="section">
-        <div class="section-title">Stack Tecnológica (Pipeline R121-R124)</div>
-        <div class="tools-grid">
-          <div class="tool-card"><div class="tool-name">Python</div><div class="tool-desc">uv + Ruff (Rust)</div></div>
-          <div class="tool-card"><div class="tool-name">Web</div><div class="tool-desc">pnpm + Vite + Biome</div></div>
-          <div class="tool-card"><div class="tool-name">AppSec</div><div class="tool-desc">Gitleaks + Semgrep</div></div>
-          <div class="tool-card"><div class="tool-name">IA</div><div class="tool-desc">LiteLLM Router</div></div>
-          <div class="tool-card"><div class="tool-name">Dados</div><div class="tool-desc">DuckDB + Parquet + Docling</div></div>
-          <div class="tool-card"><div class="tool-name">Busca</div><div class="tool-desc">Orama (client-side)</div></div>
-          <div class="tool-card"><div class="tool-name">Geo</div><div class="tool-desc">PostGIS + OpenStreetMap</div></div>
-          <div class="tool-card"><div class="tool-name">Rede</div><div class="tool-desc">Tailscale + Cloudflare</div></div>
-          <div class="tool-card"><div class="tool-name">Mídia</div><div class="tool-desc">FFmpeg + Groq Whisper</div></div>
+    <!-- ==================== ORGANIZADOR DE MODELOS ==================== -->
+    <div class="tab-panel" id="panel-organizador" role="tabpanel">
+      <h3>Organizador Local — Modelos, Chaves, Backup & Anotações</h3>
+      
+      <div class="card" style="margin-bottom:12px;">
+        <div class="search-box">
+          <input type="text" id="org-search" placeholder="🔍 Buscar provedor ou modelo..." oninput="filterOrgProviders()" aria-label="Buscar no organizador">
+          <div class="filter-btns">
+            <button class="filter-btn active" data-filter="all" onclick="setOrgFilter('all')">Todos</button>
+            <button class="filter-btn" data-filter="active" onclick="setOrgFilter('active')">Ativos</button>
+            <button class="filter-btn" data-filter="missing" onclick="setOrgFilter('missing')">Sem Chave</button>
+          </div>
+        </div>
+        <div class="grid" id="org-provider-grid"></div>
+      </div>
+
+      <div class="card">
+        <div class="section-title">🔐 Cofre Local de Chaves</div>
+        <div class="key-vault-list" id="key-vault-list">Carregando...</div>
+        <div style="margin-top:8px; font-size:10px; color:var(--text-muted);">Chaves oficiais apenas no backend. Nunca expostas no frontend ou GitHub Pages.</div>
+      </div>
+
+      <div class="card">
+        <div class="section-title">💾 Backup Local</div>
+        <div class="backup-actions">
+          <button onclick="exportBackup(false)">📤 Exportar Config (sem chaves)</button>
+          <button onclick="exportBackup(true)">🔐 Exportar Backup Completo (mascarado)</button>
+          <input type="file" id="backup-import" accept=".json" style="display:none;" onchange="importBackup(event)">
+          <button class="secondary" onclick="document.getElementById('backup-import').click()">📥 Importar Backup</button>
+        </div>
+        <pre class="backup-json" id="backup-preview">Clique em "Exportar" para visualizar o JSON.</pre>
+      </div>
+    </div>
+
+    <!-- ==================== PLAYGROUND ==================== -->
+    <div class="tab-panel" id="panel-playground" role="tabpanel">
+      <h3>Playground — Teste de Provedores/Modelos Oficiais</h3>
+      <div class="card">
+        <form class="playground-form" id="playground-form" onsubmit="runPlayground(event)">
+          <div class="playground-row">
+            <div>
+              <label style="display:block; margin-bottom:4px; font-size:11px; color:var(--text-muted);">Provedor</label>
+              <select id="pg-provider" required aria-label="Provedor"></select>
+            </div>
+            <div>
+              <label style="display:block; margin-bottom:4px; font-size:11px; color:var(--text-muted);">Modelo</label>
+              <select id="pg-model" required aria-label="Modelo"></select>
+            </div>
+          </div>
+          <div class="playground-row">
+            <div>
+              <label style="display:block; margin-bottom:4px; font-size:11px; color:var(--text-muted);">Temperatura <span id="pg-temp-val" style="color:var(--accent);">0.3</span></label>
+              <input type="range" id="pg-temp" min="0" max="2" step="0.1" value="0.3" oninput="document.getElementById('pg-temp-val').textContent=this.value" aria-label="Temperatura">
+            </div>
+            <div>
+              <label style="display:block; margin-bottom:4px; font-size:11px; color:var(--text-muted);">Máx. Tokens</label>
+              <input type="number" id="pg-max-tokens" value="1024" min="1" max="8192" aria-label="Máximo de tokens">
+            </div>
+          </div>
+          <div>
+            <label style="display:block; margin-bottom:4px; font-size:11px; color:var(--text-muted);">Prompt de Sistema (opcional)</label>
+            <textarea id="pg-system" rows="2" placeholder="Ex: Responda em PT-BR de forma direta." aria-label="Prompt de sistema"></textarea>
+          </div>
+          <div>
+            <label style="display:block; margin-bottom:4px; font-size:11px; color:var(--text-muted);">Mensagem de Teste</label>
+            <textarea id="pg-prompt" rows="3" placeholder="Ex: Explique RAG em 2 frases." required aria-label="Mensagem de teste"></textarea>
+          </div>
+          <button type="submit" style="width:auto;">▶ Executar Teste</button>
+        </form>
+        <div style="margin-top:10px;">
+          <strong style="font-size:11px; color:var(--text-muted);">Resultado:</strong>
+          <div class="playground-result" id="pg-result">Aguardando execução...</div>
+          <div style="display:flex; gap:16px; margin-top:8px; font-size:10.5px; color:var(--text-muted);">
+            <span id="pg-latency">Latência: — ms</span>
+            <span id="pg-tokens">Tokens: —</span>
+            <span id="pg-provider-used">Provedor: —</span>
+          </div>
         </div>
       </div>
+    </div>
 
-      <div class="section">
-        <div class="section-title">Funcionalidades Principais</div>
-        <div class="feature-list">
-          <div class="feature">Python</div>
-          <div class="feature">LiteLLM</div>
-          <div class="feature">FastAPI</div>
-          <div class="feature">Valkey</div>
-          <div class="feature">Qdrant</div>
-          <div class="feature">Meilisearch</div>
-
+    <!-- ==================== SETORES (LAZY WAKE-UP) ==================== -->
+    <div class="tab-panel" id="panel-setores" role="tabpanel">
+      <h3>Setores Operacionais — Ativação Sob Demanda via @</h3>
+      <div class="card">
+        <div class="setores-grid" id="setores-grid">
+          <div class="setor-card" data-setor="diretoria" style="border-left:3px solid var(--gold);">
+            <div class="setor-header">
+              <span class="setor-nome">Diretoria & Gestão</span>
+              <span class="setor-status" id="status-diretoria" data-status="Dormindo">💤 Dormindo</span>
+            </div>
+            <div class="setor-desc">Auditoria de sistemas, resumos executivos, priorização estratégica.</div>
+            <button class="btn-mencao" onclick="inserirMencao('diretoria')" title="Inserir @diretoria">@diretoria</button>
+          </div>
+          <div class="setor-card" data-setor="comercial" style="border-left:3px solid var(--success);">
+            <div class="setor-header">
+              <span class="setor-nome">Comercial & Orçamentos</span>
+              <span class="setor-status" id="status-comercial" data-status="Dormindo">💤 Dormindo</span>
+            </div>
+            <div class="setor-desc">Prospecção ativa, propostas comerciais, follow-up.</div>
+            <button class="btn-mencao" onclick="inserirMencao('comercial')" title="Inserir @comercial">@comercial</button>
+          </div>
+          <div class="setor-card" data-setor="marketing" style="border-left:3px solid #a855f7;">
+            <div class="setor-header">
+              <span class="setor-nome">Marketing & Conteúdo</span>
+              <span class="setor-status" id="status-marketing" data-status="Dormindo">💤 Dormindo</span>
+            </div>
+            <div class="setor-desc">Copywriting, roteiros, SEO, mídias sociais.</div>
+            <button class="btn-mencao" onclick="inserirMencao('marketing')" title="Inserir @marketing">@marketing</button>
+          </div>
+          <div class="setor-card" data-setor="dev" style="border-left:3px solid var(--accent);">
+            <div class="setor-header">
+              <span class="setor-nome">Desenvolvimento & DevOps</span>
+              <span class="setor-status" id="status-dev" data-status="Dormindo">💤 Dormindo</span>
+            </div>
+            <div class="setor-desc">Código limpo, testes automatizados, code review, CI/CD.</div>
+            <button class="btn-mencao" onclick="inserirMencao('dev')" title="Inserir @dev">@dev</button>
+          </div>
+          <div class="setor-card" data-setor="engenharia" style="border-left:3px solid var(--warning);">
+            <div class="setor-header">
+              <span class="setor-nome">Engenharia & Operações</span>
+              <span class="setor-status" id="status-engenharia" data-status="Dormindo">💤 Dormindo</span>
+            </div>
+            <div class="setor-desc">Normas NBR/NR, planos de manutenção, vistorias.</div>
+            <button class="btn-mencao" onclick="inserirMencao('engenharia')" title="Inserir @engenharia">@engenharia</button>
+          </div>
         </div>
+        <button onclick="atualizarStatusSetores()" style="width:auto; margin-top:8px; background:var(--hover); color:var(--text-muted);">🔄 Atualizar Status</button>
       </div>
 
-      <div class="section">
-        <div class="section-title">Segurança & Conformidade</div>
-        <div class="feature-list">
-          <div class="feature">MODO_EXECUCAO_REAL = False (Simulação obrigatória)</div>
-          <div class="feature">Zero chaves no frontend • Cofre Argon2id/AES-256-GCM</div>
-          <div class="feature">al_clone_shield.js ativo (Modo Fantasia fora de domínios autorizados)</div>
-          <div class="feature">LGPD nativo: anonimização + Blur on Blur</div>
-          <div class="feature">R$ 0,00 custo de licença • 100% Local-First</div>
-        </div>
+      <div class="card">
+        <label style="display:block; margin-bottom:4px; font-size:11px; color:var(--text-muted);">Skill / Agente PT-BR:</label>
+        <select id="skill" style="margin-bottom:10px;">
+          <option value="Resuma e responda de forma direta usando o minimo de palavras.">Economia de Tokens</option>
+          <option value="Crie uma oferta direta em PT-BR focada em conversao via PIX.">Copy Comercial PIX</option>
+          <option value="Analise o trecho de codigo e aponte apenas bugs reais e correcoes minimas.">Revisor de Código Cirúrgico</option>
+          <option value="Redija uma resposta educada e objetiva para cliente no WhatsApp.">Atendimento Profissional</option>
+        </select>
+        <label style="display:block; margin-bottom:4px; font-size:11px; color:var(--text-muted);">Seu comando (use @setor para ativar):</label>
+        <textarea id="prompt" rows="4" placeholder="Ex: @dev crie um teste pytest para validar login" aria-label="Comando com menção de setor"></textarea>
+        <button onclick="enviarComMencoes()" style="margin-top:8px;">Executar com Roteamento @</button>
       </div>
 
-      <div class="actions">
-        <a href="../../index.html" class="btn btn-secondary" target="_blank" rel="noopener">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/><path d="M5 12h14"/></svg>
-          Voltar ao Hub Central
-        </a>
-        <a href="https://contatoalsolucoeseletricas-hue.github.io/al-ai-cockpit/" class="btn btn-primary" target="_blank" rel="noopener">
-          Acessar Projeto
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-        </a>
+      <div class="card">
+        <div class="status-msg" id="status">Pronto. Digite sua tarefa com @setor.</div>
+        <pre id="saida"></pre>
       </div>
-    </article>
-  </main>
+    </div>
 
-  <!-- Footer -->
-  <div data-selo-transparencia="1" style="margin:10px 0;padding:8px 12px;border-radius:8px;background:#0f172a;border:1px solid #1e293b;color:#cbd5e1;font:600 12px/1.4 system-ui,sans-serif">⚪ Vitrine Pública (Motor roda local no Dell / Fase 2 VPS)</div><footer class="footer">
-    <p>MODO_EXECUCAO_REAL = False | Zero Custódia | Zero Chaves no Frontend | <a href="#">AL® Studio</a></p>
-    <p style="margin-top:4px;">Gerado em 30/11/2026 22:59:18 • Deploy: GitHub Pages • <a href="https://github.com/contatoalsolucoeseletricas-hue/hub-al-solucoes" target="_blank" rel="noopener">Repositório</a></p>
-  </footer>
+    <!-- ==================== STATUS & LOGS ==================== -->
+    <div class="tab-panel" id="panel-status" role="tabpanel">
+      <h3>Status do Gateway & Telemetria</h3>
+      <div class="card">
+        <button onclick="fetchTelemetry()" style="width:auto;">🔄 Atualizar Telemetria</button>
+        <pre id="telemetry-output" style="margin-top:10px;">Clique em "Atualizar" para carregar.</pre>
+      </div>
+      <div class="card">
+        <button onclick="fetchModels()" style="width:auto;">📋 Listar Modelos (/v1/models)</button>
+        <pre id="models-output" style="margin-top:10px;">Clique para carregar.</pre>
+      </div>
+      <div class="card">
+        <button onclick="fetchSectorsStatus()" style="width:auto;">⚡ Status Setores (/v1/sectors/status)</button>
+        <pre id="sectors-status-output" style="margin-top:10px;">Clique para carregar.</pre>
+      </div>
+    </div>
+  </div>
 </div>
 
-<!-- AL Clone Shield (Anti-Clonagem) -->
-<script>(function(){'use strict';const CONFIG={modo:'FANTASIA',dominiosAutorizados:['contatoalsolucoeseletricas-hue.github.io','localhost','127.0.0.1'],pixOficial:'andre8166@hotmail.com',urlHubOficial:'https://contatoalsolucoeseletricas-hue.github.io/'};function aplicarModoFantasia(){document.body.innerHTML='<div style="display:flex;justify-content:center;align-items:center;height:100vh;font-family:sans-serif;background:#f4f4f9;color:#333;"><div style="text-align:center;"><h1>Servi\u00e7o Indispon\u00edvel</h1><p>Esta p\u00e1gina n\u00e3o pode ser carregada neste ambiente.</p></div></div>';}function protegerProducao(ehDev){if(ehDev)return;window.addEventListener('contextmenu',e=>e.preventDefault());window.addEventListener('dragstart',e=>e.preventDefault());window.addEventListener('keydown',e=>{if(e.key==='F12'||(e.ctrlKey&&(e.key==='u'||e.key==='U'||e.key==='s'||e.key==='S'))){e.preventDefault();}});setInterval(()=>{const inicio=performance.now();debugger;if(performance.now()-inicio>100)aplicarModoFantasia();},1000);}function validarAmbiente(){const hostAtual=window.location.hostname.toLowerCase();const ehDev=hostAtual==='localhost'||hostAtual==='127.0.0.1';const ehAutorizado=CONFIG.dominiosAutorizados.some(dom=>hostAtual===dom||hostAtual.endsWith('.'+dom));protegerProducao(ehDev);if(!ehAutorizado){console.warn('[AL Clone Shield] Alerta: Dom\u00ednio n\u00e3o autorizado detectado:',hostAtual);document.querySelectorAll('[data-pix]').forEach(el=>{el.textContent=CONFIG.pixOficial;if(el.tagName==='INPUT')el.value=CONFIG.pixOficial;});if(CONFIG.modo==='FANTASIA'){aplicarModoFantasia();}else if(CONFIG.modo==='REDIRECT'){setTimeout(()=>{window.location.href=CONFIG.urlHubOficial;},2000);}}}if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',validarAmbiente);}else{validarAmbiente();}})();</script>
+<div class="toast" id="toast" role="alert" aria-live="polite"></div>
+
+<script>
+// ==================== UTILITÁRIOS ====================
+const API_BASE = '/v1';
+let currentProviderFilter = 'all';
+let currentOrgFilter = 'all';
+let providersData = [];
+
+function showToast(msg, isError = false) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.style.borderColor = isError ? '#ef4444' : 'var(--accent)';
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+function copyToClipboard(text) {
+  navigator.clipboard.writeText(text).then(() => showToast('Copiado!'), () => showToast('Falha ao copiar', true));
+}
+
+async function fetchJSON(path) {
+  if (location.hostname.includes('github.io') || (location.hostname === '127.0.0.1' && location.port !== '8787' && location.port !== '8790')) {
+    return { providers: [], sectors: {}, usage: {}, kpis: {}, config: { annotations: {} }, items: [], ok: true };
+  }
+  const r = await fetch(API_BASE + path);
+  if (!r.ok) throw new Error(`HTTP ${r.status}`);
+  return r.json();
+}
+
+async function postJSON(path, body) {
+  const r = await fetch(API_BASE + path, {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify(body)
+  });
+  if (!r.ok) throw new Error(`HTTP ${r.status}`);
+  return r.json();
+}
+
+function formatDuration(ms) {
+  if (ms < 1000) return `${ms.toFixed(0)}ms`;
+  return `${(ms/1000).toFixed(2)}s`;
+}
+
+function formatCountdown(sec) {
+  const h = String(Math.floor(sec/3600)).padStart(2,'0');
+  const m = String(Math.floor((sec%3600)/60)).padStart(2,'0');
+  const s = String(sec%60).padStart(2,'0');
+  return `${h}:${m}:${s}`;
+}
+
+// ==================== SELECTOR DROPDOWN ====================
+const selectorBtn = document.getElementById('model-selector');
+const selectorDropdown = document.getElementById('model-dropdown');
+const selectorText = document.getElementById('selector-text');
+
+selectorBtn.addEventListener('click', (e) => {
+  e.stopPropagation();
+  const expanded = selectorBtn.getAttribute('aria-expanded') === 'true';
+  selectorBtn.setAttribute('aria-expanded', !expanded);
+  selectorDropdown.classList.toggle('show');
+});
+
+document.addEventListener('click', (e) => {
+  if (!selectorBtn.contains(e.target) && !selectorDropdown.contains(e.target)) {
+    selectorBtn.setAttribute('aria-expanded', 'false');
+    selectorDropdown.classList.remove('show');
+  }
+});
+
+selectorDropdown.querySelectorAll('.selector-option').forEach(opt => {
+  opt.addEventListener('click', () => {
+    selectorDropdown.querySelectorAll('.selector-option').forEach(o => {
+      o.classList.remove('active');
+      o.setAttribute('aria-selected', 'false');
+    });
+    opt.classList.add('active');
+    opt.setAttribute('aria-selected', 'true');
+    selectorText.textContent = opt.textContent.trim();
+    selectorBtn.setAttribute('aria-expanded', 'false');
+    selectorDropdown.classList.remove('show');
+    showToast(`Modo: ${opt.textContent.trim()}`);
+  });
+});
+
+// ==================== TABS ====================
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => {
+      b.classList.remove('active');
+      b.setAttribute('aria-selected', 'false');
+    });
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    btn.setAttribute('aria-selected', 'true');
+    document.getElementById('panel-' + btn.dataset.tab).classList.add('active');
+  });
+});
+
+// ==================== QUICKSTART TABS ====================
+document.querySelectorAll('.quickstart-tab').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.quickstart-tab').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.quickstart-content').forEach(c => c.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('qs-' + btn.dataset.qs).classList.add('active');
+  });
+});
+
+// ==================== CARD 1: LOCAL KEY ====================
+async function loadLocalKey() {
+  try {
+    const j = await fetchJSON('/dashboard/local-key');
+    document.getElementById('local-key-prefix').textContent = j.key_prefix;
+    document.getElementById('local-key-masked').textContent = j.key_masked;
+  } catch (e) {
+    showToast('Erro ao carregar chave local: ' + e.message, true);
+  }
+}
+
+async function rotateLocalKey() {
+  try {
+    const j = await postJSON('/dashboard/local-key/rotate', {});
+    document.getElementById('local-key-prefix').textContent = j.key_prefix;
+    document.getElementById('local-key-masked').textContent = j.key_masked;
+    showToast('Chave local rotacionada com sucesso!');
+  } catch (e) {
+    showToast('Erro ao rotacionar chave: ' + e.message, true);
+  }
+}
+
+// ==================== CARD 2: USAGE ====================
+async function loadUsage() {
+  try {
+    const j = await fetchJSON('/dashboard/usage');
+    const total = j.total_calls || 0;
+    const pct = Math.min(100, Math.round((total / 1000) * 100));
+    const circumference = 2 * Math.PI * 48;
+    const offset = circumference * (1 - pct / 100);
+    document.getElementById('usage-ring-fg').style.strokeDashoffset = offset;
+    document.getElementById('usage-pct').textContent = pct + '%';
+    document.getElementById('reset-countdown').textContent = formatCountdown(j.reset_countdown_sec || 0);
+    document.getElementById('usage-details').textContent = 
+      `Requisições hoje: ${j.total_calls} | Sucesso: ${j.total_success} | Falhas: ${j.total_failures} | Reset: ${j.reset_at_utc} UTC`;
+    startCountdown(j.reset_countdown_sec || 0);
+  } catch (e) {
+    showToast('Erro ao carregar uso: ' + e.message, true);
+  }
+}
+
+let countdownInterval = null;
+function startCountdown(sec) {
+  if (countdownInterval) clearInterval(countdownInterval);
+  const el = document.getElementById('reset-countdown');
+  const update = () => {
+    if (sec <= 0) { el.textContent = '00:00:00'; clearInterval(countdownInterval); return; }
+    el.textContent = formatCountdown(sec);
+    sec--;
+  };
+  update();
+  countdownInterval = setInterval(update, 1000);
+}
+
+// ==================== CARD 3: PROVIDERS STATUS ====================
+async function loadProvidersStatus() {
+  try {
+    const j = await fetchJSON('/dashboard/providers');
+    providersData = j.providers;
+    renderProviderGrid();
+  } catch (e) {
+    showToast('Erro ao carregar provedores: ' + e.message, true);
+  }
+}
+
+function setProviderFilter(filter) {
+  currentProviderFilter = filter;
+  document.querySelectorAll('#panel-dashboard .filter-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.filter === filter);
+  });
+  renderProviderGrid();
+}
+
+function filterProviders() {
+  renderProviderGrid();
+}
+
+function renderProviderGrid() {
+  const search = document.getElementById('provider-search').value.toLowerCase();
+  const grid = document.getElementById('provider-grid');
+  grid.innerHTML = '';
+  
+  providersData.filter(p => {
+    if (search && !p.name.toLowerCase().includes(search) && !p.id.toLowerCase().includes(search)) return false;
+    if (currentProviderFilter === 'active' && p.status !== 'active') return false;
+    if (currentProviderFilter === 'missing' && p.status !== 'missing_key') return false;
+    if (currentProviderFilter === 'cooldown' && p.status !== 'cooldown') return false;
+    return true;
+  }).forEach(p => {
+    const card = document.createElement('div');
+    card.className = 'provider-card';
+    let statusClass = p.status;
+    let statusLabel = p.message;
+    if (p.status === 'active') { statusClass = 'active'; statusLabel = '🟢 Ativo'; }
+    else if (p.status === 'cooldown') { statusClass = 'cooldown'; statusLabel = '⏳ ' + p.message; }
+    else { statusClass = 'missing'; statusLabel = '🔴 ' + p.message; }
+    
+    card.innerHTML = `
+      <div class="provider-header">
+        <span class="provider-name">${p.name}</span>
+        <span class="provider-status ${statusClass}">${statusLabel}</span>
+      </div>
+      <div style="font-size:10.5px; color:var(--text-muted); margin-bottom:6px;">ID: ${p.id}</div>
+      <div class="provider-actions">
+        ${p.status === 'missing_key' ? `<button class="secondary" onclick="window.open('${p.key_link}', '_blank')">🔗 Criar Chave</button>` : ''}
+        <button onclick="syncProviderModels('${p.id}')" ${p.status === 'missing_key' ? 'disabled' : ''}>🔄 Sincronizar</button>
+        <button onclick="showProviderModels('${p.id}')">📋 Ver Modelos</button>
+        <button class="secondary" onclick="addProviderAnnotation('${p.id}', '')">📝 Anotar</button>
+      </div>
+      <div class="model-list" id="models-${p.id}" style="display:none;"></div>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+async function syncProviderModels(pid) {
+  showToast(`Sincronizando modelos de ${pid}...`);
+  try {
+    const j = await postJSON('/dashboard/models/sync', {provider: pid});
+    if (j.error) throw new Error(j.error);
+    showToast(`${j.models?.length || 0} modelos sincronizados para ${pid}`);
+    loadOrgProviders();
+  } catch (e) {
+    showToast('Erro ao sincronizar: ' + e.message, true);
+  }
+}
+
+async function showProviderModels(pid) {
+  const container = document.getElementById('models-' + pid);
+  if (container.style.display === 'block') {
+    container.style.display = 'none';
+    return;
+  }
+  try {
+    const cfg = await fetchJSON('/dashboard/backup?include_keys=false');
+    const models = cfg.config?.models?.[pid] || [];
+    if (models.length === 0) {
+      const j = await fetchJSON('/dashboard/providers');
+      const provider = j.providers.find(p => p.id === pid);
+      if (provider && provider.status === 'active') {
+        await syncProviderModels(pid);
+        const cfg2 = await fetchJSON('/dashboard/backup?include_keys=false');
+        const models2 = cfg2.config?.models?.[pid] || [];
+        renderModelsList(container, pid, models2);
+      } else {
+        container.innerHTML = '<div style="font-size:10.5px;color:var(--text-muted);padding:8px;">Provedor sem chave configurada. Configure no .env para sincronizar.</div>';
+      }
+    } else {
+      renderModelsList(container, pid, models);
+    }
+    container.style.display = 'block';
+  } catch (e) {
+    container.innerHTML = '<div style="font-size:10.5px;color:var(--danger);padding:8px;">Erro: ' + e.message + '</div>';
+    container.style.display = 'block';
+  }
+}
+
+async function renderModelsList(container, pid, models) {
+  const annotations = (await fetchJSON('/dashboard/backup?include_keys=false')).config?.annotations || {};
+  container.innerHTML = models.map(m => {
+    const key = `${pid}/${m.id}`;
+    const annotation = annotations[key] || '';
+    const disabled = !m.enabled;
+    return `
+      <div class="model-item ${disabled ? 'disabled' : ''}">
+        <span>${m.id}</span>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <input type="text" class="annotation-input" value="${escapeHtml(annotation)}" placeholder="Anotação (ex: limite RPM)" onblur="saveAnnotation('${pid}', '${m.id}', this.value)" style="width:160px;">
+          <div class="model-toggle ${m.enabled ? 'active' : ''}" onclick="toggleModel('${pid}', '${m.id}', ${!m.enabled})" title="${m.enabled ? 'Desativar' : 'Ativar'} modelo"></div>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+async function toggleModel(pid, modelId, enabled) {
+  try {
+    await postJSON('/dashboard/models/toggle', {provider: pid, model_id: modelId, enabled});
+    showToast(`Modelo ${modelId} ${enabled ? 'ativado' : 'desativado'}`);
+    showProviderModels(pid);
+  } catch (e) {
+    showToast('Erro ao alternar modelo: ' + e.message, true);
+  }
+}
+
+async function saveAnnotation(pid, modelId, annotation) {
+  try {
+    await postJSON('/dashboard/providers/annotate', {provider: pid, model_id: modelId, annotation});
+  } catch (e) {
+    showToast('Erro ao salvar anotação: ' + e.message, true);
+  }
+}
+
+function escapeHtml(text) {
+  return text.replace(/&/g,'&').replace(/</g,'<').replace(/>/g,'>').replace(/"/g,'"').replace(/'/g,"'");
+}
+
+// ==================== CARD 4: QUICK START ====================
+async function loadQuickStart() {
+  try {
+    const j = await fetchJSON('/dashboard/quickstart');
+    document.getElementById('quickstart-base-url').textContent = j.base_url;
+    document.getElementById('quickstart-model').textContent = j.default_model;
+    document.getElementById('qs-curl-content').textContent = j.examples.curl;
+    document.getElementById('qs-python-content').textContent = j.examples.python;
+    document.getElementById('qs-opencode-content').textContent = j.examples.opencode;
+  } catch (e) {
+    showToast('Erro ao carregar Quick Start: ' + e.message, true);
+  }
+}
+
+// ==================== KPIs ====================
+async function loadKPIs() {
+  try {
+    const j = await fetchJSON('/dashboard/kpis');
+    document.getElementById('kpi-providers').textContent = j.official_providers;
+    document.getElementById('kpi-active-providers').textContent = j.active_providers;
+    document.getElementById('kpi-active-models').textContent = j.active_models;
+    document.getElementById('kpi-usage-today').textContent = j.usage_today;
+  } catch (e) {
+    // silent
+  }
+}
+
+// ==================== ORGANIZADOR ====================
+async function loadOrgProviders() {
+  try {
+    const [providers, cfg] = await Promise.all([
+      fetchJSON('/dashboard/providers'),
+      fetchJSON('/dashboard/backup?include_keys=false')
+    ]);
+    providersData = providers.providers;
+    renderOrgGrid(cfg.config || {});
+  } catch (e) {
+    showToast('Erro ao carregar organizador: ' + e.message, true);
+  }
+}
+
+function setOrgFilter(filter) {
+  currentOrgFilter = filter;
+  document.querySelectorAll('#panel-organizador .filter-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.filter === filter);
+  });
+  loadOrgProviders();
+}
+
+function filterOrgProviders() {
+  loadOrgProviders();
+}
+
+async function renderOrgGrid(cfg) {
+  const search = document.getElementById('org-search').value.toLowerCase();
+  const grid = document.getElementById('org-provider-grid');
+  grid.innerHTML = '';
+  
+  const annotations = cfg.annotations || {};
+  const modelsCfg = cfg.models || {};
+  
+  providersData.filter(p => {
+    if (search && !p.name.toLowerCase().includes(search) && !p.id.toLowerCase().includes(search)) return false;
+    if (currentOrgFilter === 'active' && p.status !== 'active') return false;
+    if (currentOrgFilter === 'missing' && p.status !== 'missing_key') return false;
+    return true;
+  }).forEach(p => {
+    const models = modelsCfg[p.id] || [];
+    const activeModels = models.filter(m => m.enabled).length;
+    const totalModels = models.length;
+    let statusClass = p.status;
+    let statusLabel = p.message;
+    if (p.status === 'active') { statusClass = 'active'; statusLabel = '🟢 Ativo'; }
+    else if (p.status === 'cooldown') { statusClass = 'cooldown'; statusLabel = '⏳ ' + p.message; }
+    else { statusClass = 'missing'; statusLabel = '🔴 ' + p.message; }
+    
+    const card = document.createElement('div');
+    card.className = 'provider-card';
+    card.innerHTML = `
+      <div class="provider-header">
+        <span class="provider-name">${p.name}</span>
+        <span class="provider-status ${statusClass}">${statusLabel}</span>
+      </div>
+      <div style="font-size:10.5px; color:var(--text-muted); margin-bottom:6px;">
+        ID: ${p.id} | Modelos: ${activeModels}/${totalModels} ativos
+      </div>
+      <div class="provider-actions">
+        ${p.status === 'missing_key' ? `<button class="secondary" onclick="window.open('${p.key_link}', '_blank')">🔗 Criar Chave</button>` : ''}
+        <button onclick="syncProviderModels('${p.id}')" ${p.status === 'missing_key' ? 'disabled' : ''}>🔄 Sincronizar</button>
+        <button onclick="toggleOrgModels('${p.id}', this)">📋 ${models.length ? 'Ocultar' : 'Mostrar'} Modelos</button>
+        <button class="secondary" onclick="addProviderAnnotation('${p.id}', '', true)">📝 Anotar Provedor</button>
+      </div>
+      <div class="model-list" id="org-models-${p.id}" style="display:none;"></div>
+    `;
+    grid.appendChild(card);
+    
+    if (models.length) {
+      const container = document.getElementById('org-models-' + p.id);
+      renderOrgModelsList(container, p.id, models, annotations);
+    }
+  });
+}
+
+function toggleOrgModels(pid, btn) {
+  const container = document.getElementById('org-models-' + pid);
+  if (container.style.display === 'block') {
+    container.style.display = 'none';
+    btn.textContent = '📋 Mostrar Modelos';
+  } else {
+    container.style.display = 'block';
+    btn.textContent = '📋 Ocultar Modelos';
+  }
+}
+
+function renderOrgModelsList(container, pid, models, annotations) {
+  container.innerHTML = models.map(m => {
+    const key = `${pid}/${m.id}`;
+    const annotation = annotations[key] || '';
+    const disabled = !m.enabled;
+    return `
+      <div class="model-item ${disabled ? 'disabled' : ''}">
+        <span>${m.id}</span>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <input type="text" class="annotation-input" value="${escapeHtml(annotation)}" placeholder="Anotação" onblur="saveAnnotation('${pid}', '${m.id}', this.value)" style="width:160px;">
+          <div class="model-toggle ${m.enabled ? 'active' : ''}" onclick="toggleModel('${pid}', '${m.id}', ${!m.enabled})" title="${m.enabled ? 'Desativar' : 'Ativar'}"></div>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+async function addProviderAnnotation(pid, modelId, isProvider) {
+  const key = isProvider ? pid : `${pid}/${modelId}`;
+  const current = (await fetchJSON('/dashboard/backup?include_keys=false')).config?.annotations?.[key] || '';
+  const annotation = prompt(`Anotação para ${key}:`, current);
+  if (annotation === null) return;
+  try {
+    await postJSON('/dashboard/providers/annotate', {provider: pid, model_id: modelId || '', annotation});
+    showToast('Anotação salva');
+    loadOrgProviders();
+  } catch (e) {
+    showToast('Erro ao salvar anotação: ' + e.message, true);
+  }
+}
+
+// ==================== KEY VAULT ====================
+async function loadKeyVault() {
+  try {
+    const j = await postJSON('/dashboard/keys', {action: 'list'});
+    const list = document.getElementById('key-vault-list');
+    if (!j.keys || Object.keys(j.keys).length === 0) {
+      list.innerHTML = '<div style="color:var(--text-muted); padding:12px; text-align:center;">Nenhuma chave configurada no .env ainda.</div>';
+      return;
+    }
+    list.innerHTML = Object.entries(j.keys).map(([pid, info]) => `
+      <div class="key-vault-item">
+        <div class="key-vault-info">
+          <span class="key-vault-name">${info.name}</span>
+          <span class="key-vault-masked">${info.masked}</span>
+        </div>
+        <button onclick="revealKey('${pid}')" style="width:auto; padding:6px 10px; font-size:10.5px;">👁 Ver</button>
+      </div>
+    `).join('');
+  } catch (e) {
+    showToast('Erro ao carregar cofre: ' + e.message, true);
+  }
+}
+
+async function revealKey(pid) {
+  try {
+    const j = await postJSON('/dashboard/keys', {action: 'reveal', provider: pid});
+    showToast(`Chave de ${pid} revelada (não copie para locais inseguros)`);
+    const item = document.querySelector(`#key-vault-list .key-vault-item:has(button[onclick="revealKey('${pid}')"])`);
+    if (item) {
+      const masked = item.querySelector('.key-vault-masked');
+      masked.textContent = j.key;
+      masked.style.color = 'var(--danger)';
+      setTimeout(() => {
+        masked.textContent = masked.textContent.replace(/./g, '•');
+        masked.style.color = 'var(--text-muted)';
+      }, 10000);
+    }
+  } catch (e) {
+    showToast('Erro ao revelar chave: ' + e.message, true);
+  }
+}
+
+// ==================== BACKUP ====================
+async function exportBackup(includeKeys) {
+  try {
+    showToast('Gerando backup...');
+    const url = '/dashboard/backup' + (includeKeys ? '?include_keys=true' : '');
+    const j = await fetchJSON(url);
+    document.getElementById('backup-preview').textContent = JSON.stringify(j, null, 2);
+    const blob = new Blob([JSON.stringify(j, null, 2)], {type: 'application/json'});
+    const url_ = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url_;
+    a.download = `al-cockpit-backup-${includeKeys ? 'full' : 'config'}-${new Date().toISOString().slice(0,19).replace(/:/g,'-')}.json`;
+    a.click();
+    URL.revokeObjectURL(url_);
+    showToast('Backup exportado e baixado!');
+  } catch (e) {
+    showToast('Erro ao exportar backup: ' + e.message, true);
+  }
+}
+
+function importBackup(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = async (e) => {
+    try {
+      const backup = JSON.parse(e.target.result);
+      if (backup.config) {
+        await postJSON('/dashboard/backup', {config: backup.config});
+        showToast('Backup importado com sucesso!');
+        loadOrgProviders();
+        loadKeyVault();
+      } else {
+        showToast('Formato de backup inválido', true);
+      }
+    } catch (err) {
+      showToast('Erro ao importar: ' + err.message, true);
+    }
+    event.target.value = '';
+  };
+  reader.readAsText(file);
+}
+
+// ==================== PLAYGROUND ====================
+async function loadPlaygroundProviders() {
+  try {
+    const j = await fetchJSON('/dashboard/providers');
+    const select = document.getElementById('pg-provider');
+    select.innerHTML = '<option value="">Selecione um provedor...</option>' +
+      j.providers.filter(p => p.status === 'active').map(p => `<option value="${p.id}">${p.name}</option>`).join('');
+  } catch (e) {
+    showToast('Erro ao carregar provedores do playground: ' + e.message, true);
+  }
+}
+
+document.getElementById('pg-provider').addEventListener('change', async () => {
+  const pid = document.getElementById('pg-provider').value;
+  const modelSelect = document.getElementById('pg-model');
+  modelSelect.innerHTML = '<option value="">Carregando...</option>';
+  modelSelect.disabled = true;
+  if (!pid) return;
+  try {
+    const cfg = await fetchJSON('/dashboard/backup?include_keys=false');
+    const models = cfg.config?.models?.[pid] || [];
+    if (models.length) {
+      modelSelect.innerHTML = models.filter(m => m.enabled).map(m => `<option value="${m.id}">${m.id}</option>`).join('');
+    } else {
+      const j = await postJSON('/dashboard/models/sync', {provider: pid});
+      if (j.models && j.models.length) {
+        modelSelect.innerHTML = j.models.map(m => `<option value="${m.id}">${m.id}</option>`).join('');
+      } else {
+        modelSelect.innerHTML = '<option value="">Nenhum modelo disponível</option>';
+      }
+    }
+  } catch (e) {
+    modelSelect.innerHTML = '<option value="">Erro ao carregar</option>';
+  }
+  modelSelect.disabled = false;
+});
+
+async function runPlayground(e) {
+  e.preventDefault();
+  const pid = document.getElementById('pg-provider').value;
+  const model = document.getElementById('pg-model').value;
+  const prompt = document.getElementById('pg-prompt').value;
+  const system = document.getElementById('pg-system').value;
+  const temperature = parseFloat(document.getElementById('pg-temp').value);
+  const max_tokens = parseInt(document.getElementById('pg-max-tokens').value);
+  
+  if (!pid || !prompt) {
+    showToast('Selecione provedor e digite uma mensagem', true);
+    return;
+  }
+  
+  const resultEl = document.getElementById('pg-result');
+  resultEl.textContent = 'Executando...';
+  resultEl.style.color = 'var(--text-muted)';
+  
+  try {
+    const j = await postJSON('/dashboard/playground', {
+      provider: pid,
+      model,
+      prompt,
+      system,
+      temperature,
+      max_tokens
+    });
+    if (j.error) throw new Error(j.error);
+    resultEl.textContent = j.response;
+    resultEl.style.color = 'var(--text)';
+    document.getElementById('pg-latency').textContent = `Latência: ${j.latency_ms.toFixed(0)} ms`;
+    document.getElementById('pg-tokens').textContent = `Tokens: ${Math.round(j.tokens_estimated)}`;
+    document.getElementById('pg-provider-used').textContent = `Provedor: ${j.provider} (${j.model})`;
+    showToast('Teste executado com sucesso!');
+  } catch (err) {
+    resultEl.textContent = 'Erro: ' + err.message;
+    resultEl.style.color = 'var(--danger)';
+    showToast('Erro no playground: ' + err.message, true);
+  }
+}
+
+// ==================== SETORES (LAZY WAKE-UP) ====================
+async function atualizarStatusSetores() {
+  try {
+    const j = await fetchJSON('/sectors/status');
+    for (const [setor, status] of Object.entries(j.setores)) {
+      const el = document.getElementById('status-' + setor);
+      if (el) {
+        el.textContent = (status === 'Ativo' ? '🟢' : '💤') + ' ' + status;
+        el.dataset.status = status;
+      }
+    }
+    showToast('Status dos setores atualizado');
+  } catch (e) {
+    showToast('Erro ao buscar status: ' + e.message, true);
+  }
+}
+
+function inserirMencao(setor) {
+  const ta = document.getElementById('prompt');
+  const mencao = '@' + setor + ' ';
+  if (!ta.value.includes('@' + setor)) {
+    ta.value = mencao + ta.value;
+  }
+  ta.focus();
+}
+
+async function enviarComMencoes() {
+  const s = document.getElementById('skill').value;
+  const p = document.getElementById('prompt').value.trim();
+  if (!p) return;
+  
+  const temMencao = /@(diretoria|comercial|marketing|dev|engenharia)\b/i.test(p);
+  if (!temMencao) {
+    document.getElementById('status').textContent = '⚠ Insira pelo menos um @setor (ex: @dev) para ativar o roteamento.';
+    return;
+  }
+  
+  document.getElementById('status').textContent = 'Consultando provedor gratuito com roteamento @...';
+  document.getElementById('saida').textContent = '';
+  
+  try {
+    const r = await fetch(API_BASE + '/sectors/route', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({prompt: p, sistema: s})
+    });
+    const j = await r.json();
+    
+    if (j.setores_ativados && j.setores_ativados.length > 0) {
+      let resText = '';
+      for (const sName of j.setores_ativados) {
+        const rData = j.respostas[sName];
+        if (rData) {
+          resText += '=== ' + sName.toUpperCase() + ' (via ' + rData.provedor + ') ===\n' + rData.resposta + '\n\n';
+        }
+      }
+      if (j.handoffs && j.handoffs.length > 0) {
+        resText += '\n--- HANDOFFS ---\n';
+        for (const h of j.handoffs) {
+          resText += h.de + ' → ' + h.para + ': ' + h.resumo_enviado + '\n';
+        }
+      }
+      document.getElementById('saida').textContent = resText.trim();
+      document.getElementById('status').textContent = 'Respondido por: ' + j.setores_ativados.join(', ');
+      atualizarStatusSetores();
+    } else {
+      document.getElementById('status').textContent = j.mensagem || 'Nenhum setor ativado.';
+      document.getElementById('saida').textContent = '';
+    }
+  } catch (e) {
+    document.getElementById('status').textContent = 'Erro: ' + e.message;
+    document.getElementById('saida').textContent = '';
+  }
+}
+
+document.getElementById('prompt').addEventListener('keydown', function(e) {
+  if (e.key === 'Enter' && !e.shiftKey) {
+    e.preventDefault();
+    enviarComMencoes();
+  }
+});
+
+// ==================== STATUS & LOGS ====================
+async function fetchTelemetry() {
+  try {
+    const j = await fetchJSON('/telemetry');
+    document.getElementById('telemetry-output').textContent = JSON.stringify(j, null, 2);
+  } catch (e) {
+    document.getElementById('telemetry-output').textContent = 'Erro: ' + e.message;
+  }
+}
+
+async function fetchModels() {
+  try {
+    const j = await fetchJSON('/models');
+    document.getElementById('models-output').textContent = JSON.stringify(j, null, 2);
+  } catch (e) {
+    document.getElementById('models-output').textContent = 'Erro: ' + e.message;
+  }
+}
+
+async function fetchSectorsStatus() {
+  try {
+    const j = await fetchJSON('/sectors/status');
+    document.getElementById('sectors-status-output').textContent = JSON.stringify(j, null, 2);
+  } catch (e) {
+    document.getElementById('sectors-status-output').textContent = 'Erro: ' + e.message;
+  }
+}
+
+// ==================== INITIALIZATION ====================
+async function init() {
+  await Promise.all([
+    loadLocalKey(),
+    loadUsage(),
+    loadProvidersStatus(),
+    loadQuickStart(),
+    loadKPIs(),
+    loadOrgProviders(),
+    loadKeyVault(),
+    loadPlaygroundProviders()
+  ]);
+  atualizarStatusSetores();
+}
+
+init();
+
+// Refresh usage countdown every 30s
+setInterval(loadUsage, 30000);
+// Refresh providers status every 60s
+setInterval(loadProvidersStatus, 60000);
+// Refresh KPIs every 30s
+setInterval(loadKPIs, 30000);
+</script>
+<script src="../../al_clone_shield.js" defer></script>
+<script src="../../assets/al_assistente_vendas.js" defer></script>
+<div style="text-align:center;padding:12px 16px;font:700 11px/1.4 system-ui,sans-serif;letter-spacing:1.2px;color:#94a3b8;background:#070b14;border-top:1px solid #1e293b;">⚡ PATROCINADO POR <span style="color:#38bdf8;">AL SOLUÇÕES</span></div>
 </body>
 </html>

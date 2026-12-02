@@ -1,196 +1,382 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Refrigeração AL — Canoas/RS | Split, PMOC e Manutenção no Dia</title>
-<meta name="description" content="Instalação, limpeza pesada e carga de gás em Canoas/RS. Serviço com nota e garantia, orçamento sem enrolação direto no WhatsApp.">
-<style>
-  :root {
-    --bg: #090b10; --panel: #11151f; --border: #22293a; --text: #f1f5f9;
-    --muted: #94a3b8; --accent: #38bdf8; --chrome: linear-gradient(135deg,#f8fafc,#94a3b8 55%,#e2e8f0);
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { background: var(--bg); color: var(--text); font-family: system-ui, -apple-system, sans-serif; overflow-x: hidden; line-height: 1.5; }
-  .wrap { max-width: 960px; margin: 0 auto; padding: 20px 16px 64px; }
-  header { display: flex; justify-content: space-between; align-items: center; padding: 14px 0 24px; border-bottom: 1px solid var(--border); gap: 12px; flex-wrap: wrap; }
-  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.1rem; letter-spacing: .02em; }
-  .badge { font-size: .75rem; padding: 4px 10px; border: 1px solid var(--border); border-radius: 999px; color: var(--accent); background: #0c1724; }
-  .hero { padding: 28px 0 24px; }
-  h1 { font-size: clamp(1.65rem, 4.5vw, 2.5rem); line-height: 1.15; margin-bottom: 12px; background: var(--chrome); -webkit-background-clip: text; color: transparent; }
-  .lead { color: var(--muted); font-size: 1rem; max-width: 62ch; margin-bottom: 20px; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
-  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 18px; transition: border-color 200ms cubic-bezier(0.23, 1, 0.32, 1), transform 200ms cubic-bezier(0.23, 1, 0.32, 1); }
-  .card:hover { border-color: #3b4b6b; transform: translateY(-2px); }
-  .card h2 { font-size: 1.1rem; margin-bottom: 12px; color: #f8fafc; }
-  label { display: block; font-size: .85rem; color: var(--muted); margin: 10px 0 5px; }
-  input, select { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); background: #0a0d14; color: var(--text); font-size: .95rem; }
-  .checks { display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
-  .chip { cursor: pointer; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--border); background: #0b101b; font-size: .85rem; user-select: none; transition: border-color 200ms cubic-bezier(0.23, 1, 0.32, 1), background-color 200ms cubic-bezier(0.23, 1, 0.32, 1), color 200ms cubic-bezier(0.23, 1, 0.32, 1); }
-  .chip.ativo { border-color: var(--accent); background: #0f253a; color: #e0f2fe; }
-  .chip:active, .btn:active { transform: scale(0.97); }
-  .resumo { background: #0b1220; border: 1px solid #1e3a5f; border-radius: 12px; padding: 14px; margin-top: 14px; }
-  .btu-num { font-size: 1.85rem; font-weight: 800; color: var(--accent); }
-  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%; padding: 13px 16px; border: 0; border-radius: 12px; font-weight: 700; font-size: .95rem; cursor: pointer; text-decoration: none; transition: background-color 200ms cubic-bezier(0.23, 1, 0.32, 1), transform 100ms cubic-bezier(0.23, 1, 0.32, 1); margin-top: 12px; }
-  .btn-wa { background: #16a34a; color: #fff; }
-  .btn-wa:hover { background: #15803d; }
-  .btn-pix { background: #1e293b; color: #e2e8f0; border: 1px solid #334155; }
-  .btn-pix:hover { background: #283548; }
-  .servicos { margin-top: 22px; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
-  .srv { background: #0e131d; border: 1px solid var(--border); border-radius: 12px; padding: 14px; cursor: pointer; transition: border-color 200ms cubic-bezier(0.23, 1, 0.32, 1), background-color 200ms cubic-bezier(0.23, 1, 0.32, 1); }
-  .srv.sel { border-color: var(--accent); background: #102033; }
-  .srv:active { transform: scale(0.97); }
-  .srv strong { display: block; margin-bottom: 4px; font-size: .95rem; }
-  .srv span { font-size: .82rem; color: var(--muted); }
-  .toast { margin-top: 10px; font-size: .84rem; color: #4ade80; min-height: 20px; }
-  footer { margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--border); font-size: .82rem; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
-  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
-</style>
-<script src="../al_clone_shield.js" defer></script>
-<script src="../assets/al_assistente_vendas.js" defer></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#020617" />
+  <title>AL Soluções — Refrigeração, Climatização &amp; Elétrica</title>
+  <meta name="description" content="Instalação, higienização, carga de gás e manutenção de ar-condicionado Split/Inverter, câmaras frias e elétrica residencial/comercial. Orçamento e agendamento direto no WhatsApp." />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #020617;
+      color: #f8fafc;
+      overflow-x: hidden;
+    }
+    .font-mono-tech {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .glass-card {
+      background: #0d1526;
+      border: 1px solid rgba(56, 189, 248, 0.16);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    }
+    .cyan-glow {
+      box-shadow: 0 0 22px rgba(6, 182, 212, 0.25);
+    }
+    .chips-scroll {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .chips-scroll::-webkit-scrollbar {
+      display: none;
+    }
+  </style>
 </head>
-<body data-projeto="refrigeracao-al" data-regras="">
-<div class="wrap">
-  <header>
-    <div class="brand">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-        <defs><linearGradient id="alChrome" x1="0" y1="0" x2="24" y2="24"><stop offset="0%" stop-color="#f8fafc"/><stop offset="100%" stop-color="#64748b"/></linearGradient></defs>
-        <path d="M13 2L4 14h7l-1 8 10-12h-7l0-8z" stroke="url(#alChrome)" stroke-width="2" stroke-linejoin="round"/>
-      </svg>
-      <span>REFRIGERAÇÃO AL</span>
+<body class="min-h-screen bg-[#020617] text-slate-100 pb-24 antialiased">
+
+  <!-- Barra Superior Fixa Mobile-First (Estilo DroneHub) -->
+  <header class="sticky top-0 z-40 bg-[#020617]/90 backdrop-blur-md border-b border-cyan-500/20">
+    <div class="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-cyan-500/15 border border-cyan-400/40 flex items-center justify-center text-cyan-400 font-mono-tech font-bold text-base cyan-glow">
+          ❄️
+        </div>
+        <div>
+          <h1 id="hdrCompanyName" class="text-sm sm:text-base font-extrabold tracking-tight text-white leading-tight">
+            AL Soluções · Refrigeração &amp; Clima
+          </h1>
+          <p id="hdrRegion" class="text-[11px] text-cyan-300/80 font-mono-tech">
+            Canoas · Porto Alegre e Região Metropolitana
+          </p>
+        </div>
+      </div>
+
+      <button id="btnOpenSettings" type="button" class="px-3 py-1.5 rounded-xl bg-slate-900 border border-cyan-500/35 text-xs font-semibold text-cyan-300 hover:bg-slate-800 transition shrink-0">
+        ⚙️ Editar Dados
+      </button>
     </div>
-    <span class="badge">Canoas/RS · Atendimento no dia</span>
   </header>
 
-  <section class="hero">
-    <h1>Ar-condicionado gelando certo em Canoas, sem dor de cabeça.</h1>
-    <p class="lead">Instalação de Split, limpeza com bolsa coletora, carga de gás e laudo PMOC. Serviço com nota e garantia, orçamento sem enrolação direto no WhatsApp.</p>
-  </section>
+  <main class="max-w-3xl mx-auto px-4 pt-6 space-y-8">
 
-  <div class="grid">
-    <div class="card">
-      <h2>1. Escolha o serviço</h2>
-      <div class="servicos" id="listaServicos">
-        <div class="srv sel" data-srv="Instalação de Split"><strong>Instalação Split</strong><span>Tubulação de cobre, vácuo e teste de estanqueidade.</span></div>
-        <div class="srv" data-srv="Limpeza Completa"><strong>Limpeza Química</strong><span>Higienização no local sem sujar a parede.</span></div>
-        <div class="srv" data-srv="Carga de Gás / Conserto"><strong>Gás e Conserto</strong><span>Caça a vazamentos R410A / R32 e placa.</span></div>
-        <div class="srv" data-srv="PMOC Comercial"><strong>Contrato PMOC</strong><span>Manutenção mensal com ART para lojas e clínicas.</span></div>
+    <!-- HERO / CHAMADA PRINCIPAL -->
+    <section class="glass-card rounded-3xl p-6 relative overflow-hidden">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-400/30 text-[11px] font-semibold text-cyan-300 mb-3">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        ATENDIMENTO TÉCNICO ESPECIALIZADO · GARANTIA NO SERVIÇO
       </div>
 
-      <label for="bairroInput">Bairro em Canoas ou região</label>
-      <input id="bairroInput" type="text" value="Marechal Rondon" placeholder="Ex.: Centro, Igara, Niterói, Mathias Velho">
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-white leading-tight">
+        Climatização, Refrigeração &amp; Elétrica com Diagnóstico Preciso
+      </h2>
+      <p class="mt-2.5 text-sm text-slate-300 leading-relaxed">
+        Instalação padrão fabricante (vácuo, flange e teste de estanqueidade), higienização completa, carga de fluido refrigerante, manutenção de Split/Inverter, geladeiras e câmaras frias.
+      </p>
 
-      <label for="whatsDestino">WhatsApp técnico (com DDD)</label>
-      <input id="whatsDestino" type="text" value="5551981350575">
-    </div>
-
-    <div class="card">
-      <h2>2. Calculadora de BTUs</h2>
-      <label for="areaInput">Área do cômodo (m²): <strong id="areaVal">18 m²</strong></label>
-      <input id="areaInput" type="range" min="8" max="80" value="18">
-
-      <label for="pessoasInput">Pessoas no local</label>
-      <select id="pessoasInput">
-        <option value="1">1 a 2 pessoas</option>
-        <option value="2">3 a 4 pessoas</option>
-        <option value="4">5+ pessoas (sala/loja)</option>
-      </select>
-
-      <label for="eletroInput">Computadores / TVs ligados</label>
-      <select id="eletroInput">
-        <option value="1">1 equipamento</option>
-        <option value="2">2 a 3 equipamentos</option>
-        <option value="4">4+ equipamentos</option>
-      </select>
-
-      <div class="checks">
-        <button type="button" class="chip" id="btnSol">Pega sol da tarde</button>
+      <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <button id="btnHeroWA" type="button" class="py-3.5 px-5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm transition flex items-center justify-center gap-2 shadow-lg">
+          <span>📲 Chamar Técnico no WhatsApp</span>
+        </button>
+        <a href="#calc-btu" class="py-3.5 px-5 rounded-2xl bg-slate-900 border border-cyan-500/40 hover:bg-slate-800 text-cyan-300 font-bold text-sm transition text-center">
+          🧮 Calcular BTUs do Ambiente
+        </a>
       </div>
 
-      <div class="resumo" id="resumoTecnico">
-        <div style="font-size:.82rem;color:#94a3b8;">Capacidade recomendada</div>
-        <div class="btu-num" id="btuOut">12.000 BTUs</div>
-        <div id="detalheOut" style="font-size:.85rem;color:#cbd5e1;margin-top:4px;">Inverter sugerido para 18 m² · Sem sol forte.</div>
+      <!-- KPIs Rápidos -->
+      <div class="mt-6 grid grid-cols-3 gap-2.5 text-center">
+        <div class="rounded-2xl bg-slate-950/70 border border-slate-800 p-3">
+          <span class="text-cyan-400 font-mono-tech font-bold text-base block">100%</span>
+          <span class="text-[11px] text-slate-400">Vácuo &amp; Teste</span>
+        </div>
+        <div class="rounded-2xl bg-slate-950/70 border border-slate-800 p-3">
+          <span class="text-emerald-400 font-mono-tech font-bold text-base block">Split / Inv</span>
+          <span class="text-[11px] text-slate-400">Todas as Marcas</span>
+        </div>
+        <div class="rounded-2xl bg-slate-950/70 border border-slate-800 p-3">
+          <span class="text-amber-400 font-mono-tech font-bold text-base block">NF &amp; Garantia</span>
+          <span class="text-[11px] text-slate-400">Serviço Seguro</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- CALCULADORA INTERATIVA DE BTUs (MOBILE-FIRST) -->
+    <section id="calc-btu" class="glass-card rounded-3xl p-6">
+      <div class="flex items-center justify-between gap-2 mb-4">
+        <div>
+          <span class="text-[11px] font-mono-tech uppercase tracking-wider text-cyan-400">Ferramenta Gratuita</span>
+          <h3 class="text-xl font-bold text-white">Calculadora Rápida de BTUs</h3>
+        </div>
+        <span id="btuResultBadge" class="px-3.5 py-1.5 rounded-xl bg-cyan-500/15 border border-cyan-400/40 text-cyan-300 font-mono-tech font-bold text-sm">
+          9.000 BTUs
+        </span>
       </div>
 
-      <button type="button" class="btn btn-wa" id="btnEnviarWa">Chama no Whats com o cálculo</button>
-      <button type="button" class="btn btn-pix" id="btnPix">Copiar Chave PIX (andre8166@hotmail.com)</button>
-      <div class="toast" id="toastMsg"></div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+        <div>
+          <label for="inAreaM2" class="block text-slate-400 font-semibold mb-1">Área do Quarto/Sala (m²)</label>
+          <input id="inAreaM2" type="number" min="4" max="150" value="15" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white font-mono-tech focus:outline-none focus:border-cyan-400" />
+        </div>
+        <div>
+          <label for="inPeople" class="block text-slate-400 font-semibold mb-1">Pessoas no Ambiente</label>
+          <input id="inPeople" type="number" min="1" max="40" value="2" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white font-mono-tech focus:outline-none focus:border-cyan-400" />
+        </div>
+        <div>
+          <label for="inSun" class="block text-slate-400 font-semibold mb-1">Incidência de Sol</label>
+          <select id="inSun" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white focus:outline-none focus:border-cyan-400">
+            <option value="600">Sombra / Pouco Sol (600 BTU/m²)</option>
+            <option value="800">Sol Forte / Tarde (800 BTU/m²)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="mt-4 p-3.5 rounded-2xl bg-slate-950/80 border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <p id="btuExplanation" class="text-xs text-slate-300">
+          Capacidade recomendada: <strong class="text-cyan-300">Split Inverter 9.000 ou 12.000 BTUs</strong>.
+        </p>
+        <button id="btnSendBtuWA" type="button" class="px-4 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs shrink-0 transition">
+          Orçar Instalação Dessa Capacidade
+        </button>
+      </div>
+    </section>
+
+    <!-- CATÁLOGO DE SERVIÇOS COM CHIPS DESLIZÁVEIS (PADRÃO DRONEHUB) -->
+    <section id="servicos" class="space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <span class="text-[11px] font-mono-tech uppercase tracking-wider text-cyan-400">Catálogo Técnico</span>
+          <h3 class="text-xl font-bold text-white">Serviços de Refrigeração &amp; Elétrica</h3>
+        </div>
+      </div>
+
+      <!-- Chips de Filtro -->
+      <div class="chips-scroll pb-1">
+        <button type="button" data-cat="todos" class="cat-chip px-4 py-2 rounded-full text-xs font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-400/50 whitespace-nowrap">
+          Todos (8)
+        </button>
+        <button type="button" data-cat="ar" class="cat-chip px-4 py-2 rounded-full text-xs font-bold bg-slate-900 text-slate-400 border border-slate-800 whitespace-nowrap">
+          ❄️ Ar-Condicionado Split/Inverter
+        </button>
+        <button type="button" data-cat="comercial" class="cat-chip px-4 py-2 rounded-full text-xs font-bold bg-slate-900 text-slate-400 border border-slate-800 whitespace-nowrap">
+          🧊 Refrigeração &amp; Câmaras Frias
+        </button>
+        <button type="button" data-cat="eletrica" class="cat-chip px-4 py-2 rounded-full text-xs font-bold bg-slate-900 text-slate-400 border border-slate-800 whitespace-nowrap">
+          ⚡ Elétrica &amp; Quadros
+        </button>
+      </div>
+
+      <div id="servicesList" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
+    </section>
+
+    <!-- AGENDAMENTO RÁPIDO DE VISITA TÉCNICA -->
+    <section id="visita" class="glass-card rounded-3xl p-6 space-y-4">
+      <div>
+        <span class="text-[11px] font-mono-tech uppercase tracking-wider text-emerald-400">Atendimento Ágil</span>
+        <h3 class="text-xl font-bold text-white">Solicitar Visita Técnica ou Orçamento</h3>
+        <p class="text-xs text-slate-400 mt-1">Preencha os detalhes abaixo para gerar o pedido completo no WhatsApp.</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+        <input id="inClientName" type="text" placeholder="Seu nome" class="px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white focus:outline-none focus:border-cyan-400" />
+        <input id="inClientCity" type="text" placeholder="Bairro / Cidade (ex: Canoas, Centro)" class="px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white focus:outline-none focus:border-cyan-400" />
+        <select id="inEquipType" class="px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white focus:outline-none focus:border-cyan-400">
+          <option value="Ar-Condicionado Split / Inverter">Ar-Condicionado Split / Inverter</option>
+          <option value="Geladeira / Freezer">Geladeira / Freezer</option>
+          <option value="Câmara Fria / Balcão Refrigerado">Câmara Fria / Balcão Refrigerado</option>
+          <option value="Instalação Elétrica / Disjuntor Dedicado">Instalação Elétrica / Disjuntor Dedicado</option>
+        </select>
+        <select id="inShift" class="px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white focus:outline-none focus:border-cyan-400">
+          <option value="Manhã (08h30 às 12h)">Turno: Manhã (08h30 às 12h)</option>
+          <option value="Tarde (13h30 às 18h)">Turno: Tarde (13h30 às 18h)</option>
+          <option value="Urgência / Hoje">Urgência (Verificar disponibilidade hoje)</option>
+        </select>
+      </div>
+
+      <textarea id="inProblemDesc" rows="2" placeholder="Descreva o que precisa (ex: não está gelando, pingando água, instalação de aparelho novo...)" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white focus:outline-none focus:border-cyan-400"></textarea>
+
+      <button id="btnSubmitVisitWA" type="button" class="w-full py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm transition">
+        📲 Enviar Pedido de Orçamento no WhatsApp
+      </button>
+    </section>
+
+    <footer class="text-center text-xs text-slate-500 pt-4 pb-8">
+      <p id="ftrText">AL Soluções · Refrigeração, Climatização &amp; Elétrica · Todos os direitos reservados</p>
+    </footer>
+  </main>
+
+  <!-- MODAL DE CONFIGURAÇÃO RÁPIDA -->
+  <div id="modalConfig" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+    <div class="glass-card rounded-3xl max-w-md w-full p-6 space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+        <h4 class="text-lg font-bold text-white">Editar Dados da Empresa</h4>
+        <button id="btnCloseConfig" type="button" class="w-8 h-8 rounded-full bg-slate-800 text-slate-300 font-bold">✕</button>
+      </div>
+      <div class="space-y-3 text-xs">
+        <div>
+          <label for="cfgName" class="block text-slate-400 font-semibold mb-1">Nome da Empresa</label>
+          <input id="cfgName" type="text" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white" />
+        </div>
+        <div>
+          <label for="cfgRegion" class="block text-slate-400 font-semibold mb-1">Cidades / Região de Atendimento</label>
+          <input id="cfgRegion" type="text" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white" />
+        </div>
+        <div>
+          <label for="cfgPhone" class="block text-slate-400 font-semibold mb-1">WhatsApp com DDD (somente números, ex: 5551999999999)</label>
+          <input id="cfgPhone" type="tel" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white font-mono-tech" />
+        </div>
+      </div>
+      <button id="btnSaveConfig" type="button" class="w-full py-3 rounded-xl bg-cyan-500 text-slate-950 font-bold text-sm">
+        Salvar Configurações
+      </button>
     </div>
   </div>
 
-  <footer>
-    <span>Refrigeração AL · Canoas/RS · Serviço com nota e garantia</span>
-    <span>PIX oficial: andre8166@hotmail.com</span>
-  </footer>
-</div>
+  <script>
+    const CFG_KEY = 'al_refrigeracao_cfg_v1';
+    const defaultCfg = {
+      name: 'AL Soluções · Refrigeração & Clima',
+      region: 'Canoas · Porto Alegre e Região Metropolitana',
+      phone: '5551999999999'
+    };
+    let cfg = { ...defaultCfg };
 
-<script>
-(function(){
-  let servicoAtual = 'Instalação de Split';
-  let solForte = false;
+    const SERVICES = [
+      { id: 'inst_split', cat: 'ar', badge: 'Padrão Fabricante', title: 'Instalação de Split & Inverter', desc: 'Infraestrutura em cobre, flange, pressurização com nitrogênio, vácuo com vacuômetro e teste.' },
+      { id: 'higienizacao', cat: 'ar', badge: 'Saúde & Economia', title: 'Higienização Completa', desc: 'Limpeza química antibacteriana da evaporadora, turbina, bandeja, dreno e condensadora.' },
+      { id: 'carga_gas', cat: 'ar', badge: 'R410A / R32 / R22', title: 'Caça-Vazamento & Carga de Gás', desc: 'Detecção precisa de microvazamentos, reparo de solda e recarga por balança.' },
+      { id: 'manut_inverter', cat: 'ar', badge: 'Diagnóstico Eletrônico', title: 'Manutenção de Placa Inverter', desc: 'Reparo em erros de comunicação, sensores, capacitores e motoventiladores.' },
+      { id: 'camara_fria', cat: 'comercial', badge: 'Comercial', title: 'Câmaras Frias & Balcões', desc: 'Manutenção preventiva e corretiva em compressores, controladores digitais e degelo.' },
+      { id: 'geladeira', cat: 'comercial', badge: 'Residencial', title: 'Geladeiras & Freezers Frost Free', desc: 'Troca de termostato, resistência, bimetal, motor e recarga de fluido R134a / R600a.' },
+      { id: 'ponto_220', cat: 'eletrica', badge: 'NBR 5410', title: 'Ponto Dedicado 220V p/ Ar-Condicionado', desc: 'Circuito exclusivo direto do quadro com disjuntor adequado e cabeamento dimensionado.' },
+      { id: 'qdc', cat: 'eletrica', badge: 'Segurança Elétrica', title: 'Montagem de Quadro & DR/DPS', desc: 'Balanceamento de fases, proteção contra surtos e adequação para equipamentos.' }
+    ];
 
-  const areaInput = document.getElementById('areaInput');
-  const areaVal = document.getElementById('areaVal');
-  const pessoasInput = document.getElementById('pessoasInput');
-  const eletroInput = document.getElementById('eletroInput');
-  const btnSol = document.getElementById('btnSol');
-  const btuOut = document.getElementById('btuOut');
-  const detalheOut = document.getElementById('detalheOut');
-  const toastMsg = document.getElementById('toastMsg');
+    let activeCat = 'todos';
+    let lastBtuText = '9.000 ou 12.000 BTUs';
 
-  function faixaComercial(btu) {
-    const padroes = [9000, 12000, 18000, 24000, 30000, 36000, 48000, 60000];
-    return padroes.find(p => p >= btu) || 60000;
-  }
+    function loadCfg() {
+      try {
+        const raw = localStorage.getItem(CFG_KEY);
+        if (raw) cfg = { ...defaultCfg, ...JSON.parse(raw) };
+      } catch (e) {}
+      document.getElementById('hdrCompanyName').textContent = cfg.name;
+      document.getElementById('hdrRegion').textContent = cfg.region;
+      document.getElementById('ftrText').textContent = cfg.name + ' · Atendimento Técnico Especializado';
+    }
 
-  function calcular() {
-    const m2 = parseInt(areaInput.value, 10) || 12;
-    areaVal.textContent = m2 + ' m²';
-    const fator = solForte ? 800 : 600;
-    const pessExtra = Math.max(0, (parseInt(pessoasInput.value, 10) || 1) - 1) * fator;
-    const eletroExtra = (parseInt(eletroInput.value, 10) || 1) * 600;
-    const bruto = (m2 * fator) + pessExtra + eletroExtra;
-    const indicado = faixaComercial(bruto);
-    btuOut.textContent = indicado.toLocaleString('pt-BR') + ' BTUs';
-    detalheOut.textContent = `${servicoAtual} · ${m2} m² · ${solForte ? 'Sol da tarde (+800 BTU/m²)' : 'Sombra/manhã (600 BTU/m²)'}.`;
-    return { m2, indicado };
-  }
+    function sendWA(text) {
+      const num = (cfg.phone || '5551999999999').replace(/\D/g, '');
+      window.open('https://wa.me/' + num + '?text=' + encodeURIComponent(text), '_blank', 'noopener,noreferrer');
+    }
 
-  document.querySelectorAll('#listaServicos .srv').forEach(el => {
-    el.addEventListener('click', () => {
-      document.querySelectorAll('#listaServicos .srv').forEach(x => x.classList.remove('sel'));
-      el.classList.add('sel');
-      servicoAtual = el.dataset.srv;
-      calcular();
+    function calcBtu() {
+      const area = Math.max(4, Number(document.getElementById('inAreaM2').value) || 15);
+      const people = Math.max(1, Number(document.getElementById('inPeople').value) || 1);
+      const factor = Number(document.getElementById('inSun').value) || 600;
+      const rawBtu = (area * factor) + (Math.max(0, people - 1) * factor);
+
+      const sizes = [9000, 12000, 18000, 24000, 30000, 36000, 48000, 60000];
+      const rec = sizes.find(s => s >= rawBtu) || 60000;
+      lastBtuText = rec.toLocaleString('pt-BR') + ' BTUs';
+      document.getElementById('btuResultBadge').textContent = lastBtuText;
+      document.getElementById('btuExplanation').innerHTML = `Cálculo estimado (${rawBtu.toLocaleString('pt-BR')} BTUs): recomendamos <strong class="text-cyan-300">Split Inverter ${lastBtuText}</strong>.`;
+    }
+
+    function renderServices() {
+      const list = document.getElementById('servicesList');
+      const items = SERVICES.filter(s => activeCat === 'todos' || s.cat === activeCat);
+      list.innerHTML = items.map(s => `
+        <div class="glass-card rounded-2xl p-4 flex flex-col justify-between">
+          <div>
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-cyan-500/15 text-cyan-300 text-[10px] font-bold uppercase tracking-wider">${s.badge}</span>
+            <h4 class="text-base font-bold text-white mt-2">${s.title}</h4>
+            <p class="text-xs text-slate-400 mt-1 leading-relaxed">${s.desc}</p>
+          </div>
+          <button type="button" data-srv="${s.title}" class="btn-srv-wa mt-4 w-full py-2.5 rounded-xl bg-slate-900 border border-cyan-500/35 hover:bg-cyan-500 hover:text-slate-950 text-cyan-300 font-bold text-xs transition">
+            📲 Orçar Este Serviço
+          </button>
+        </div>
+      `).join('');
+
+      list.querySelectorAll('.btn-srv-wa').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const title = btn.getAttribute('data-srv');
+          sendWA(`Olá! Vim pelo site da *${cfg.name}* ❄️\n\nGostaria de um orçamento para:\n• *${title}*`);
+        });
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      loadCfg();
+      calcBtu();
+      renderServices();
+
+      ['inAreaM2', 'inPeople', 'inSun'].forEach(id => {
+        document.getElementById(id).addEventListener('input', calcBtu);
+      });
+
+      document.getElementById('btnSendBtuWA').addEventListener('click', () => {
+        sendWA(`Olá! Fiz o cálculo no site da *${cfg.name}* e preciso orçar um aparelho de *${lastBtuText}*!`);
+      });
+
+      document.querySelectorAll('.cat-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeCat = btn.getAttribute('data-cat');
+          document.querySelectorAll('.cat-chip').forEach(b => {
+            b.className = 'cat-chip px-4 py-2 rounded-full text-xs font-bold bg-slate-900 text-slate-400 border border-slate-800 whitespace-nowrap';
+          });
+          btn.className = 'cat-chip px-4 py-2 rounded-full text-xs font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-400/50 whitespace-nowrap';
+          renderServices();
+        });
+      });
+
+      document.getElementById('btnHeroWA').addEventListener('click', () => {
+        sendWA(`Olá! Vim pelo site da *${cfg.name}* e preciso de atendimento técnico em Refrigeração/Climatização.`);
+      });
+
+      document.getElementById('btnSubmitVisitWA').addEventListener('click', () => {
+        const name = document.getElementById('inClientName').value.trim() || 'Cliente';
+        const city = document.getElementById('inClientCity').value.trim() || 'Não informado';
+        const eq = document.getElementById('inEquipType').value;
+        const shift = document.getElementById('inShift').value;
+        const desc = document.getElementById('inProblemDesc').value.trim() || 'Orçamento / Avaliação técnica';
+        sendWA(`Olá! Sou *${name}* (${city}) e gostaria de agendar atendimento com a *${cfg.name}* ❄️\n\n• *Equipamento:* ${eq}\n• *Preferência:* ${shift}\n• *Detalhes:* ${desc}`);
+      });
+
+      const modal = document.getElementById('modalConfig');
+      document.getElementById('btnOpenSettings').addEventListener('click', () => {
+        document.getElementById('cfgName').value = cfg.name;
+        document.getElementById('cfgRegion').value = cfg.region;
+        document.getElementById('cfgPhone').value = cfg.phone;
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      });
+      document.getElementById('btnCloseConfig').addEventListener('click', () => {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      });
+      document.getElementById('btnSaveConfig').addEventListener('click', () => {
+        cfg = {
+          name: document.getElementById('cfgName').value.trim() || defaultCfg.name,
+          region: document.getElementById('cfgRegion').value.trim() || defaultCfg.region,
+          phone: document.getElementById('cfgPhone').value.replace(/\D/g, '') || defaultCfg.phone
+        };
+        try { localStorage.setItem(CFG_KEY, JSON.stringify(cfg)); } catch (e) {}
+        loadCfg();
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      });
     });
-  });
-
-  btnSol.addEventListener('click', () => {
-    solForte = !solForte;
-    btnSol.classList.toggle('ativo', solForte);
-    calcular();
-  });
-
-  [areaInput, pessoasInput, eletroInput].forEach(el => el.addEventListener('input', calcular));
-
-  document.getElementById('btnEnviarWa').addEventListener('click', () => {
-    const calc = calcular();
-    const bairro = document.getElementById('bairroInput').value.trim() || 'Canoas';
-    const num = (document.getElementById('whatsDestino').value || '5551981350575').replace(/\D/g, '');
-    const msg = `Olá Refrigeração AL! Preciso de orçamento sem enrolação:\n• Serviço: ${servicoAtual}\n• Capacidade calculada: ${calc.indicado.toLocaleString('pt-BR')} BTUs (${calc.m2} m²${solForte ? ', com sol da tarde' : ''})\n• Bairro: ${bairro}\nAtende hoje?`;
-    toastMsg.textContent = 'Abrindo WhatsApp com o resumo técnico preenchido...';
-    window.open('https://wa.me/' + num + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
-  });
-
-  document.getElementById('btnPix').addEventListener('click', () => {
-    const chave = 'andre8166@hotmail.com';
-    if (navigator.clipboard) navigator.clipboard.writeText(chave).catch(()=>{});
-    toastMsg.textContent = 'Chave PIX copiada: andre8166@hotmail.com';
-  });
-
-  calcular();
-})();
-</script>
-<div data-clima-perfil="refrigeracao"></div><script src="../assets/al_clima_shared.js" defer></script></body>
+  </script>
+<script src="../al_clone_shield.js" defer></script>
+<script src="../assets/al_assistente_vendas.js" defer></script>
+<div data-clima-perfil="refrigeracao" style="max-width:1100px;margin:16px auto;padding:0 16px;"></div>
+<script src="../assets/al_clima_shared.js" defer></script>
+</body>
 </html>

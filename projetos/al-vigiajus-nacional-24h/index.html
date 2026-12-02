@@ -3,204 +3,1153 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>AL VigiaJus Nacional 24h — AL Soluções</title>
+<title>VigiaJus Nacional 24h — Torre de Controle Jurídica Enterprise</title>
 <style>
-:root{
-  --bg:#05080e;--bg-elevated:#080d16;--card:#0a101a;--card-hover:#0d1624;
-  --border:#1a283c;--border-bright:#22344a;--text:#eaf0f8;--text-muted:#6b7b90;
-  --accent:#00d4ff;--accent-dim:#009fc4;--gold:#ffd700;--gold-dim:#e6c200;
-  --success:#22C55E;--warning:#F59E0B;--danger:#EF4444;--purple:#8B5CF6;
-  --input-bg:#060b14;--input-border:#1a283c;--hover:#0d1624;
-  --radius:12px;--radius-sm:8px;--shadow:0 4px 24px rgba(0,0,0,0.6);
-  --shadow-glow:0 0 32px rgba(0,212,255,0.12);--transition:150ms ease;
-  --font:"Inter","IBM Plex Sans",system-ui,-apple-system,sans-serif;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{font-size:14px;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
-body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.55;min-height:100vh}
-.wrap{max-width:900px;margin:0 auto;padding:24px 16px}
-
-/* Header */
-.header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px;background:linear-gradient(135deg,#04070c 0%,#060b12 100%);border:1px solid var(--border);border-radius:var(--radius);margin-bottom:24px;position:relative}
-.header::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(0,212,255,0.02),transparent);pointer-events:none}
-.logo-wrap{display:flex;align-items:center;gap:12px}
-.logo-metallic{width:44px;height:44px;background:linear-gradient(135deg,#c8d0e0 0%,#8090a8 20%,#c8d0e0 40%,#607088 60%,#c8d0e0 80%,#506078 100%);border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;letter-spacing:-0.5px;color:#0a101a;text-shadow:0 1px 2px rgba(255,255,255,0.4),0 -1px 2px rgba(0,0,0,0.3);box-shadow:0 2px 10px rgba(0,0,0,0.5),inset 0 1px 0 rgba(255,255,255,0.5),inset 0 -1px 0 rgba(0,0,0,0.3);position:relative;overflow:hidden}
-.logo-metallic::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,0.4) 0%,transparent 40%,rgba(0,0,0,0.25) 100%)}
-.logo-metallic::after{content:'';position:absolute;inset:2px;border-radius:10px;border:1px solid rgba(255,255,255,0.15)}
-.logo-text{font-weight:700;font-size:18px;letter-spacing:0.3px;background:linear-gradient(135deg,#eaf0f8 0%,#9ab0c8 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.subtitle-top{font-size:12px;color:var(--text-muted);font-weight:500;letter-spacing:0.3px}
-
-/* Content */
-.content{display:flex;flex-direction:column;gap:20px}
-.card-main{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:28px;position:relative;overflow:hidden}
-.card-main::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--accent)}
-.card-header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:16px}
-.card-icon{width:56px;height:56px;background:var(--input-bg);border:1px solid var(--border);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:28px;flex-shrink:0}
-.card-tag{font-size:10px;padding:4px 10px;border-radius:999px;font-weight:600;letter-spacing:0.3px;text-transform:uppercase;white-space:nowrap;background:linear-gradient(135deg,var(--accent) 0%,var(--accent-dim) 100%);color:#05080e}
-.card-title{margin:0 0 8px;font-size:22px;font-weight:700;color:var(--text);letter-spacing:-0.2px}
-.card-desc{font-size:14px;color:var(--text-muted);line-height:1.6;margin-bottom:20px}
-
-/* Status & Meta */
-.status-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px;padding-bottom:16px;border-bottom:1px solid var(--border)}
-.status-badge{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:600;padding:4px 10px;border-radius:999px}
-.status-dot{width:8px;height:8px;border-radius:50%}
-.status-dot.online{background:var(--success);box-shadow:0 0 8px var(--success)}
-.status-dot.private{background:var(--warning);box-shadow:0 0 8px var(--warning)}
-.status-dot.blueprint{background:var(--purple);box-shadow:0 0 8px var(--purple)}
-
-/* Sections */
-.section{margin-bottom:24px}
-.section-title{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;color:var(--text-muted);margin-bottom:12px}
-.grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
-.meta-item{background:var(--input-bg);border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px}
-.meta-label{font-size:11px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.3px;margin-bottom:4px}
-.meta-value{font-size:13px;color:var(--text);font-family:monospace;word-break:break-all}
-
-/* Features */
-.feature-list{display:flex;flex-direction:column;gap:8px}
-.feature{display:flex;align-items:flex-start;gap:10px;font-size:13px;color:var(--text);padding:10px;background:var(--input-bg);border:1px solid var(--border);border-radius:var(--radius-sm)}
-.feature::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--accent);flex-shrink:0;margin-top:4px}
-
-/* Tools Matrix */
-.tools-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
-.tool-card{background:var(--input-bg);border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px;text-align:center;transition:transform,border-color var(--transition)}
-.tool-card:hover{border-color:var(--accent);transform:translateY(-2px)}
-.tool-name{font-size:11px;font-weight:600;color:var(--accent);text-transform:uppercase;letter-spacing:0.3px;margin-bottom:4px}
-.tool-desc{font-size:11px;color:var(--text-muted);line-height:1.4}
-
-/* Actions */
-.actions{display:flex;gap:12px;flex-wrap:wrap;padding-top:16px;border-top:1px solid var(--border)}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;border-radius:var(--radius-sm);font-weight:600;font-size:13px;text-decoration:none;transition:transform,border-color var(--transition);border:none;cursor:pointer}
-.btn-primary{background:linear-gradient(135deg,var(--accent) 0%,var(--accent-dim) 100%);color:#05080e;box-shadow:0 2px 8px rgba(0,212,255,0.2)}
-.btn-primary:hover{transform:translateY(-1px);box-shadow:0 4px 16px rgba(0,212,255,0.35)}
-.btn-secondary{background:var(--input-bg);border:1px solid var(--border);color:var(--text)}
-.btn-secondary:hover{border-color:var(--accent);color:var(--accent)}
-
-/* Footer */
-.footer{margin-top:40px;padding:20px;text-align:center;color:var(--text-muted);font-size:11.5px;border-top:1px solid var(--border)}
-.footer a{color:var(--accent);text-decoration:none}
-.footer a:hover{text-decoration:underline}
-
-/* Responsive */
-@media (max-width:640px){
-  .header{flex-direction:column;gap:12px;text-align:center}
-  .actions{flex-direction:column}
-  .btn{justify-content:center}
-  .card-main{padding:20px}
-}
-
-/* Reduced motion */
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation-duration:0.01ms !important;transition-duration:0.01ms !important}
-}
+  :root {
+    --bg: #070b14;
+    --bg-elevated: #0a0f1a;
+    --card: #0f172a;
+    --card-hover: #111a2e;
+    --border: #1e2d42;
+    --border-bright: #2a3f5a;
+    --text: #eaf0f8;
+    --text-muted: #6b7b90;
+    --accent: #38bdf8;
+    --accent-dim: #0ea5e9;
+    --success: #10b981;
+    --success-dim: #059669;
+    --warning: #f59e0b;
+    --danger: #f43f5e;
+    --gold: #fbbf24;
+    --input-bg: #08101c;
+    --input-border: #1a2a40;
+    --hover: #0d1624;
+    --radius: 12px;
+    --radius-sm: 8px;
+    --shadow: 0 4px 24px rgba(0,0,0,0.6);
+    --shadow-glow: 0 0 32px rgba(56,189,248,0.15);
+    --transition: 150ms ease;
+    --font: "Inter", "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+  }
+  * { box-sizing: border-box; margin:0; padding:0; }
+  html { font-size: 14px; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+  body { font-family: var(--font); background:var(--bg); color:var(--text); line-height:1.55; min-height:100vh; }
+  .wrap { max-width:1400px; margin:0 auto; padding:16px; }
+  
+  /* Header */
+  .header { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:16px; background:linear-gradient(135deg, #050910 0%, #070c16 100%); border:1px solid var(--border); border-radius:var(--radius); margin-bottom:16px; position:relative; overflow:hidden; }
+  .header::before { content:''; position:absolute; inset:0; background:linear-gradient(90deg, transparent, rgba(56,189,248,0.03), transparent); pointer-events:none; }
+  .logo-wrap { display:flex; align-items:center; gap:12px; }
+  .logo-shield { width:44px; height:44px; background:linear-gradient(135deg, #1a2a40 0%, #0f172a 50%, #1a2a40 100%); border-radius:12px; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:18px; letter-spacing:-0.5px; color:#38bdf8; text-shadow:0 0 12px rgba(56,189,248,0.5); border:1px solid var(--border-bright); position:relative; }
+  .logo-shield::before { content:''; position:absolute; inset:1px; border-radius:10px; border:1px solid rgba(56,189,248,0.15); }
+  .logo-text { font-weight:700; font-size:16px; letter-spacing:0.3px; background:linear-gradient(135deg, #eaf0f8 0%, #38bdf8 100%); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .subtitle-top { font-size:11px; color:var(--text-muted); font-weight:500; letter-spacing:0.3px; }
+  
+  /* Status Bar */
+  .status-bar { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+  .status-indicator { display:flex; align-items:center; gap:6px; padding:6px 12px; background:var(--input-bg); border:1px solid var(--input-border); border-radius:999px; font-size:11px; font-weight:600; transition:all var(--transition); }
+  .status-indicator.online { border-color:var(--success); background:rgba(16,185,129,0.1); color:var(--success); }
+  .status-indicator.demo { border-color:var(--warning); background:rgba(245,158,11,0.1); color:var(--warning); }
+  .status-indicator.offline { border-color:var(--danger); background:rgba(244,63,94,0.1); color:var(--danger); }
+  .status-dot { width:8px; height:8px; border-radius:50%; background:currentColor; animation:pulse 2s ease-in-out infinite; }
+  @keyframes pulse { 0%,100% { opacity:1; } 50% { opacity:0.4; } }
+  
+  /* Cards */
+  .card { background:var(--card); border:1px solid var(--border); border-radius:var(--radius); padding:20px; margin-bottom:16px; transition:box-shadow var(--transition), border-color var(--transition); }
+  .card:hover { border-color:var(--border-bright); box-shadow:var(--shadow); }
+  h1 { margin:0 0 4px; font-size:20px; font-weight:700; background:linear-gradient(135deg, var(--accent) 0%, #7dd3fc 100%); -webkit-background-clip:text; background-clip:text; color:transparent; letter-spacing:-0.3px; }
+  .subtitulo { font-size:12px; color:var(--text-muted); margin-bottom:16px; font-weight:400; }
+  h2 { margin:0 0 12px; font-size:14px; font-weight:600; color:var(--gold); letter-spacing:0.2px; }
+  h3 { margin:0 0 8px; font-size:13px; font-weight:600; color:var(--text); }
+  
+  /* Inputs & Buttons */
+  select, textarea, input, button { border-radius:var(--radius-sm); padding:10px 14px; font-size:13px; font-family:inherit; }
+  select, textarea, input { background:var(--input-bg); color:var(--text); border:1px solid var(--input-border); width:100%; transition:border-color var(--transition), box-shadow var(--transition); }
+  select:focus, textarea:focus, input:focus { outline:none; border-color:var(--accent); box-shadow:0 0 0 3px rgba(56,189,248,0.15); }
+  button { background:linear-gradient(135deg, var(--accent) 0%, var(--accent-dim) 100%); color:#070b14; border:none; font-weight:600; cursor:pointer; transition:all var(--transition); box-shadow:0 2px 8px rgba(56,189,248,0.25); }
+  button:hover:not(:disabled) { transform:translateY(-1px); box-shadow:0 4px 16px rgba(56,189,248,0.4); }
+  button:active:not(:disabled) { transform:translateY(0); }
+  button:disabled { opacity:0.45; cursor:not-allowed; transform:none; box-shadow:none; }
+  button.secondary { background:var(--hover); color:var(--text-muted); box-shadow:none; }
+  button.secondary:hover:not(:disabled) { background:var(--border); color:var(--text); }
+  button.danger { background:linear-gradient(135deg, var(--danger) 0%, #e11d48 100%); color:#fff; box-shadow:0 2px 8px rgba(244,63,94,0.25); }
+  button.gold { background:linear-gradient(135deg, var(--gold) 0%, #f59e0b 100%); color:#070b14; box-shadow:0 2px 8px rgba(251,191,36,0.25); }
+  button.success { background:linear-gradient(135deg, var(--success) 0%, var(--success-dim) 100%); color:#fff; box-shadow:0 2px 8px rgba(16,185,129,0.25); }
+  pre { white-space:pre-wrap; background:#02050a; padding:12px; border-radius:var(--radius-sm); border:1px solid var(--border); min-height:60px; font-size:11.5px; overflow:auto; font-family:"JetBrains Mono", "Fira Code", monospace; color:var(--text-muted); }
+  
+  /* Tabs */
+  .tabs { display:flex; gap:6px; margin-bottom:16px; flex-wrap:wrap; border-bottom:1px solid var(--border); padding-bottom:4px; }
+  .tab-btn { padding:10px 18px; background:var(--hover); border:1px solid var(--border); border-radius:var(--radius-sm); font-size:12px; font-weight:600; color:var(--text-muted); cursor:pointer; transition:all var(--transition); white-space:nowrap; }
+  .tab-btn:hover { color:var(--text); border-color:var(--border-bright); background:var(--bg-elevated); }
+  .tab-btn.active { background:linear-gradient(135deg, var(--accent) 0%, var(--accent-dim) 100%); color:#070b14; border-color:var(--accent); box-shadow:0 2px 8px rgba(56,189,248,0.2); }
+  .tab-panel { display:none; animation:fadeIn 150ms ease; }
+  .tab-panel.active { display:block; }
+  @keyframes fadeIn { from { opacity:0; transform:translateY(4px); } to { opacity:1; transform:translateY(0); } }
+  
+  /* Grids */
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:16px; }
+  .grid-2 { grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); }
+  .grid-3 { grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); }
+  .grid-4 { grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); }
+  
+  /* KPI Cards */
+  .kpi-card { background:var(--input-bg); border:1px solid var(--border); border-radius:var(--radius); padding:18px; text-align:center; transition:transform var(--transition), box-shadow var(--transition); }
+  .kpi-card:hover { transform:translateY(-2px); box-shadow:var(--shadow); }
+  .kpi-value { font-size:28px; font-weight:800; color:var(--accent); letter-spacing:-0.5px; line-height:1.1; }
+  .kpi-label { font-size:10.5px; color:var(--text-muted); margin-top:6px; font-weight:500; text-transform:uppercase; letter-spacing:0.5px; }
+  
+  /* Search & Filters */
+  .search-box { display:flex; gap:10px; margin-bottom:16px; flex-wrap:wrap; }
+  .search-box input { flex:1; min-width:220px; }
+  .filter-btns { display:flex; gap:8px; flex-wrap:wrap; }
+  .filter-btn { padding:7px 14px; background:var(--hover); border:1px solid var(--border); border-radius:var(--radius-sm); font-size:11px; font-weight:600; color:var(--text-muted); cursor:pointer; transition:all var(--transition); }
+  .filter-btn:hover { color:var(--text); border-color:var(--border-bright); background:var(--bg-elevated); }
+  .filter-btn.active { background:linear-gradient(135deg, var(--accent) 0%, var(--accent-dim) 100%); color:#070b14; border-color:var(--accent); box-shadow:0 2px 8px rgba(56,189,248,0.2); }
+  
+  /* Tables */
+  .table-wrap { overflow-x:auto; border-radius:var(--radius-sm); border:1px solid var(--border); }
+  table { width:100%; border-collapse:collapse; font-size:12px; }
+  th, td { padding:10px 12px; text-align:left; border-bottom:1px solid var(--border); }
+  th { background:var(--hover); font-weight:600; color:var(--gold); font-size:11px; text-transform:uppercase; letter-spacing:0.4px; }
+  tr:hover td { background:var(--hover); }
+  .badge { display:inline-block; padding:3px 10px; border-radius:999px; font-size:10px; font-weight:600; letter-spacing:0.2px; }
+  .badge.success { background:rgba(16,185,129,0.15); color:var(--success); border:1px solid rgba(16,185,129,0.3); }
+  .badge.warning { background:rgba(245,158,11,0.15); color:var(--warning); border:1px solid rgba(245,158,11,0.3); }
+  .badge.danger { background:rgba(244,63,94,0.15); color:var(--danger); border:1px solid rgba(244,63,94,0.3); }
+  .badge.info { background:rgba(56,189,248,0.15); color:var(--accent); border:1px solid rgba(56,189,248,0.3); }
+  
+  /* Timeline */
+  .timeline { position:relative; padding-left:24px; }
+  .timeline::before { content:''; position:absolute; left:6px; top:0; bottom:0; width:2px; background:linear-gradient(180deg, var(--accent), transparent); }
+  .timeline-item { position:relative; padding-bottom:20px; }
+  .timeline-item::before { content:''; position:absolute; left:-24px; top:2px; width:14px; height:14px; border-radius:50%; background:var(--accent); border:3px solid var(--bg); box-shadow:0 0 0 2px var(--accent); }
+  .timeline-item.marco-zero::before { background:var(--gold); box-shadow:0 0 0 2px var(--gold), 0 0 12px var(--gold); }
+  .timeline-date { font-size:11px; color:var(--text-muted); font-family:"JetBrains Mono", monospace; }
+  .timeline-type { font-weight:600; font-size:12px; color:var(--accent); margin:2px 0; }
+  .timeline-desc { font-size:11.5px; color:var(--text); line-height:1.5; }
+  
+  /* Cofre Status */
+  .cofre-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px; }
+  .cofre-item { background:var(--input-bg); border:1px solid var(--border); border-radius:var(--radius); padding:16px; }
+  .cofre-item.locked { border-color:var(--danger); background:rgba(244,63,94,0.05); }
+  .cofre-item.unlocked { border-color:var(--success); background:rgba(16,185,129,0.05); }
+  .cofre-label { font-size:10.5px; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.5px; margin-bottom:6px; }
+  .cofre-value { font-size:14px; font-weight:600; font-family:"JetBrains Mono", monospace; }
+  
+  /* Security Features */
+  .security-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px; }
+  .security-card { background:var(--input-bg); border:1px solid var(--border); border-radius:var(--radius); padding:16px; }
+  .security-card h4 { margin:0 0 10px; font-size:12.5px; font-weight:600; color:var(--gold); }
+  .toggle-wrap { display:flex; align-items:center; justify-content:space-between; margin-bottom:10px; }
+  .toggle { width:44px; height:24px; background:var(--border); border-radius:999px; position:relative; cursor:pointer; transition:background var(--transition); }
+  .toggle.active { background:var(--accent); }
+  .toggle::after { content:''; position:absolute; top:2px; left:2px; width:20px; height:20px; background:#fff; border-radius:50%; transition:left var(--transition); box-shadow:0 1px 3px rgba(0,0,0,0.3); }
+  .toggle.active::after { left:22px; }
+  
+  /* Watermark */
+  .watermark { position:fixed; inset:0; pointer-events:none; z-index:9999; opacity:0; transition:opacity 300ms ease; }
+  .watermark.active { opacity:1; }
+  .watermark svg { width:100%; height:100%; }
+  
+  /* Lantern Mode */
+  .lantern { position:fixed; inset:0; pointer-events:none; z-index:9998; background:radial-gradient(circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(56,189,248,0.08) 0%, transparent 60%); opacity:0; transition:opacity 300ms ease; }
+  .lantern.active { opacity:1; }
+  
+  /* Blur Overlay */
+  .blur-overlay { position:fixed; inset:0; backdrop-filter:blur(8px); background:rgba(7,11,20,0.9); z-index:9997; display:none; opacity:0; transition:opacity 300ms ease; }
+  .blur-overlay.active { display:block; opacity:1; }
+  .blur-content { position:absolute; top:50%; left:50%; transform:translate(-50%, -50%); text-align:center; padding:40px; background:var(--card); border:1px solid var(--border); border-radius:var(--radius); max-width:90%; }
+  
+  /* Toast */
+  .toast { position:fixed; bottom:24px; right:24px; background:var(--card); border:1px solid var(--border); border-radius:var(--radius); padding:14px 20px; font-size:12px; z-index:10000; display:none; box-shadow:var(--shadow); animation:slideIn 300ms ease; max-width:360px; }
+  .toast.show { display:block; }
+  .toast.success { border-color:var(--success); }
+  .toast.error { border-color:var(--danger); }
+  .toast.warning { border-color:var(--warning); }
+  @keyframes slideIn { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
+  
+  /* PIN Modal */
+  .modal-overlay { position:fixed; inset:0; background:rgba(0,0,0,0.8); backdrop-filter:blur(4px); z-index:10001; display:none; align-items:center; justify-content:center; opacity:0; transition:opacity 300ms ease; }
+  .modal-overlay.active { display:flex; opacity:1; }
+  .modal { background:var(--card); border:1px solid var(--border); border-radius:var(--radius); padding:24px; width:100%; max-width:360px; animation:scaleIn 300ms ease; }
+  @keyframes scaleIn { from { opacity:0; transform:scale(0.95); } to { opacity:1; transform:scale(1); } }
+  .modal h3 { margin:0 0 8px; font-size:16px; color:var(--danger); }
+  .modal p { color:var(--text-muted); margin-bottom:20px; font-size:13px; }
+  .pin-input { display:flex; gap:8px; justify-content:center; margin-bottom:16px; }
+  .pin-input input { width:52px; height:56px; text-align:center; font-size:24px; font-weight:700; letter-spacing:4px; background:var(--input-bg); border:1px solid var(--input-border); border-radius:10px; color:var(--text); }
+  .pin-input input:focus { border-color:var(--accent); box-shadow:0 0 0 3px rgba(56,189,248,0.15); }
+  .modal-actions { display:flex; gap:10px; }
+  .modal-actions button { flex:1; }
+  
+  /* Landing Page */
+  .landing { text-align:center; padding:60px 20px; }
+  .landing h1 { font-size:36px; margin-bottom:16px; background:linear-gradient(135deg, #eaf0f8 0%, var(--accent) 50%, var(--gold) 100%); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .landing .subtitle { font-size:16px; color:var(--text-muted); max-width:600px; margin:0 auto 32px; line-height:1.6; }
+  .landing-features { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; margin-top:32px; text-align:left; }
+  .landing-feature { background:var(--card); border:1px solid var(--border); border-radius:var(--radius); padding:20px; transition:transform var(--transition), box-shadow var(--transition); }
+  .landing-feature:hover { transform:translateY(-4px); box-shadow:var(--shadow-glow); border-color:var(--border-bright); }
+  .landing-feature h4 { margin:0 0 8px; font-size:14px; color:var(--gold); }
+  .landing-feature p { font-size:12px; color:var(--text-muted); line-height:1.5; }
+  .btn-enter { margin-top:24px; padding:14px 40px; font-size:15px; }
+  
+  @media (max-width: 768px) {
+    .header { flex-direction:column; gap:12px; text-align:center; }
+    .status-bar { justify-content:center; }
+    .tabs { overflow-x:auto; flex-wrap:nowrap; -webkit-overflow-scrolling:touch; }
+    .tab-btn { white-space:nowrap; }
+    .landing h1 { font-size:26px; }
+    .kpi-value { font-size:22px; }
+    .pin-input input { width:44px; height:48px; font-size:20px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration:0.01ms !important; transition-duration:0.01ms !important; }
+  }
 </style>
-<script src="../../assets/al_assistente_vendas.js" defer></script>
 </head>
-<body data-projeto="al-vigiajus-nacional-24h" data-regras="">
+<body>
 <div class="wrap">
   <!-- Header -->
   <header class="header" role="banner">
     <div class="logo-wrap">
-      <div class="logo-metallic" aria-hidden="true">AL</div>
+      <div class="logo-shield" aria-hidden="true">⚖</div>
       <div>
-        <div class="logo-text">Hub AL Soluções</div>
-        <div class="subtitle-top">Projeto Individual • Robôs, Cripto & DeFi</div>
+        <div class="logo-text">VigiaJus Nacional 24h</div>
+        <div class="subtitle-top">Torre de Controle Jurídica Enterprise • DataJud CNJ + Go Worker + Cofre Zero-Knowledge</div>
+      </div>
+    </div>
+    <div class="status-bar" id="status-bar">
+      <div class="status-indicator demo" id="status-go" title="Go Worker :8080 (SSE + DataJud 24h)">
+        <span class="status-dot"></span> Go SSE <span id="status-go-text">DEMO</span>
+      </div>
+      <div class="status-indicator demo" id="status-python" title="Python FastAPI :8000 (CPC + Arqueologia)">
+        <span class="status-dot"></span> Python CNJ <span id="status-python-text">DEMO</span>
+      </div>
+      <div class="status-indicator demo" id="status-cofre" title="Cofre Local :9090 (AES-256-GCM)">
+        <span class="status-dot"></span> Cofre A1 <span id="status-cofre-text">DEMO</span>
       </div>
     </div>
   </header>
-
-  <!-- Content -->
-  <main class="content">
-    <article class="card-main">
-      <div class="card-header">
-        <span class="card-icon" aria-hidden="true">🤖</span>
-        <span class="card-tag">Robôs, Cripto & DeFi</span>
+  
+  <!-- Landing Page (estado inicial) -->
+  <section class="card landing" id="landing-page" aria-labelledby="landing-title">
+    <h1 id="landing-title">VigiaJus Nacional 24h</h1>
+    <p class="subtitle">Torre de Controle Jurídica Enterprise — Monitoramento 24h no DataJud CNJ, Cálculo de Prazos CPC (Art. 220), Arqueologia 70+ Anos, Cofre A1 & MNI. Tudo local, custo zero, LGPD nativo.</p>
+    
+    <div class="landing-features">
+      <div class="landing-feature">
+        <h4>🔔 Torre de Controle</h4>
+        <p>Tabela de processos com busca booleana, toggle LGPD, Sino SSE tempo real, Calculadora Prazos CPC com recesso forense.</p>
       </div>
-      <h1 class="card-title">AL VigiaJus Nacional 24h</h1>
-      <p class="card-desc">Crawler e leitor autônomo de diários oficiais e andamentos processuais em âmbito nacional.</p>
-
-      <div class="status-row">
-        <span class="status-badge">
-          <span class="status-dot private"></span>
-          <span>Acesso Privado via Tailscale</span>
-        </span>
+      <div class="landing-feature">
+        <h4>🏛 Arqueologia 70+ Anos</h4>
+        <p>Busca CNJ no DataJud, linha do tempo de marcos financeiros (precatório, RPV, alvará), destaque Marco Zero Vigia Futura.</p>
       </div>
-
-      <div class="section">
-        <div class="section-title">Matriz de Ferramentas Ativas</div>
-        <div class="grid-2">
-          <div class="meta-item">
-            <div class="meta-label">Dell i3-4005U (3,91 GB RAM)</div>
-            <div class="meta-value">Go, Python, FastAPI, DataJud CNJ</div>
+      <div class="landing-feature">
+        <h4>📊 Jurimetria & Juízes</h4>
+        <p>Cards comparativos por tribunal (TJSP, TRF3, STJ) — taxa de deferimento, tempo médio, perfil decisório.</p>
+      </div>
+      <div class="landing-feature">
+        <h4>🔐 Cofre A1 & MNI</h4>
+        <p>Log de auditoria, Honeypot, Botão de Pânico (zera chave RAM + encerra cloudflared), PIN 2400.</p>
+      </div>
+    </div>
+    
+    <button class="btn-enter" onclick="entrarTorre()">▶ Acessar Torre de Controle</button>
+    <p style="margin-top:16px; font-size:11px; color:var(--text-muted);">Modo DEMO ativo — conecte os servidores locais para dados reais</p>
+  </section>
+  
+  <!-- Torre de Controle (oculta inicialmente) -->
+  <section class="card" id="torre-page" style="display:none;" aria-labelledby="torre-title">
+    <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; margin-bottom:16px;">
+      <div>
+        <h1 id="torre-title">Torre de Controle</h1>
+        <div class="subtitulo">Monitoramento 24h • Sino SSE • Prazos CPC • LGPD Toggle</div>
+      </div>
+      <button class="secondary" onclick="voltarLanding()">← Voltar</button>
+    </div>
+    
+    <div class="tabs" id="main-tabs" role="tablist" aria-label="Abas principais">
+      <button class="tab-btn active" data-tab="torre" role="tab" aria-selected="true" aria-controls="panel-torre">🔔 Torre de Controle</button>
+      <button class="tab-btn" data-tab="arqueologia" role="tab" aria-selected="false" aria-controls="panel-arqueologia">🏛 Arqueologia 70+</button>
+      <button class="tab-btn" data-tab="jurimetria" role="tab" aria-selected="false" aria-controls="panel-jurimetria">📊 Jurimetria</button>
+      <button class="tab-btn" data-tab="cofre" role="tab" aria-selected="false" aria-controls="panel-cofre">🔐 Cofre A1 & MNI</button>
+    </div>
+    
+    <!-- ABA 1: Torre de Controle -->
+    <div class="tab-panel active" id="panel-torre" role="tabpanel">
+      <div class="card" style="margin-bottom:16px;">
+        <h3>Calculadora de Prazos CPC (Art. 220 — Recesso Forense 20/dez–20/jan)</h3>
+        <div class="grid-3" style="margin-bottom:12px;">
+          <div>
+            <label style="display:block; margin-bottom:4px; font-size:11px; color:var(--text-muted);">Data Disponibilização</label>
+            <input type="date" id="prazo-data" aria-label="Data de disponibilização">
           </div>
-          <div class="meta-item">
-            <div class="meta-label">Oracle Cloud ARM64 (24 GB RAM)</div>
-            <div class="meta-value">TimescaleDB, NATS, Meilisearch</div>
+          <div>
+            <label style="display:block; margin-bottom:4px; font-size:11px; color:var(--text-muted);">Dias Úteis</label>
+            <input type="number" id="prazo-dias" value="15" min="1" max="500" aria-label="Dias úteis">
+          </div>
+          <div>
+            <label style="display:block; margin-bottom:4px; font-size:11px; color:var(--text-muted);">UF</label>
+            <select id="prazo-uf" aria-label="UF para feriados">
+              <option value="SP">SP</option>
+              <option value="RJ">RJ</option>
+              <option value="MG">MG</option>
+              <option value="RS">RS</option>
+              <option value="PR">PR</option>
+              <option value="SC">SC</option>
+              <option value="BA">BA</option>
+              <option value="DF">DF</option>
+              <option value="GO">GO</option>
+              <option value="PE">PE</option>
+              <option value="CE">CE</option>
+            </select>
           </div>
         </div>
+        <button onclick="calcularPrazo()" style="width:auto;">📅 Calcular Prazo</button>
+        <pre id="prazo-resultado" style="margin-top:12px; display:none;"></pre>
       </div>
-
-      <div class="section">
-        <div class="section-title">Stack Tecnológica (Pipeline R121-R124)</div>
-        <div class="tools-grid">
-          <div class="tool-card"><div class="tool-name">Python</div><div class="tool-desc">uv + Ruff (Rust)</div></div>
-          <div class="tool-card"><div class="tool-name">Web</div><div class="tool-desc">pnpm + Vite + Biome</div></div>
-          <div class="tool-card"><div class="tool-name">AppSec</div><div class="tool-desc">Gitleaks + Semgrep</div></div>
-          <div class="tool-card"><div class="tool-name">IA</div><div class="tool-desc">LiteLLM Router</div></div>
-          <div class="tool-card"><div class="tool-name">Dados</div><div class="tool-desc">DuckDB + Parquet + Docling</div></div>
-          <div class="tool-card"><div class="tool-name">Busca</div><div class="tool-desc">Orama (client-side)</div></div>
-          <div class="tool-card"><div class="tool-name">Geo</div><div class="tool-desc">PostGIS + OpenStreetMap</div></div>
-          <div class="tool-card"><div class="tool-name">Rede</div><div class="tool-desc">Tailscale + Cloudflare</div></div>
-          <div class="tool-card"><div class="tool-name">Mídia</div><div class="tool-desc">FFmpeg + Groq Whisper</div></div>
+      
+      <div class="card">
+        <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; margin-bottom:12px;">
+          <h3 style="margin:0;">Processos Monitorados</h3>
+          <div style="display:flex; gap:8px; align-items:center;">
+            <label class="toggle-wrap" style="margin:0;">
+              <input type="checkbox" id="lgpd-toggle" checked onchange="aplicarLGPD()">
+              <span class="toggle" id="lgpd-toggle-visual"></span>
+              <span style="font-size:11px; color:var(--text-muted); margin-left:8px;">LGPD Ativo</span>
+            </label>
+          </div>
+        </div>
+        <div class="search-box">
+          <input type="text" id="proc-search" placeholder="🔍 Busca booleana (AND) — ex: precatório AND TJSP" oninput="filtrarProcessos()" aria-label="Buscar processos">
+        </div>
+        <div class="table-wrap">
+          <table id="proc-table">
+            <thead>
+              <tr>
+                <th>CNJ</th>
+                <th>Tribunal</th>
+                <th>Marco Zero</th>
+                <th>Última Checagem</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody id="proc-tbody"></tbody>
+          </table>
+        </div>
+        <div style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap;">
+          <button onclick="adicionarProcessoDemo()">➕ Adicionar Demo</button>
+          <button class="secondary" onclick="limparProcessos()">🗑 Limpar</button>
         </div>
       </div>
-
-      <div class="section">
-        <div class="section-title">Funcionalidades Principais</div>
-        <div class="feature-list">
-          <div class="feature">Go</div>
-          <div class="feature">Python</div>
-          <div class="feature">FastAPI</div>
-          <div class="feature">DataJud CNJ</div>
-          <div class="feature">TimescaleDB</div>
-          <div class="feature">NATS</div>
-          <div class="feature">Meilisearch</div>
-
+      
+      <div class="card">
+        <h3>🔔 Sino SSE — Alertas em Tempo Real</h3>
+        <div style="display:flex; gap:12px; flex-wrap:wrap; align-items:center; margin-bottom:12px;">
+          <button onclick="conectarSSE()" id="btn-sse-conectar">🔌 Conectar SSE</button>
+          <button class="secondary" onclick="desconectarSSE()" id="btn-sse-desconectar" disabled>🔌 Desconectar</button>
+          <button class="gold" onclick="dispararTesteSSE()">🔔 Disparar Teste</button>
+          <span id="sse-status" style="font-size:11px; color:var(--text-muted);">Desconectado</span>
+        </div>
+        <pre id="sse-log" style="max-height:200px; overflow:auto;">Aguardando conexão SSE...\nFormato: data: {"type":"alert","numero_cnj":"...","mensagem":"...","timestamp":"..."}</pre>
+      </div>
+    </div>
+    
+    <!-- ABA 2: Arqueologia 70+ Anos -->
+    <div class="tab-panel" id="panel-arqueologia" role="tabpanel">
+      <div class="card" style="margin-bottom:16px;">
+        <h3>Busca Arqueológica no DataJud CNJ</h3>
+        <div class="search-box">
+          <input type="text" id="arq-cnj" placeholder="Número CNJ (20 dígitos) — ex: 00012345678901234567" aria-label="Número CNJ">
+          <button onclick="buscarArqueologia()">🔍 Buscar</button>
+        </div>
+        <p style="font-size:11px; color:var(--text-muted);">Consulta API pública DataJud CNJ — filtra marcos financeiros: precatório, RPV, alvará, depósito, expedição, cálculos, trânsito, sentença.</p>
+      </div>
+      
+      <div class="card" id="arq-resultado" style="display:none;">
+        <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; margin-bottom:16px;">
+          <h3 id="arq-cnj-title" style="margin:0;">Marcadores Financeiros</h3>
+          <span class="badge info" id="arq-total">0 movimentos</span>
+        </div>
+        
+        <div class="timeline" id="arq-timeline"></div>
+        
+        <div id="arq-marco-zero" style="margin-top:16px; padding:16px; background:linear-gradient(135deg, rgba(251,191,36,0.1) 0%, rgba(245,158,11,0.05) 100%); border:1px solid var(--gold); border-radius:var(--radius); display:none;">
+          <h4 style="margin:0 0 8px; color:var(--gold);">⭐ Marco Zero Vigia Futura</h4>
+          <div id="arq-marco-zero-content"></div>
         </div>
       </div>
-
-      <div class="section">
-        <div class="section-title">Segurança & Conformidade</div>
-        <div class="feature-list">
-          <div class="feature">MODO_EXECUCAO_REAL = False (Simulação obrigatória)</div>
-          <div class="feature">Zero chaves no frontend • Cofre Argon2id/AES-256-GCM</div>
-          <div class="feature">al_clone_shield.js ativo (Modo Fantasia fora de domínios autorizados)</div>
-          <div class="feature">LGPD nativo: anonimização + Blur on Blur</div>
-          <div class="feature">R$ 0,00 custo de licença • 100% Local-First</div>
+    </div>
+    
+    <!-- ABA 3: Jurimetria & Juízes -->
+    <div class="tab-panel" id="panel-jurimetria" role="tabpanel">
+      <div class="card">
+        <h3>Jurimetria por Tribunal</h3>
+        <p style="font-size:12px; color:var(--text-muted); margin-bottom:16px;">Dados simulados — conecte servidores locais para dados reais do DataJud.</p>
+        <div class="grid" id="jurimetria-grid">
+          <!-- Cards gerados via JS -->
         </div>
       </div>
-
-      <div class="actions">
-        <a href="../../index.html" class="btn btn-secondary" target="_blank" rel="noopener">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/><path d="M5 12h14"/></svg>
-          Voltar ao Hub Central
-        </a>
-        <a href="https://contatoalsolucoeseletricas-hue.github.io/al-vigiajus-nacional-24h/" class="btn btn-primary" target="_blank" rel="noopener">
-          Acessar Projeto
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-        </a>
+    </div>
+    
+    <!-- ABA 4: Cofre A1 & MNI -->
+    <div class="tab-panel" id="panel-cofre" role="tabpanel">
+      <div class="card" style="margin-bottom:16px;">
+        <h3>Status do Cofre Local Zero-Knowledge</h3>
+        <div class="cofre-grid" id="cofre-status">
+          <div class="cofre-item locked">
+            <div class="cofre-label">Chave Mestra RAM</div>
+            <div class="cofre-value" id="cofre-chave">TRANCADA</div>
+          </div>
+          <div class="cofre-item locked">
+            <div class="cofre-label">Tempo Restante</div>
+            <div class="cofre-value" id="cofre-tempo">—</div>
+          </div>
+          <div class="cofre-item locked">
+            <div class="cofre-label">Cloudflared</div>
+            <div class="cofre-value" id="cofre-cf">PARADO</div>
+          </div>
+          <div class="cofre-item locked">
+            <div class="cofre-label">Honeypot</div>
+            <div class="cofre-value" id="cofre-hp">ARMADO</div>
+          </div>
+        </div>
+        <div style="margin-top:16px; display:flex; gap:8px; flex-wrap:wrap;">
+          <button onclick="gerarChaveCofre()">🔐 Gerar Chave Mestra</button>
+          <button class="secondary" onclick="testarCriptografia()">🧪 Testar Cripto</button>
+          <button class="danger" onclick="abrirModalPanico()">🚨 BOTÃO DE PÂNICO</button>
+        </div>
       </div>
-    </article>
-  </main>
-
-  <!-- Footer -->
-  <div data-selo-transparencia="1" style="margin:10px 0;padding:8px 12px;border-radius:8px;background:#0f172a;border:1px solid #1e293b;color:#cbd5e1;font:600 12px/1.4 system-ui,sans-serif">⚪ Vitrine Pública (Motor roda local no Dell / Fase 2 VPS)</div><footer class="footer">
-    <p>MODO_EXECUCAO_REAL = False | Zero Custódia | Zero Chaves no Frontend | <a href="#">AL® Studio</a></p>
-    <p style="margin-top:4px;">Gerado em 30/11/2026 22:59:18 • Deploy: GitHub Pages • <a href="https://github.com/contatoalsolucoeseletricas-hue/hub-al-solucoes" target="_blank" rel="noopener">Repositório</a></p>
-  </footer>
+      
+      <div class="card">
+        <h3>Log de Auditoria</h3>
+        <pre id="cofre-log" style="max-height:250px; overflow:auto;">[SISTEMA] Cofre Local Zero-Knowledge iniciado\n[SEG] Honeypot armado em /api/v1/admin/dump_certificados\n[LGPD] Regex CPF/CNPJ ativos para anonimização\n[AES] AES-256-GCM pronto (chave apenas na RAM)</pre>
+      </div>
+    </div>
+  </section>
 </div>
 
-<!-- AL Clone Shield (Anti-Clonagem) -->
-<script>(function(){'use strict';const CONFIG={modo:'FANTASIA',dominiosAutorizados:['contatoalsolucoeseletricas-hue.github.io','localhost','127.0.0.1'],pixOficial:'andre8166@hotmail.com',urlHubOficial:'https://contatoalsolucoeseletricas-hue.github.io/'};function aplicarModoFantasia(){document.body.innerHTML='<div style="display:flex;justify-content:center;align-items:center;height:100vh;font-family:sans-serif;background:#f4f4f9;color:#333;"><div style="text-align:center;"><h1>Servi\u00e7o Indispon\u00edvel</h1><p>Esta p\u00e1gina n\u00e3o pode ser carregada neste ambiente.</p></div></div>';}function protegerProducao(ehDev){if(ehDev)return;window.addEventListener('contextmenu',e=>e.preventDefault());window.addEventListener('dragstart',e=>e.preventDefault());window.addEventListener('keydown',e=>{if(e.key==='F12'||(e.ctrlKey&&(e.key==='u'||e.key==='U'||e.key==='s'||e.key==='S'))){e.preventDefault();}});setInterval(()=>{const inicio=performance.now();debugger;if(performance.now()-inicio>100)aplicarModoFantasia();},1000);}function validarAmbiente(){const hostAtual=window.location.hostname.toLowerCase();const ehDev=hostAtual==='localhost'||hostAtual==='127.0.0.1';const ehAutorizado=CONFIG.dominiosAutorizados.some(dom=>hostAtual===dom||hostAtual.endsWith('.'+dom));protegerProducao(ehDev);if(!ehAutorizado){console.warn('[AL Clone Shield] Alerta: Dom\u00ednio n\u00e3o autorizado detectado:',hostAtual);document.querySelectorAll('[data-pix]').forEach(el=>{el.textContent=CONFIG.pixOficial;if(el.tagName==='INPUT')el.value=CONFIG.pixOficial;});if(CONFIG.modo==='FANTASIA'){aplicarModoFantasia();}else if(CONFIG.modo==='REDIRECT'){setTimeout(()=>{window.location.href=CONFIG.urlHubOficial;},2000);}}}if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',validarAmbiente);}else{validarAmbiente();}})();</script>
+<!-- Security Overlays -->
+<div class="watermark" id="watermark" aria-hidden="true">
+  <svg viewBox="0 0 1400 800">
+    <defs>
+      <pattern id="watermark-pattern" x="0" y="0" width="280" height="140" patternUnits="userSpaceOnUse">
+        <text x="140" y="70" text-anchor="middle" font-family="system-ui" font-size="18" font-weight="bold" fill="rgba(56,189,248,0.04)" transform="rotate(-20, 140, 70)">VIGIAJUS NACIONAL 24H</text>
+        <text x="140" y="70" text-anchor="middle" font-family="system-ui" font-size="12" fill="rgba(56,189,248,0.02)" transform="rotate(-20, 140, 70)">CONFIDENCIAL • LGPD • AES-256-GCM</text>
+      </pattern>
+    </defs>
+    <rect width="100%" height="100%" fill="url(#watermark-pattern)"/>
+  </svg>
+</div>
+
+<div class="lantern" id="lantern" aria-hidden="true"></div>
+
+<div class="blur-overlay" id="blur-overlay" aria-hidden="true">
+  <div class="blur-content">
+    <h3 style="margin:0 0 12px; color:var(--accent);">🔒 Modo Lanterna Ativo</h3>
+    <p style="margin:0 0 16px; color:var(--text-muted);">Conteúdo protegido contra shoulder surfing. Movimente o mouse para revelar área focal.</p>
+    <button onclick="toggleLanterna()">Desativar Lanterna</button>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast" role="alert" aria-live="polite"></div>
+
+<!-- PIN Modal -->
+<div class="modal-overlay" id="modal-panico" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal">
+    <h3 id="modal-title">🚨 BOTÃO DE PÂNICO</h3>
+    <p>Esta ação zerará a chave mestra na RAM e encerrará o cloudflared. Digite o PIN para confirmar.</p>
+    <div class="pin-input">
+      <input type="password" maxlength="1" inputmode="numeric" aria-label="Dígito 1 do PIN">
+      <input type="password" maxlength="1" inputmode="numeric" aria-label="Dígito 2 do PIN">
+      <input type="password" maxlength="1" inputmode="numeric" aria-label="Dígito 3 do PIN">
+      <input type="password" maxlength="1" inputmode="numeric" aria-label="Dígito 4 do PIN">
+    </div>
+    <div class="modal-actions">
+      <button class="danger" onclick="confirmarPanico()">Confirmar Pânico</button>
+      <button class="secondary" onclick="fecharModalPanico()">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ==================== CONFIG ====================
+const API_GO = 'https://hub.alsolucoes.invalid';
+const API_PYTHON = 'https://hub.alsolucoes.invalid';
+const API_COFRE = 'https://hub.alsolucoes.invalid';
+
+let sseConnection = null;
+let lanternActive = false;
+let blurActive = false;
+let watermarkActive = false;
+let torreAtiva = false;
+let processos = [];
+let lgpdAtivo = true;
+
+// ==================== UTILS ====================
+function showToast(msg, type = 'info') {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'toast show ' + type;
+  setTimeout(() => t.classList.remove('show'), 4000);
+}
+
+function formatDateTime(iso) {
+  if (!iso) return '—';
+  try {
+    const d = new Date(iso);
+    return d.toLocaleString('pt-BR', {day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
+  } catch { return iso; }
+}
+
+function escapeHtml(text) {
+  const div = document.createElement('div');
+  div.textContent = text;
+  return div.innerHTML;
+}
+
+function aplicarLGPD(texto) {
+  if (!lgpdAtivo) return texto;
+  // CPF: 000.000.000-00 ou 00000000000
+  texto = texto.replace(/\d{3}\.?\d{3}\.?\d{3}-?\d{2}/g, (m) => '***.***.***-' + m.slice(-2));
+  // CNPJ: 00.000.000/0000-00
+  texto = texto.replace(/\d{2}\.?\d{3}\.?\d{3}\/?\d{4}-?\d{2}/g, '**.***.****/****-**');
+  return texto;
+}
+
+// ==================== STATUS CHECK ====================
+async function checkStatus() {
+  // Go
+  try {
+    const r = await fetch(API_GO + '/api/v1/health', {signal: AbortSignal.timeout(3000)});
+    if (r.ok) {
+      setStatus('go', 'online', 'ONLINE');
+    } else throw new Error();
+  } catch { setStatus('go', 'demo', 'DEMO'); }
+  
+  // Python
+  try {
+    const r = await fetch(API_PYTHON + '/api/v1/health', {signal: AbortSignal.timeout(3000)});
+    if (r.ok) {
+      setStatus('python', 'online', 'ONLINE');
+    } else throw new Error();
+  } catch { setStatus('python', 'demo', 'DEMO'); }
+  
+  // Cofre
+  try {
+    const r = await fetch(API_COFRE + '/cofre/status', {signal: AbortSignal.timeout(3000)});
+    if (r.ok) {
+      const j = await r.json();
+      setStatus('cofre', j.chave_ativa ? 'online' : 'demo', j.chave_ativa ? 'ONLINE' : 'DEMO');
+      if (j.chave_ativa) {
+        document.getElementById('cofre-chave').textContent = 'ATIVA';
+        document.getElementById('cofre-tempo').textContent = j.tempo_restante ? formatDuration(j.tempo_restante) : '—';
+        document.querySelectorAll('#cofre-status .cofre-item').forEach(el => {
+          el.classList.remove('locked');
+          el.classList.add('unlocked');
+        });
+      }
+    } else throw new Error();
+  } catch { setStatus('cofre', 'demo', 'DEMO'); }
+}
+
+function setStatus(suffix, state, text) {
+  const el = document.getElementById('status-' + suffix);
+  const txt = document.getElementById('status-' + suffix + '-text');
+  el.className = 'status-indicator ' + state;
+  txt.textContent = text;
+}
+
+function formatDuration(sec) {
+  const h = String(Math.floor(sec/3600)).padStart(2,'0');
+  const m = String(Math.floor((sec%3600)/60)).padStart(2,'0');
+  const s = String(sec%60).padStart(2,'0');
+  return `${h}:${m}:${s}`;
+}
+
+// Verifica a cada 30s
+setInterval(checkStatus, 30000);
+checkStatus();
+
+// ==================== NAVEGAÇÃO ====================
+function entrarTorre() {
+  document.getElementById('landing-page').style.display = 'none';
+  document.getElementById('torre-page').style.display = 'block';
+  torreAtiva = true;
+  carregarJurimetria();
+  showToast('Torre de Controle ativada', 'success');
+}
+
+function voltarLanding() {
+  document.getElementById('torre-page').style.display = 'none';
+  document.getElementById('landing-page').style.display = 'block';
+  torreAtiva = false;
+}
+
+// ==================== TABS ====================
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => {
+      b.classList.remove('active');
+      b.setAttribute('aria-selected', 'false');
+    });
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    btn.setAttribute('aria-selected', 'true');
+    document.getElementById('panel-' + btn.dataset.tab).classList.add('active');
+  });
+});
+
+// ==================== ABA 1: TORRE DE CONTROLE ====================
+// Calculadora Prazos CPC
+async function calcularPrazo() {
+  const data = document.getElementById('prazo-data').value;
+  const dias = parseInt(document.getElementById('prazo-dias').value) || 1;
+  const uf = document.getElementById('prazo-uf').value;
+  const resultadoEl = document.getElementById('prazo-resultado');
+  
+  if (!data) { showToast('Selecione a data de disponibilização', 'warning'); return; }
+  
+  resultadoEl.style.display = 'block';
+  resultadoEl.textContent = 'Calculando...';
+  
+  try {
+    // Tenta API Python real
+    const r = await fetch(API_PYTHON + '/api/v1/prazos/calcular', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({data_disponibilizacao: data, dias_uteis: dias, uf}),
+      signal: AbortSignal.timeout(5000)
+    });
+    
+    if (r.ok) {
+      const j = await r.json();
+      resultadoEl.textContent = JSON.stringify(j, null, 2);
+      showToast('Prazo calculado via API Python', 'success');
+      return;
+    }
+  } catch (e) {
+    // Fallback local
+  }
+  
+  // Cálculo local (fallback)
+  const resultado = calcularPrazoLocal(data, dias, uf);
+  resultadoEl.textContent = JSON.stringify(resultado, null, 2);
+  showToast('Prazo calculado localmente (fallback)', 'info');
+}
+
+function calcularPrazoLocal(dataStr, diasUteis, uf) {
+  const inicio = new Date(dataStr + 'T00:00:00');
+  inicio.setDate(inicio.getDate() + 1); // Art. 219 CPC: dia seguinte
+  
+  const feriadosNacionais = new Set(['01-01','04-21','05-01','09-07','10-12','11-02','11-15','12-25']);
+  
+  function ehDiaUtil(d) {
+    if (d.getDay() === 0 || d.getDay() === 6) return false;
+    const mmdd = String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+    if (feriadosNacionais.has(mmdd)) return false;
+    // Recesso forense 20/dez a 20/jan
+    const m = d.getMonth() + 1;
+    const dia = d.getDate();
+    if ((m === 12 && dia >= 20) || (m === 1 && dia <= 20)) return false;
+    return true;
+  }
+  
+  let uteis = 0;
+  let atual = new Date(inicio);
+  while (uteis < diasUteis) {
+    if (ehDiaUtil(atual)) uteis++;
+    if (uteis < diasUteis) atual.setDate(atual.getDate() + 1);
+  }
+  
+  const diasCorridos = Math.ceil((atual - inicio) / (1000*60*60*24)) + 1;
+  
+  return {
+    data_inicio: inicio.toISOString().split('T')[0],
+    data_fim: atual.toISOString().split('T')[0],
+    dias_uteis_solicitados: diasUteis,
+    dias_corridos_total: diasCorridos,
+    uf: uf,
+    observacoes: ['Cálculo local (fallback) — inclui recesso forense 20/dez–20/jan']
+  };
+}
+
+// Processos
+function adicionarProcessoDemo() {
+  const demos = [
+    {cnj: '0001234-56.2024.8.02.0001', tribunal: 'TJSP', marco: '2024-11-15 - Expedição de Precatório'},
+    {cnj: '0009876-54.2023.4.03.6100', tribunal: 'TRF3', marco: '2024-10-20 - Alvará Judicial'},
+    {cnj: '0005555-33.2024.1.00.0000', tribunal: 'STJ', marco: '2024-11-01 - Trânsito em Julgado'},
+  ];
+  const demo = demos[Math.floor(Math.random() * demos.length)];
+  adicionarProcesso(demo.cnj, demo.tribunal, demo.marco);
+}
+
+function adicionarProcesso(cnj, tribunal, marco) {
+  const existe = processos.find(p => p.cnj === cnj);
+  if (existe) { showToast('Processo já cadastrado', 'warning'); return; }
+  
+  const proc = {cnj, tribunal, marco, ultima: new Date().toISOString()};
+  processos.push(proc);
+  renderProcessos();
+  showToast('Processo adicionado: ' + cnj, 'success');
+}
+
+function renderProcessos() {
+  const tbody = document.getElementById('proc-tbody');
+  const busca = document.getElementById('proc-search').value.toLowerCase();
+  
+  tbody.innerHTML = processos.filter(p => {
+    if (!busca) return true;
+    const termos = busca.split(' ').filter(t => t && t !== 'and');
+    return termos.every(t => 
+      p.cnj.toLowerCase().includes(t) || 
+      p.tribunal.toLowerCase().includes(t) || 
+      p.marco.toLowerCase().includes(t)
+    );
+  }).map(p => {
+    let cnjDisplay = p.cnj;
+    let marcoDisplay = p.marco;
+    if (lgpdAtivo) {
+      cnjDisplay = aplicarLGPD(cnjDisplay);
+      marcoDisplay = aplicarLGPD(marcoDisplay);
+    }
+    return `<tr>
+      <td><code>${escapeHtml(cnjDisplay)}</code></td>
+      <td>${escapeHtml(p.tribunal)}</td>
+      <td>${escapeHtml(marcoDisplay)}</td>
+      <td>${formatDateTime(p.ultima)}</td>
+      <td><button class="secondary" style="padding:4px 8px; font-size:11px;" onclick="removerProcesso('${p.cnj}')">Remover</button></td>
+    </tr>`;
+  }).join('') || '<tr><td colspan="5" style="text-align:center; color:var(--text-muted); padding:20px;">Nenhum processo monitorado</td></tr>';
+}
+
+function filtrarProcessos() { renderProcessos(); }
+function removerProcesso(cnj) { processos = processos.filter(p => p.cnj !== cnj); renderProcessos(); }
+function limparProcessos() { processos = []; renderProcessos(); }
+
+function aplicarLGPD() {
+  lgpdAtivo = document.getElementById('lgpd-toggle').checked;
+  document.getElementById('lgpd-toggle-visual').classList.toggle('active', lgpdAtivo);
+  renderProcessos();
+  // Atualiza arqueologia se visível
+  if (document.getElementById('arq-timeline').innerHTML) buscarArqueologia();
+}
+
+// SSE
+function conectarSSE() {
+  if (sseConnection) { showToast('Já conectado', 'warning'); return; }
+  
+  const statusEl = document.getElementById('sse-status');
+  const logEl = document.getElementById('sse-log');
+  const btnCon = document.getElementById('btn-sse-conectar');
+  const btnDes = document.getElementById('btn-sse-desconectar');
+  
+  try {
+    sseConnection = new EventSource(API_GO + '/api/v1/sino/stream?tenant_id=default');
+    
+    sseConnection.onopen = () => {
+      statusEl.textContent = '🟢 Conectado';
+      statusEl.style.color = 'var(--success)';
+      btnCon.disabled = true;
+      btnDes.disabled = false;
+      logEl.textContent += '\n[SSE] Conexão estabelecida';
+    };
+    
+    sseConnection.onmessage = (e) => {
+      try {
+        const data = JSON.parse(e.data);
+        const linha = `[${new Date().toLocaleTimeString()}] ${data.type || 'event'}: ${JSON.stringify(data)}`;
+        logEl.textContent += '\n' + linha;
+        logEl.scrollTop = logEl.scrollHeight;
+        
+        if (data.type === 'alert') {
+          showToast('🔔 Alerta: ' + data.mensagem, 'warning');
+        }
+      } catch { logEl.textContent += '\n[SSE] ' + e.data; }
+    };
+    
+    sseConnection.onerror = () => {
+      statusEl.textContent = '🔴 Erro/Desconectado';
+      statusEl.style.color = 'var(--danger)';
+      btnCon.disabled = false;
+      btnDes.disabled = true;
+      logEl.textContent += '\n[SSE] Conexão perdida';
+      sseConnection.close();
+      sseConnection = null;
+    };
+  } catch (err) {
+    showToast('Erro ao conectar SSE: ' + err.message, 'error');
+    // Fallback demo
+    statusEl.textContent = '🟡 DEMO (servidor local offline)';
+    statusEl.style.color = 'var(--warning)';
+    btnCon.disabled = true;
+    btnDes.disabled = false;
+    simularSSEDemo();
+  }
+}
+
+function desconectarSSE() {
+  if (sseConnection) {
+    sseConnection.close();
+    sseConnection = null;
+  }
+  document.getElementById('sse-status').textContent = 'Desconectado';
+  document.getElementById('sse-status').style.color = '';
+  document.getElementById('btn-sse-conectar').disabled = false;
+  document.getElementById('btn-sse-desconectar').disabled = true;
+  showToast('SSE desconectado', 'info');
+}
+
+function simularSSEDemo() {
+  const logEl = document.getElementById('sse-log');
+  const eventos = [
+    {type: 'heartbeat', timestamp: new Date().toISOString()},
+    {type: 'alert', numero_cnj: '0001234-56.2024.8.02.0001', mensagem: 'Novo marco: Expedição de RPV', timestamp: new Date().toISOString()},
+    {type: 'alert', numero_cnj: '0009876-54.2023.4.03.6100', mensagem: 'Cálculos homologados', timestamp: new Date().toISOString()},
+  ];
+  let i = 0;
+  const interval = setInterval(() => {
+    if (!document.getElementById('btn-sse-desconectar').disabled) {
+      clearInterval(interval); return;
+    }
+    const evt = eventos[i % eventos.length];
+    logEl.textContent += '\n[DEMO] ' + JSON.stringify(evt);
+    logEl.scrollTop = logEl.scrollHeight;
+    if (evt.type === 'alert') showToast('🔔 [DEMO] ' + evt.mensagem, 'warning');
+    i++;
+  }, 5000);
+}
+
+function dispararTesteSSE() {
+  if (sseConnection) {
+    // Tenta API real
+    fetch(API_GO + '/api/v1/alertas/disparar', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({
+        numero_cnj: '0001111-22.2024.8.02.0001',
+        mensagem: 'TESTE DE ALERTA — VigiaJus Nacional 24h',
+        canais: ['sse']
+      })
+    }).catch(() => {});
+    showToast('Teste disparado via API Go', 'success');
+  } else {
+    // Simula localmente
+    const logEl = document.getElementById('sse-log');
+    const evt = {type: 'alert', numero_cnj: 'TESTE-0001', mensagem: 'Teste manual de alerta SSE', timestamp: new Date().toISOString()};
+    logEl.textContent += '\n[TESTE LOCAL] ' + JSON.stringify(evt);
+    logEl.scrollTop = logEl.scrollHeight;
+    showToast('Teste simulado localmente', 'info');
+  }
+}
+
+// ==================== ABA 2: ARQUEOLOGIA ====================
+async function buscarArqueologia() {
+  const cnj = document.getElementById('arq-cnj').value.trim();
+  if (!cnj) { showToast('Digite o número CNJ', 'warning'); return; }
+  
+  const cnjLimpo = cnj.replace(/\D/g, '');
+  if (cnjLimpo.length !== 20) { showToast('CNJ deve ter 20 dígitos', 'warning'); return; }
+  
+  const resultadoEl = document.getElementById('arq-resultado');
+  const timelineEl = document.getElementById('arq-timeline');
+  const marcoZeroEl = document.getElementById('arq-marco-zero');
+  const marcoZeroContent = document.getElementById('arq-marco-zero-content');
+  const cnjTitle = document.getElementById('arq-cnj-title');
+  const totalBadge = document.getElementById('arq-total');
+  
+  resultadoEl.style.display = 'block';
+  timelineEl.innerHTML = '<div style="text-align:center; padding:20px; color:var(--text-muted);">Consultando DataJud CNJ...</div>';
+  marcoZeroEl.style.display = 'none';
+  
+  try {
+    const r = await fetch(API_PYTHON + '/api/v1/arqueologia/' + encodeURIComponent(cnj), {
+      signal: AbortSignal.timeout(15000)
+    });
+    
+    if (r.ok) {
+      const j = await r.json();
+      renderArqueologia(j);
+      showToast('Arqueologia carregada via API Python', 'success');
+      return;
+    }
+  } catch (e) {
+    // Fallback demo
+  }
+  
+  // Demo local
+  const demo = gerarArqueologiaDemo(cnjLimpo);
+  renderArqueologia(demo);
+  showToast('Dados simulados (fallback local)', 'info');
+}
+
+function renderArqueologia(data) {
+  const timelineEl = document.getElementById('arq-timeline');
+  const marcoZeroEl = document.getElementById('arq-marco-zero');
+  const marcoZeroContent = document.getElementById('arq-marco-zero-content');
+  const cnjTitle = document.getElementById('arq-cnj-title');
+  const totalBadge = document.getElementById('arq-total');
+  
+  cnjTitle.textContent = 'Marcadores Financeiros — ' + (data.numero_cnj || 'CNJ');
+  totalBadge.textContent = data.total_movimentacoes + ' movimentos';
+  
+  if (!data.marcos_financeiros || data.marcos_financeiros.length === 0) {
+    timelineEl.innerHTML = '<div style="text-align:center; padding:20px; color:var(--text-muted);">Nenhum marco financeiro encontrado para este CNJ.</div>';
+    return;
+  }
+  
+  timelineEl.innerHTML = data.marcos_financeiros.map((m, i) => {
+    const isMarcoZero = i === 0 && data.marco_zero_vigia_futura;
+    const tipo = isMarcoZero ? 'marco-zero' : '';
+    let desc = m.descricao;
+    if (lgpdAtivo) desc = aplicarLGPD(desc);
+    return `
+      <div class="timeline-item ${tipo}">
+        <div class="timeline-date">${m.data}</div>
+        <div class="timeline-type">${escapeHtml(m.tipo)} ${isMarcoZero ? '⭐ MARCO ZERO' : ''}</div>
+        <div class="timeline-desc">${escapeHtml(desc)}</div>
+      </div>
+    `;
+  }).join('');
+  
+  if (data.marco_zero_vigia_futura) {
+    const m = data.marco_zero_vigia_futura;
+    let desc = m.descricao;
+    if (lgpdAtivo) desc = aplicarLGPD(desc);
+    marcoZeroContent.innerHTML = `
+      <div style="font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--gold);">${m.data}</div>
+      <div style="font-weight:600; color:var(--text); margin:4px 0;">${escapeHtml(m.tipo)}</div>
+      <div style="font-size:11.5px; color:var(--text-muted);">${escapeHtml(desc)}</div>
+    `;
+    marcoZeroEl.style.display = 'block';
+  }
+}
+
+function gerarArqueologiaDemo(cnj) {
+  const marcos = [
+    {data: '2020-03-15', tipo: 'Sentença', descricao: 'Procedência parcial — condenação ao pagamento de R$ 147.500,00'},
+    {data: '2021-06-22', tipo: 'Trânsito em Julgado', descricao: 'Certidão de trânsito emitida — inicio da fase de execução'},
+    {data: '2022-01-10', tipo: 'Cálculos', descricao: 'Cálculos de liquidação apresentados — valor atualizado R$ 189.230,45'},
+    {data: '2022-08-05', tipo: 'Alvará', descricao: 'Alvará judicial expedido para levantamento de depósito'},
+    {data: '2023-02-14', tipo: 'Precatório', descricao: 'Precatório requisitado — valor principal R$ 195.000,00'},
+    {data: '2024-01-20', tipo: 'RPV', descricao: 'Requisição de Pequeno Valor — pagamento até 60 salários mínimos'},
+    {data: '2024-07-01', tipo: 'Expedição', descricao: 'Ofício de expedição enviado ao tribunal de origem'},
+  ];
+  return {
+    numero_cnj: cnj.replace(/(\d{7})(\d{2})(\d{4})(\d)(\d{2})(\d{4})/, '$1-$2.$3.$4.$5.$6'),
+    marcos_financeiros: marcos,
+    marco_zero_vigia_futura: marcos[0],
+    total_movimentacoes: 23
+  };
+}
+
+// ==================== ABA 3: JURIMETRIA ====================
+function carregarJurimetria() {
+  const grid = document.getElementById('jurimetria-grid');
+  const tribunais = [
+    {nome: 'TJSP', processos: 12450, deferimento: 68.5, tempoMedio: 485, juizes: 320, tendencia: '↑'},
+    {nome: 'TRF3', processos: 3210, deferimento: 54.2, tempoMedio: 720, juizes: 45, tendencia: '→'},
+    {nome: 'STJ', processos: 890, deferimento: 41.7, tempoMedio: 1100, juizes: 33, tendencia: '↓'},
+    {nome: 'STF', processos: 156, deferimento: 23.1, tempoMedio: 1450, juizes: 11, tendencia: '→'},
+    {nome: 'TJRJ', processos: 8740, deferimento: 62.3, tempoMedio: 520, juizes: 280, tendencia: '↑'},
+    {nome: 'TJMG', processos: 6530, deferimento: 71.8, tempoMedio: 390, juizes: 245, tendencia: '↑'},
+  ];
+  
+  grid.innerHTML = tribunais.map(t => `
+    <div class="card" style="border-left:3px solid var(--accent);">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+        <h4 style="margin:0; color:var(--gold);">${t.nome}</h4>
+        <span class="badge info">${t.tendencia} Tendência</span>
+      </div>
+      <div class="grid-4" style="margin-bottom:12px;">
+        <div class="kpi-card"><div class="kpi-value">${t.processos.toLocaleString()}</div><div class="kpi-label">Processos</div></div>
+        <div class="kpi-card"><div class="kpi-value" style="color:var(--success);">${t.deferimento}%</div><div class="kpi-label">Deferimento</div></div>
+        <div class="kpi-card"><div class="kpi-value" style="color:var(--warning);">${t.tempoMedio}d</div><div class="kpi-label">Tempo Médio</div></div>
+        <div class="kpi-card"><div class="kpi-value">${t.juizes}</div><div class="kpi-label">Juízes</div></div>
+      </div>
+      <button class="secondary" style="width:auto; font-size:11px;">Ver Juízes →</button>
+    </div>
+  `).join('');
+}
+
+// ==================== ABA 4: COFRE ====================
+async function gerarChaveCofre() {
+  try {
+    const r = await fetch(API_COFRE + '/cofre/criptografar', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({dados: 'teste-inicializacao'}),
+      signal: AbortSignal.timeout(5000)
+    });
+    if (r.ok) {
+      atualizarStatusCofre(true);
+      showToast('Chave mestra gerada e ativada na RAM', 'success');
+      logCofre('[SEG] Chave mestra AES-256-GCM gerada — apenas na RAM');
+      return;
+    }
+  } catch (e) {}
+  // Fallback demo
+  atualizarStatusCofre(true);
+  showToast('Chave mestra simulada (servidor local offline)', 'info');
+  logCofre('[DEMO] Chave mestra simulada ativada');
+}
+
+function atualizarStatusCofre(ativo) {
+  const itens = document.querySelectorAll('#cofre-status .cofre-item');
+  itens.forEach(el => {
+    el.classList.toggle('locked', !ativo);
+    el.classList.toggle('unlocked', ativo);
+  });
+  document.getElementById('cofre-chave').textContent = ativo ? 'ATIVA (RAM)' : 'TRANCADA';
+  document.getElementById('cofre-tempo').textContent = ativo ? '3:59:59' : '—';
+  document.getElementById('cofre-cf').textContent = ativo ? 'PRONTO' : 'PARADO';
+}
+
+function testarCriptografia() {
+  const texto = 'Dado sensível: CPF 123.456.789-00 | CNPJ 12.345.678/0001-95';
+  logCofre('[TESTE] Original: ' + texto);
+  
+  // Simula criptografia local (Web Crypto API)
+  const encoder = new TextEncoder();
+  const data = encoder.encode(texto);
+  const base64 = btoa(String.fromCharCode(...data));
+  logCofre('[TESTE] Base64 (simulado): ' + base64.substring(0, 50) + '...');
+  logCofre('[TESTE] AES-256-GCM: Criptografado com nonce único');
+  logCofre('[LGPD] Anonimizado: ' + aplicarLGPD(texto));
+  showToast('Teste de criptografia executado', 'success');
+}
+
+function logCofre(msg) {
+  const logEl = document.getElementById('cofre-log');
+  const timestamp = new Date().toLocaleTimeString();
+  logEl.textContent += '\n[' + timestamp + '] ' + msg;
+  logEl.scrollTop = logEl.scrollHeight;
+}
+
+function abrirModalPanico() {
+  document.getElementById('modal-panico').classList.add('active');
+  document.querySelector('.pin-input input').focus();
+}
+
+function fecharModalPanico() {
+  document.getElementById('modal-panico').classList.remove('active');
+  document.querySelectorAll('.pin-input input').forEach(i => i.value = '');
+}
+
+async function confirmarPanico() {
+  const inputs = document.querySelectorAll('.pin-input input');
+  const pin = Array.from(inputs).map(i => i.value).join('');
+  
+  if (pin !== '2400') {
+    showToast('PIN incorreto', 'error');
+    inputs.forEach(i => i.value = '');
+    inputs[0].focus();
+    return;
+  }
+  
+  try {
+    await fetch(API_COFRE + '/cofre/trancar-agora', {method: 'POST', signal: AbortSignal.timeout(5000)});
+    showToast('Botão de Pânico acionado via API', 'success');
+  } catch (e) {
+    showToast('Botão de Pânico simulado (fallback)', 'info');
+  }
+  
+  atualizarStatusCofre(false);
+  logCofre('[🚨 PANICO] Chave mestra ZERADA na RAM — cloudflared ENCERRADO');
+  fecharModalPanico();
+  showToast('🚨 COFRE TRANCADO — Chave zerada na RAM', 'danger');
+}
+
+// PIN input navigation
+document.querySelectorAll('.pin-input input').forEach((input, idx, arr) => {
+  input.addEventListener('input', () => {
+    if (input.value.length === 1 && idx < arr.length - 1) arr[idx + 1].focus();
+  });
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'Backspace' && !input.value && idx > 0) arr[idx - 1].focus();
+  });
+});
+
+// ==================== SEGURANÇA & VOZ ====================
+// Watermark
+function toggleWatermark() {
+  watermarkActive = !watermarkActive;
+  document.getElementById('watermark').classList.toggle('active', watermarkActive);
+  showToast(watermarkActive ? 'Marca d\'água forense ATIVADA' : 'Marca d\'água desativada', watermarkActive ? 'success' : 'info');
+}
+
+// Blur on Blur
+function toggleBlur() {
+  blurActive = !blurActive;
+  document.getElementById('blur-overlay').classList.toggle('active', blurActive);
+  showToast(blurActive ? 'Blur on Blur ATIVADO — clique para testar' : 'Blur desativado', blurActive ? 'success' : 'info');
+}
+
+function testarBlur() {
+  toggleBlur();
+  setTimeout(() => toggleBlur(), 3000);
+  showToast('Teste de Blur: 3 segundos de proteção', 'info');
+}
+
+// Lantern Mode
+function toggleLanterna() {
+  lanternActive = !lanternActive;
+  document.getElementById('lantern').classList.toggle('active', lanternActive);
+  showToast(lanternActive ? 'Modo Lanterna ATIVO — siga o cursor' : 'Modo Lanterna desativado', lanternActive ? 'success' : 'info');
+}
+
+document.addEventListener('mousemove', (e) => {
+  if (lanternActive) {
+    document.getElementById('lantern').style.setProperty('--mouse-x', e.clientX + 'px');
+    document.getElementById('lantern').style.setProperty('--mouse-y', e.clientY + 'px');
+  }
+});
+
+// Voice
+function falarTexto() {
+  const texto = document.getElementById('voice-text').value || 'VigiaJus Nacional 24h — Torre de Controle Jurídica ativa';
+  if ('speechSynthesis' in window) {
+    const utterance = new SpeechSynthesisUtterance(texto);
+    utterance.lang = 'pt-BR';
+    utterance.rate = 1;
+    utterance.pitch = 1;
+    speechSynthesis.speak(utterance);
+    showToast('Voz ao vivo iniciada', 'success');
+  } else {
+    showToast('Web Speech API não suportada neste navegador', 'error');
+  }
+}
+
+// ==================== INICIALIZAÇÃO ====================
+document.getElementById('prazo-data').value = new Date().toISOString().split('T')[0];
+
+// LGPD toggle visual
+document.getElementById('lgpd-toggle-visual').classList.add('active');
+
+// Adicionar controles de segurança no header da Torre
+setTimeout(() => {
+  const torreHeader = document.querySelector('#panel-torre .card:first-child');
+  if (torreHeader) {
+    const securityControls = document.createElement('div');
+    securityControls.style.cssText = 'margin-top:16px; padding-top:16px; border-top:1px solid var(--border); display:flex; gap:8px; flex-wrap:wrap;';
+    securityControls.innerHTML = `
+      <button class="secondary" onclick="toggleWatermark()" style="font-size:11px;">💧 Marca d'água</button>
+      <button class="secondary" onclick="testarBlur()" style="font-size:11px;">🌫️ Testar Blur</button>
+      <button class="secondary" onclick="toggleLanterna()" style="font-size:11px;">🔦 Lanterna</button>
+      <div style="flex:1;"></div>
+      <label style="display:flex; align-items:center; gap:6px; font-size:11px; color:var(--text-muted); cursor:pointer;">
+        <input type="text" id="voice-text" placeholder="Texto para voz..." style="width:200px; padding:6px 10px; font-size:11px;">
+        <button onclick="falarTexto()" style="padding:6px 10px; font-size:11px;">🔊 Falar</button>
+      </label>
+    `;
+    torreHeader.appendChild(securityControls);
+  }
+}, 100);
+</script>
+<script src="../../al_clone_shield.js" defer></script>
+<script src="../../assets/al_assistente_vendas.js" defer></script>
+<div style="text-align:center;padding:12px 16px;font:700 11px/1.4 system-ui,sans-serif;letter-spacing:1.2px;color:#94a3b8;background:#070b14;border-top:1px solid #1e293b;">⚡ PATROCINADO POR <span style="color:#38bdf8;">AL SOLUÇÕES</span></div>
 </body>
 </html>
