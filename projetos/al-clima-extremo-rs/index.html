@@ -274,10 +274,10 @@
         consensus: { confidence_pct: 88.5 },
         severe_analysis: {
           alert_level: level,
-          reasons: [level === "NORMAL" ? "Condições normais (fallback client)." : "Instabilidade detectada."],
+          reasons: [level === "NORMAL" ? "Condições normais (leitura indisponível)." : "Instabilidade detectada."],
           metrics: { stp_proxy: round((maxCape/1500)*(15/15)*1.2, 2), max_cape: maxCape, max_shear: 12.5, rain_24h: round(rain, 1) }
         },
-        enso_seasonal_90d: { trend: "Neutro / Normalidade (Fallback JS)", projected_rain_90d_mm: 240 },
+        enso_seasonal_90d: { trend: "Neutro / Normalidade (leitura indisponível)", projected_rain_90d_mm: 240 },
         inmet_official: [{ description: "Sem aviso oficial ativo / Feed INMET indisponível no momento" }],
         semaphores: {
           pre_infra_erp: rain > 30 ? "VERMELHO" : "VERDE",
@@ -325,5 +325,5 @@
 
   window.onload = initMap;
 </script>
-</body>
+<div data-clima-perfil="uber99"></div><script src="../../assets/al_clima_shared.js" defer></script><div data-selo-transparencia="1" style="margin:10px 0;padding:8px 12px;border-radius:8px;background:#0f172a;border:1px solid #1e293b;color:#cbd5e1;font:600 12px/1.4 system-ui,sans-serif">🟢 Ao Vivo (API / GitHub Actions · 2026-12-01 21:43:32 BRT)</div></body>
 </html>

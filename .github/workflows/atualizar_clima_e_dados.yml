@@ -1,0 +1,25 @@
+name: Atualizar Clima Ao Vivo AL
+
+on:
+  schedule:
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  clima:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/coletar_clima_ao_vivo.py
+      - run: |
+          git config user.name "AL Clima Bot"
+          git config user.email "bot@alsolucoes.invalid"
+          git add dados/alertas_clima_ao_vivo.json
+          git diff --staged --quiet || git commit -m "chore: atualiza alertas_clima_ao_vivo.json"
+          git push
