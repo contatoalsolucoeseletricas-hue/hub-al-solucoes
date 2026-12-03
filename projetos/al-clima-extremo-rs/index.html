@@ -321,16 +321,35 @@ async function loadLocation(lat, lon, city, state) {
   const omUrl = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,apparent_temperature,relative_humidity_2m,precipitation,weather_code,surface_pressure,wind_speed_10m,wind_gusts_10m&hourly=temperature_2m,precipitation_probability,precipitation,weather_code,surface_pressure,cape,wind_speed_10m,wind_speed_120m,wind_gusts_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum&minutely_15=precipitation,weather_code,wind_gusts_10m&models=ecmwf_ifs025,gfs_seamless,icon_seamless&timezone=auto`;
   const aqiUrl = `https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${lat}&longitude=${lon}&current=european_aqi,pm2_5`;
 
+  // R148: busca com tempo limite para nunca deixar a pagina presa no banner
+  const buscarJSON = (url, tentativas = 2) => {
+    const comTimeout = () => {
+      const ctl = new AbortController();
+      const t = setTimeout(() => ctl.abort(), 12000);
+      return fetch(url, { cache: 'no-store', signal: ctl.signal })
+        .then(r => r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status)))
+        .finally(() => clearTimeout(t));
+    };
+    return comTimeout().catch(err => {
+      if (tentativas > 1) return buscarJSON(url, tentativas - 1);
+      throw err;
+    });
+  };
+
   const [omRes, aqiRes, jsonRes] = await Promise.allSettled([
-    fetch(omUrl).then(r => r.ok ? r.json() : Promise.reject(r.status)),
-    fetch(aqiUrl).then(r => r.ok ? r.json() : Promise.reject(r.status)),
-    fetch('../../dados/alertas_clima_ao_vivo.json').then(r => r.ok ? r.json() : Promise.reject(r.status))
+    buscarJSON(omUrl),
+    buscarJSON(aqiUrl),
+    buscarJSON('../../dados/alertas_clima_ao_vivo.json')
   ]);
 
   if (omRes.status !== 'fulfilled') {
     const ab = document.getElementById('alert-box');
     ab.className = 'alert-banner alert-INDISP';
     ab.innerText = '⚠️ Feed indisponível — não foi possível confirmar alertas na Open-Meteo.';
+    const gd = document.getElementById('gc-desc');
+    if (gd && /Aguardando Open-Meteo/i.test(gd.innerText)) {
+      gd.innerText = 'Open-Meteo não respondeu. Toque em uma cidade ou use a busca para tentar novamente.';
+    }
     return;
   }
 
