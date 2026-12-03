@@ -12,6 +12,24 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet" />
     <title>Pré Infra — Sistema Integrado</title>
+    <base href="./">
+    <script>
+      // R146: define o basename do React Router conforme o subpasta no GitHub Pages.
+      // Sem reescrever a URL: o app roda em /projetos/pre-infra-erp/ e o Router enxerga "/".
+      (function () {
+        try {
+          var parts = window.location.pathname.split('/').filter(Boolean);
+          var base = '';
+          var ip = parts.indexOf('projetos');
+          if (ip >= 0 && parts.length > ip + 1) {
+            base = '/' + parts.slice(0, ip + 2).join('/');
+          }
+          window.__AL_BASE__ = base || '/';
+        } catch (e) { window.__AL_BASE__ = '/'; }
+      })();
+    </script>
+    <!-- R146: deep-link do GitHub Pages (404.html manda a rota no hash) -->
+    <script src="../../assets/al_spa_deeplink.js"></script>
     <script type="module" crossorigin src="./assets/main-gnpwgveJ.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/vendor-CjA6uO8Q.js">
     <link rel="modulepreload" crossorigin href="./assets/vendor-react-gizeiZTa.js">

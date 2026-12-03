@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AL Solucoes - Redirecionando...</title>
+<script>
+// Reconhece o projeto SPA a partir da URL pedida e leva para a pasta dele,
+// guardando o caminho original em #<rota> para o React restaura-lo.
+(function () {
+  var path = location.pathname;
+  var m = path.match(/\/projetos\/([^\/]+)(\/.*)?$/);
+  if (!m) { return; }                    // nao e rota de projeto: fica aqui
+  var slug = m[1];
+  var resto = m[2] || "/";
+  // so reescreve os SPAs que tem roteador proprio
+  var SPAS = ["pre-infra-erp", "agrotrust-dashboard",
+              "al-enterprise-multi-completo", "al-enterprise-modulo-fiscal"];
+  if (SPAS.indexOf(slug) === -1) { return; }
+  var base = path.slice(0, path.indexOf("/projetos/" + slug) + ("/projetos/" + slug).length);
+  location.replace(base + "/#" + resto);
+})();
+</script>
+</head>
+<body style="background:#0b0f17;color:#e2e8f0;font-family:system-ui,sans-serif;padding:32px">
+<p>Redirecionando para a aplicacao...</p>
+</body>
+</html>

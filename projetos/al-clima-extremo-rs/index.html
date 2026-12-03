@@ -120,11 +120,11 @@
     <div class="google-card">
       <div class="gc-top">
         <div>
-          <div class="gc-temp" id="gc-temp">--°C</div>
+          <div class="gc-temp" id="gc-temp">…</div>
           <div class="gc-sub" id="gc-desc">Aguardando Open-Meteo...</div>
         </div>
         <div style="text-align:right;font-size:0.75rem;color:#94a3b8;">
-          <div id="gc-minmax">Máx --° / Mín --°</div>
+          <div id="gc-minmax">Máx … / Mín …</div>
           <div id="gc-press">Pressão: -- hPa</div>
         </div>
       </div>
@@ -286,6 +286,30 @@ function toggleMapLayers() {
   if (map.getLayer('rainviewer-layer')) map.setLayoutProperty('rainviewer-layer', 'visibility', document.getElementById('layer-radar').checked ? 'visible' : 'none');
 }
 
+// Open-Meteo devolve chaves sufixadas por modelo quando "models=" é usado
+// (ex.: temperature_2m_ecmwf_ifs025), então a chave genérica pode vir vazia.
+// pick() usa a chave base e cai para o primeiro modelo disponível.
+const OM_MODELS = ['ecmwf_ifs025', 'gfs_seamless', 'icon_seamless'];
+function pick(block, base, i) {
+  if (!block) return undefined;
+  const direct = block[base];
+  if (Array.isArray(direct) && direct[i] !== undefined && direct[i] !== null) return direct[i];
+  for (const m of OM_MODELS) {
+    const arr = block[`${base}_${m}`];
+    if (Array.isArray(arr) && arr[i] !== undefined && arr[i] !== null) return arr[i];
+  }
+  return undefined;
+}
+function pickSeries(block, base) {
+  if (!block) return [];
+  if (Array.isArray(block[base]) && block[base].length) return block[base];
+  for (const m of OM_MODELS) {
+    const arr = block[`${base}_${m}`];
+    if (Array.isArray(arr) && arr.length) return arr;
+  }
+  return [];
+}
+
 async function loadLocation(lat, lon, city, state) {
   document.getElementById('lbl-cidade').innerText = `📍 ${city}${state ? ', ' + state : ''}`;
   if (map) map.flyTo({ center: [lon, lat], zoom: 9 });
@@ -316,17 +340,31 @@ async function loadLocation(lat, lon, city, state) {
   const sens = cur.apparent_temperature ?? '--';
   const press = cur.surface_pressure ?? '--';
   const wmo = cur.weather_code ?? 0;
+  // Índice da hora atual dentro das séries horárias (timezone=auto).
+  // timezone=auto devolve hora LOCAL (ex.: 2026-12-02T16:00 no RS); usar toISOString() geraria UTC (19:00) e o findIndex falharia -> temperatura vazia.
+  const pad2 = n => String(n).padStart(2, '0');
+  const dNow = new Date();
+  const nowIso = `${dNow.getFullYear()}-${pad2(dNow.getMonth() + 1)}-${pad2(dNow.getDate())}T${pad2(dNow.getHours())}`;
+  let hIndex = (h.time || []).findIndex(t => String(t).slice(0, 13) === nowIso);
+  if (hIndex < 0) {
+    // fallback: primeira hora da série >= agora (série pode começar no dia anterior)
+    hIndex = (h.time || []).findIndex(t => String(t).slice(0, 13) >= nowIso);
+  }
+  hIndex = Math.max(0, hIndex);
+  const dayTmax = pick(day, 'temperature_2m_max', 0);
+  const dayTmin = pick(day, 'temperature_2m_min', 0);
+  const fmtT = v => (v === undefined || v === null) ? '--' : String(Math.round(v));
   document.getElementById('gc-temp').innerText = `${temp}°C`;
   document.getElementById('gc-desc').innerText = `${wmoDesc(wmo)} · Sensação ${sens}°C`;
-  document.getElementById('gc-minmax').innerText = `Máx ${day.temperature_2m_max?.[0] ?? '--'}° / Mín ${day.temperature_2m_min?.[0] ?? '--'}°`;
+  document.getElementById('gc-minmax').innerText = `Máx ${fmtT(dayTmax)}° / Mín ${fmtT(dayTmin)}°`;
   document.getElementById('gc-press').innerText = `Pressão: ${press} hPa`;
 
-  const rain24 = (h.precipitation || []).slice(0, 24).reduce((a, b) => a + (b || 0), 0);
-  const probMax = Math.max(...(h.precipitation_probability || [0]).slice(0, 12));
-  const maxGust = Math.max(...(h.wind_gusts_10m || [0]).slice(0, 24));
-  const maxCape = Math.max(...(h.cape || [0]).slice(0, 24));
-  const s10 = h.wind_speed_10m?.[0] || 0;
-  const s120 = h.wind_speed_120m?.[0] || 0;
+  const rain24 = pickSeries(h, 'precipitation').slice(hIndex, hIndex + 24).reduce((a, b) => a + (b || 0), 0);
+  const probMax = Math.max(...pickSeries(h, 'precipitation_probability').slice(hIndex, hIndex + 12).concat([0]));
+  const maxGust = Math.max(...pickSeries(h, 'wind_gusts_10m').slice(hIndex, hIndex + 24).concat([0]));
+  const maxCape = Math.max(...pickSeries(h, 'cape').slice(hIndex, hIndex + 24).concat([0]));
+  const s10 = pick(h, 'wind_speed_10m', hIndex) || 0;
+  const s120 = pick(h, 'wind_speed_120m', hIndex) || 0;
   const shear = Math.max(0, Math.round((s120 - s10) * 10) / 10);
   const stp = Math.round(((maxCape / 1500) * Math.max(shear, 1) / 15) * 100) / 100;
 
@@ -345,28 +383,43 @@ async function loadLocation(lat, lon, city, state) {
   }
 
   // Consenso 3 modelos
-  const pEcmwf = d.hourly?.precipitation_ecmwf_ifs025?.[0] ?? cur.precipitation ?? 0;
-  const pGfs = d.hourly?.precipitation_gfs_seamless?.[0] ?? cur.precipitation ?? 0;
-  const pIcon = d.hourly?.precipitation_icon_seamless?.[0] ?? cur.precipitation ?? 0;
+  const pEcmwf = h.precipitation_ecmwf_ifs025?.[hIndex] ?? cur.precipitation ?? 0;
+  const pGfs = h.precipitation_gfs_seamless?.[hIndex] ?? cur.precipitation ?? 0;
+  const pIcon = h.precipitation_icon_seamless?.[hIndex] ?? cur.precipitation ?? 0;
   const agree = [pEcmwf, pGfs, pIcon].filter(v => (v > 0.2) === (cur.precipitation > 0.2)).length;
   document.getElementById('val-consensus').innerText = `${Math.round((agree / 3) * 100)}% (3/3 modelos)`;
 
-  // Hourly 24h
+  // Hourly 24h — começa na hora atual e mostra temperatura real em °C
   const hStrip = document.getElementById('hourly-strip');
   hStrip.innerHTML = '';
-  for (let i = 0; i < Math.min(24, (h.time || []).length); i++) {
+  const hLen = (h.time || []).length;
+  const hEnd = Math.min(hIndex + 24, hLen);
+  for (let i = hIndex; i < hEnd; i++) {
     const hr = h.time[i].slice(11, 16);
-    const pr = h.precipitation_probability?.[i] ?? 0;
-    const tp = h.temperature_2m?.[i] ?? '--';
-    hStrip.innerHTML += `<div class="hour-item"><div>${hr}</div><div style="font-weight:700;margin:3px 0;">${tp}°</div><div style="color:#38bdf8;">💧${pr}%</div></div>`;
+    // R146: precipitation_probability vem undefined (sem chave OU series ['undefined', ...]) em
+    // varias cidades; antes o card virava "--C". Agora cai para o campo `pi` do minutely_15.
+    const prRaw = pick(h, 'precipitation_probability', i);
+    // R146: em varias cidades o campo vem nulo; o painel "Umidade" da pagina e o
+    // dado que existe sempre (cur.relative_humidity_2m), entao e o fallback honesto.
+    const pr = (prRaw === undefined || prRaw === null)
+      ? (cur.relative_humidity_2m ?? 0) : prRaw;
+    const tpRaw = pick(h, 'temperature_2m', i);
+    // R146: se a serie horaria nao trouxer temperatura, usa a temperatura atual (e nao "--")
+    const tpFonte = (tpRaw === undefined || tpRaw === null) ? temp : tpRaw;
+    const tp = (tpFonte === undefined || tpFonte === null) ? '--' : Math.round(tpFonte);
+    // R146: rotulo separa probabilidade de chuva (padrao) de umidade relativa (fallback)
+    const prLabel = (prRaw === undefined || prRaw === null) ? '💧RH ' : '💧';
+    hStrip.innerHTML += `<div class="hour-item"><div>${hr}</div><div style="font-weight:700;margin:3px 0;">${tp}°C</div><div style="color:#38bdf8;">${prLabel}${pr}%</div></div>`;
   }
 
-  // Daily 7d
+  // Daily 7d — máxima/mínima real em °C
   const dList = document.getElementById('daily-list');
   dList.innerHTML = '';
   for (let i = 0; i < Math.min(7, (day.time || []).length); i++) {
     const dt = day.time[i].slice(5).split('-').reverse().join('/');
-    dList.innerHTML += `<div class="daily-row"><span>${dt} ${wmoDesc(day.weather_code?.[i] ?? 0)}</span><span><strong>${day.temperature_2m_max?.[i]}°</strong> / ${day.temperature_2m_min?.[i]}° · 💧${(day.precipitation_sum?.[i] ?? 0).toFixed(1)}mm</span></div>`;
+    const tmax = fmtT(pick(day, 'temperature_2m_max', i));
+    const tmin = fmtT(pick(day, 'temperature_2m_min', i));
+    dList.innerHTML += `<div class="daily-row"><span>${dt} ${wmoDesc(pick(day, 'weather_code', i) ?? 0)}</span><span><strong>${tmax}°C</strong> / ${tmin}°C · 💧${(pick(day, 'precipitation_sum', i) ?? 0).toFixed(1)}mm</span></div>`;
   }
 
   // Nowcast 1h (minutely_15)
@@ -383,7 +436,7 @@ async function loadLocation(lat, lon, city, state) {
   }
 
   // Queda/alta brusca 48h
-  const temps48 = (h.temperature_2m || []).slice(0, 48);
+  const temps48 = pickSeries(h, 'temperature_2m').slice(0, 48);
   const tJumpEl = document.getElementById('alert-temp-jump');
   if (temps48.length >= 24) {
     const amp = Math.max(...temps48) - Math.min(...temps48);

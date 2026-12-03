@@ -13,7 +13,25 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js">
+  function openLoginModalDrone() {
+    const m = document.getElementById('modalLoginDrone');
+    if (m) {
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+  }
+  function closeLoginModalDrone() {
+    const m = document.getElementById('modalLoginDrone');
+    if (m) {
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+  }
+  window.openLoginModalDrone = openLoginModalDrone;
+  window.closeLoginModalDrone = closeLoginModalDrone;
+
+</script>
 <script src="https://cdn.tailwindcss.com"></script>
 
 <script>
@@ -62,7 +80,8 @@ body {
   overflow-x: hidden;
 }
 #app {
-  max-width: 440px;
+  width: 100%;
+  max-width: 1200px;
   margin: 0 auto;
   min-height: 100vh;
   display: flex;
@@ -70,6 +89,11 @@ body {
   background: var(--bg-primary);
   position: relative;
   box-shadow: 0 0 60px rgba(0,0,0,0.9);
+}
+@media (max-width: 640px) {
+  #app {
+    max-width: 440px;
+  }
 }
 ::-webkit-scrollbar { width: 0; height: 0; }
 .card {
@@ -84,7 +108,7 @@ body {
   left: 50%;
   transform: translateX(-50%);
   width: 100%;
-  max-width: 440px;
+  max-width: 1200px;
   background: rgba(2, 6, 23, 0.95);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
@@ -227,8 +251,6 @@ button, input, select, a { touch-action: manipulation; }
 .hud-ladder::before { left: 0; }
 .hud-ladder::after { right: 0; }
 </style>
-<link rel="icon" type="image/png" href="favicon_AL.png">
-<link rel="apple-touch-icon" href="favicon_AL_192.png">
 </head>
 
 <body class="antialiased">
@@ -252,6 +274,10 @@ button, input, select, a { touch-action: manipulation; }
         </div>
         <div>
           <div class="flex items-center gap-1.5">
+        <button onclick="openLoginModalDrone()" class="flex items-center gap-1.5 text-[11px] font-bold bg-cyan-500 hover:bg-cyan-400 text-slate-950 px-2.5 py-1.5 rounded-lg active:scale-95 transition shadow-md shadow-cyan-500/20">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+          <span id="txtBtnLoginDrone">Portal B2B / Login</span>
+        </button>
             <span class="font-extrabold text-base tracking-tight text-white">DRONE<span class="text-cyan-400">HUB</span></span>
             <span class="text-[9px] font-mono font-bold bg-cyan-950 text-cyan-300 border border-cyan-800 px-1.5 py-0.5 rounded uppercase">PAN-AM V6</span>
           </div>
@@ -282,6 +308,154 @@ button, input, select, a { touch-action: manipulation; }
 
   <!-- ================= CONTEÚDO PRINCIPAL (COM SCROLL) ================= -->
   <main id="mainScroll" class="flex-1 overflow-y-auto pb-28 px-3.5 pt-3">
+
+    <!-- ======================================================= -->
+    <!-- HERO B2B CORPORATIVO + SELOS ANAC / DECEA / RETA (Doc 110) -->
+    <!-- ======================================================= -->
+    <div class="space-y-4 mb-4">
+      <!-- HERO B2B (Fusão Horus + DroneDeploy + XMobots) -->
+      <div class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-slate-950 via-slate-900 to-cyan-950/80 border border-cyan-500/40 p-4 sm:p-6 shadow-xl">
+        <div class="absolute -right-16 -top-16 w-60 h-60 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="space-y-3 relative z-10">
+          <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-cyan-500/10 border border-cyan-400/30 text-cyan-300 text-[10px] font-mono font-bold">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            OPERAÇÕES AÉREAS HOMOLOGADAS · RAIO 50 KM CANOAS &amp; POA
+          </div>
+
+          <h2 class="text-xl sm:text-2xl font-black text-white tracking-tight leading-snug">
+            Engenharia Aérea B2B com <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-teal-300">Conformidade Regulamentar Total</span>
+          </h2>
+
+          <p class="text-xs text-slate-300 leading-relaxed max-w-2xl">
+            Aerolevantamentos topográficos com precisão centimétrica, inspeções termográficas radiométricas e acompanhamento técnico de obras civis e industriais.
+          </p>
+
+          <!-- 3 Selos de Autoridade Aeronáutica -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
+            <div class="p-2.5 rounded-xl bg-slate-900/90 border border-cyan-500/20 flex items-center gap-2.5">
+              <span class="text-xl">🛡️</span>
+              <div>
+                <div class="text-[11px] font-bold text-white">ANAC SISANT</div>
+                <div class="text-[9px] text-cyan-300">Aeronaves 100% Homologadas</div>
+              </div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-slate-900/90 border border-cyan-500/20 flex items-center gap-2.5">
+              <span class="text-xl">🛰️</span>
+              <div>
+                <div class="text-[11px] font-bold text-white">DECEA SARPAS</div>
+                <div class="text-[9px] text-cyan-300">Voo Aprovado pelo COMAER</div>
+              </div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-slate-900/90 border border-cyan-500/20 flex items-center gap-2.5">
+              <span class="text-xl">⚖️</span>
+              <div>
+                <div class="text-[11px] font-bold text-white">Seguro RETA Ativo</div>
+                <div class="text-[9px] text-cyan-300">Apólice Aeronáutica Obrigatória</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ÁREA RESTRITA B2B DO CLIENTE (Exibida dinamicamente após Login) -->
+      <div id="areaRestritaClienteDrone" class="hidden rounded-2xl bg-slate-950 border-2 border-cyan-400 p-4 sm:p-5 shadow-2xl space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-cyan-500/30">
+          <div>
+            <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[10px] font-mono">
+              <span>●</span> Sessão Corporativa B2B Ativa
+            </div>
+            <h3 class="text-base sm:text-lg font-bold text-white mt-1">Portal do Cliente B2B &amp; Downloads de Missões</h3>
+            <p id="userIdentidadeDrone" class="text-[10px] text-cyan-300 font-mono">Conectado: cliente.teste@alsolucoes.com.br · Acesso Diretor Técnico</p>
+          </div>
+          <button onclick="fazerLogoutDrone()" class="px-3 py-1.5 rounded-xl bg-rose-500/20 border border-rose-500/40 text-rose-300 text-xs font-bold hover:bg-rose-500/30 transition">
+            Sair do Portal
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <div class="p-3 rounded-xl bg-slate-900 border border-slate-800 space-y-1.5">
+            <div class="text-[9px] font-mono text-cyan-400 uppercase">MISSÃO #DRN-2026-44</div>
+            <div class="text-xs font-bold text-white">Ortomosaico &amp; Topografia Canoas</div>
+            <p class="text-[10px] text-slate-300">Área de 35 hectares. Resolução GSD 1.8 cm/px. Curvas de nível 0.5m.</p>
+            <div class="pt-1">
+              <button onclick="alert('Download do GeoTIFF e Nuvem LAS iniciado!')" class="w-full py-1.5 rounded-lg bg-cyan-500/20 border border-cyan-400/40 text-cyan-300 text-[10px] font-bold hover:bg-cyan-500/30">
+                Baixar GeoTIFF / LAS (2.4 GB)
+              </button>
+            </div>
+          </div>
+
+          <div class="p-3 rounded-xl bg-slate-900 border border-slate-800 space-y-1.5">
+            <div class="text-[9px] font-mono text-cyan-400 uppercase">MISSÃO #DRN-2026-52</div>
+            <div class="text-xs font-bold text-white">Termografia Usina Solar POA</div>
+            <p class="text-[10px] text-slate-300">Inspeção infravermelha com Mavic 3 Thermal. 42 painéis com anomalia térmica.</p>
+            <div class="pt-1">
+              <button onclick="alert('Download do Laudo Radiométrico em PDF iniciado!')" class="w-full py-1.5 rounded-lg bg-cyan-500/20 border border-cyan-400/40 text-cyan-300 text-[10px] font-bold hover:bg-cyan-500/30">
+                Baixar Laudo Termográfico (PDF)
+              </button>
+            </div>
+          </div>
+
+          <div class="p-3 rounded-xl bg-slate-900 border border-slate-800 space-y-1.5">
+            <div class="text-[9px] font-mono text-cyan-400 uppercase">AUTORIZAÇÃO DE VOO</div>
+            <div class="text-xs font-bold text-white">Protocolo SARPAS Aprovado</div>
+            <p class="text-[10px] text-slate-300">Protocolo COMAER nº SARP-2026-9912. Raio 1.500m até 120m AGL.</p>
+            <div class="pt-1">
+              <button onclick="alert('Certificado SARPAS COMAER exibido!')" class="w-full py-1.5 rounded-lg bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[10px] font-bold hover:bg-emerald-500/30">
+                Ver Autorização DECEA
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- GALERIA VISUAL B2B 'O QUE VOCÊ RECEBE' -->
+      <div class="rounded-2xl bg-slate-900/90 border border-cyan-500/20 p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <div>
+            <span class="text-[9px] font-mono font-bold text-cyan-400 uppercase tracking-wider">Entregáveis de Alta Precisão</span>
+            <h3 class="text-sm sm:text-base font-extrabold text-white">Galeria Visual: O Que Você Recebe</h3>
+          </div>
+          <span class="text-[10px] text-slate-400 font-mono">Padrão Horus &amp; DroneDeploy</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <!-- Card 1: Ortomosaico -->
+          <div class="rounded-xl bg-slate-950 border border-slate-800 p-3 space-y-2">
+            <div class="h-28 rounded-lg bg-gradient-to-br from-emerald-950/60 to-cyan-950/60 border border-cyan-500/30 flex flex-col items-center justify-center p-3 text-center">
+              <span class="text-2xl">🗺️</span>
+              <span class="text-xs font-bold text-cyan-300 mt-1">Ortomosaico GSD &lt; 2cm</span>
+              <span class="text-[9px] text-slate-400">GeoTIFF, LAS e Curvas DWG</span>
+            </div>
+            <div class="text-xs font-bold text-white">1. Mapeamento Topográfico</div>
+            <p class="text-[10px] text-slate-300 leading-tight">Mosaico ortorretificado georreferenciado em coordenadas SIRGAS2000 UTM, pronto para cálculo de terraplenagem.</p>
+          </div>
+
+          <!-- Card 2: Termografia -->
+          <div class="rounded-xl bg-slate-950 border border-slate-800 p-3 space-y-2">
+            <div class="h-28 rounded-lg bg-gradient-to-br from-amber-950/60 to-rose-950/60 border border-rose-500/30 flex flex-col items-center justify-center p-3 text-center">
+              <span class="text-2xl">🔥</span>
+              <span class="text-xs font-bold text-rose-300 mt-1">Termografia Radiométrica</span>
+              <span class="text-[9px] text-slate-400">Hotspots, Infiltrações &amp; Painéis</span>
+            </div>
+            <div class="text-xs font-bold text-white">2. Inspeção Térmica &amp; Solar</div>
+            <p class="text-[10px] text-slate-300 leading-tight">Detecção milimétrica de células solares inoperantes, sobreaquecimento em cabines primárias e infiltrações em telhados.</p>
+          </div>
+
+          <!-- Card 3: Relatório de Obra -->
+          <div class="rounded-xl bg-slate-950 border border-slate-800 p-3 space-y-2">
+            <div class="h-28 rounded-lg bg-gradient-to-br from-blue-950/60 to-slate-900 border border-blue-500/30 flex flex-col items-center justify-center p-3 text-center">
+              <span class="text-2xl">📊</span>
+              <span class="text-xs font-bold text-blue-300 mt-1">Relatório Técnico PDF</span>
+              <span class="text-[9px] text-slate-400">Cubagem, Cronograma &amp; ART</span>
+            </div>
+            <div class="text-xs font-bold text-white">3. Relatório de Evolução de Obra</div>
+            <p class="text-[10px] text-slate-300 leading-tight">Dossiê executivo ilustrado com fotos 4K em ângulos repetíveis, volumetria de pilhas e comprovação para investidores.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
 
     <!-- ======================================================= -->
     <!-- ABA 1: EXPLORAR (MARKETPLACE DE PILOTOS)                 -->
@@ -969,8 +1143,8 @@ button, input, select, a { touch-action: manipulation; }
 
           <div class="grid grid-cols-2 gap-2">
             <div>
-              <label class="text-[10px] text-slate-400 block mb-1">Cidade Base *</label>
-              <input type="text" id="pCidade" required placeholder="Ex: Campinas" class="w-full bg-slate-900 border border-slate-800 rounded-xl p-2.5 text-slate-100">
+              <label class="text-[10px] text-slate-400 block mb-1">Cidade Base do Piloto *</label>
+              <input type="text" id="pCidade" required value="Canoas" oninput="atualizarCidadesVizinhas(this.value)" placeholder="Ex: Canoas, Porto Alegre, Campinas..." class="w-full bg-slate-900 border border-cyan-500/50 rounded-xl p-2.5 text-slate-100 focus:border-cyan-400 focus:outline-none font-semibold">
             </div>
             <div>
               <label class="text-[10px] text-slate-400 block mb-1">Código ANAC / SISANT</label>
@@ -978,9 +1152,73 @@ button, input, select, a { touch-action: manipulation; }
             </div>
           </div>
 
+          <!-- Módulo Especial Jc: Exibição Automática de Cidades Vizinhas num Raio de ~50 km -->
+          <div id="boxCidadesVizinhas" class="p-3 rounded-xl bg-slate-950/85 border border-cyan-500/40 text-[11px] text-slate-300 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-cyan-400 font-bold text-[10px] flex items-center gap-1.5">
+                <svg class="w-3.5 h-3.5 text-cyan-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                CIDADES VIZINHAS VINCULADAS NO RAIO DE ~50 KM
+              </span>
+              <span id="badgeRaioKm" class="px-2 py-0.5 rounded-full bg-cyan-950 border border-cyan-500/50 text-cyan-300 font-mono text-[9px] font-bold">Raio ~50 km Ativo</span>
+            </div>
+            <p class="text-[10px] text-slate-400 leading-relaxed">
+              Ao selecionar sua cidade-base, a plataforma vincula automaticamente todas as cidades vizinhas em um raio de até 50 km para direcionar missões e clientes locais.
+            </p>
+            <div id="listaCidadesVizinhas" class="flex flex-wrap gap-1.5 pt-1">
+              <!-- Renderizado dinamicamente via JS -->
+            </div>
+          </div>
+
+          <!-- Módulo Especial Jc: Catálogo Oficial DJI com Multi-Seleção de Todos os Modelos -->
           <div>
-            <label class="text-[10px] text-slate-400 block mb-1">Drones / Equipamentos (separados por vírgula) *</label>
-            <input type="text" id="pDrones" required placeholder="Ex: DJI Mavic 3 Enterprise, Matrice 350 RTK" class="w-full bg-slate-900 border border-slate-800 rounded-xl p-2.5 text-slate-100">
+            <div class="flex items-center justify-between mb-1">
+              <label class="text-[10px] text-slate-300 font-bold flex items-center gap-1.5">
+                <svg class="w-3.5 h-3.5 text-cyan-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+                Catálogo Completo DJI — Marque os Drones que Você Possui *
+              </label>
+              <span id="contadorDji" class="text-[9px] text-cyan-400 font-mono font-bold">4 selecionados</span>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-950/85 border border-slate-800 space-y-3 max-h-60 overflow-y-auto">
+              <!-- Enterprise / Topografia RTK -->
+              <div>
+                <span class="text-[9px] font-bold text-cyan-400 uppercase tracking-wider block mb-1">Linha Enterprise, Inspeção &amp; Topografia RTK</span>
+                <div class="grid grid-cols-2 gap-1.5 text-[11px] text-slate-300">
+                  <label class="flex items-center gap-1.5 hover:text-white cursor-pointer"><input type="checkbox" name="pDjiModel" value="DJI Matrice 350 RTK" checked onchange="atualizarContadorDji()" class="accent-cyan-500"> DJI Matrice 350 RTK</label>
+                  <label class="flex items-center gap-1.5 hover:text-white cursor-pointer"><input type="checkbox" name="pDjiModel" value="DJI Matrice 300 RTK" onchange="atualizarContadorDji()" class="accent-cyan-500"> DJI Matrice 300 RTK</label>
+                  <label class="flex items-center gap-1.5 hover:text-white cursor-pointer"><input type="checkbox" name="pDjiModel" value="DJI Matrice 30T" onchange="atualizarContadorDji()" class="accent-cyan-500"> DJI Matrice 30T (Térmico)</label>
+                  <label class="flex items-center gap-1.5 hover:text-white cursor-pointer"><input type="checkbox" name="pDjiModel" value="DJI Mavic 3 Enterprise (M3E)" checked onchange="atualizarContadorDji()" class="accent-cyan-500"> DJI Mavic 3 Enterprise</label>
+                  <label class="flex items-center gap-1.5 hover:text-white cursor-pointer"><input type="checkbox" name="pDjiModel" value="DJI Mavic 3 Thermal (M3T)" onchange="atualizarContadorDji()" class="accent-cyan-500"> DJI Mavic 3 Thermal</label>
+                  <label class="flex items-center gap-1.5 hover:text-white cursor-pointer"><input type="checkbox" name="pDjiModel" value="DJI Mavic 3 Multispectral" onchange="atualizarContadorDji()" class="accent-cyan-500"> DJI Mavic 3 Multispectral</label>
+                  <label class="flex items-center gap-1.5 hover:text-white cursor-pointer"><input type="checkbox" name="pDjiModel" value="DJI Inspire 3 (Cinema 8K)" onchange="atualizarContadorDji()" class="accent-cyan-500"> DJI Inspire 3 (8K)</label>
+                  <label class="flex items-center gap-1.5 hover:text-white cursor-pointer"><input type="checkbox" name="pDjiModel" value="DJI Phantom 4 RTK" onchange="atualizarContadorDji()" class="accent-cyan-500"> DJI Phantom 4 RTK</label>
+                </div>
+              </div>
+
+              <!-- Agrícola / Pulverização -->
+              <div class="pt-2 border-t border-slate-800/80">
+                <span class="text-[9px] font-bold text-emerald-400 uppercase tracking-wider block mb-1">Linha Agrícola &amp; Pulverização (Agras)</span>
+                <div class="grid grid-cols-2 gap-1.5 text-[11px] text-slate-300">
+                  <label class="flex items-center gap-1.5 hover:text-white cursor-pointer"><input type="checkbox" name="pDjiModel" value="DJI Agras T50" onchange="atualizarContadorDji()" class="accent-emerald-500"> DJI Agras T50</label>
+                  <label class="flex items-center gap-1.5 hover:text-white cursor-pointer"><input type="checkbox" name="pDjiModel" value="DJI Agras T40" onchange="atualizarContadorDji()" class="accent-emerald-500"> DJI Agras T40</label>
+                  <label class="flex items-center gap-1.5 hover:text-white cursor-pointer"><input type="checkbox" name="pDjiModel" value="DJI Agras T25" onchange="atualizarContadorDji()" class="accent-emerald-500"> DJI Agras T25</label>
+                  <label class="flex items-center gap-1.5 hover:text-white cursor-pointer"><input type="checkbox" name="pDjiModel" value="DJI Agras T20P" onchange="atualizarContadorDji()" class="accent-emerald-500"> DJI Agras T20P</label>
+                </div>
+              </div>
+
+              <!-- Câmera, Prosumer & FPV -->
+              <div class="pt-2 border-t border-slate-800/80">
+                <span class="text-[9px] font-bold text-amber-400 uppercase tracking-wider block mb-1">Linha Prosumer, Produção Visual &amp; FPV</span>
+                <div class="grid grid-cols-2 gap-1.5 text-[11px] text-slate-300">
+                  <label class="flex items-center gap-1.5 hover:text-white cursor-pointer"><input type="checkbox" name="pDjiModel" value="DJI Mavic 3 Pro" checked onchange="atualizarContadorDji()" class="accent-amber-500"> DJI Mavic 3 Pro</label>
+                  <label class="flex items-center gap-1.5 hover:text-white cursor-pointer"><input type="checkbox" name="pDjiModel" value="DJI Air 3 / Air 3S" onchange="atualizarContadorDji()" class="accent-amber-500"> DJI Air 3 / Air 3S</label>
+                  <label class="flex items-center gap-1.5 hover:text-white cursor-pointer"><input type="checkbox" name="pDjiModel" value="DJI Mini 4 Pro" checked onchange="atualizarContadorDji()" class="accent-amber-500"> DJI Mini 4 Pro</label>
+                  <label class="flex items-center gap-1.5 hover:text-white cursor-pointer"><input type="checkbox" name="pDjiModel" value="DJI Mini 3 Pro" onchange="atualizarContadorDji()" class="accent-amber-500"> DJI Mini 3 Pro</label>
+                  <label class="flex items-center gap-1.5 hover:text-white cursor-pointer"><input type="checkbox" name="pDjiModel" value="DJI Avata 2 (FPV)" onchange="atualizarContadorDji()" class="accent-amber-500"> DJI Avata 2 (FPV)</label>
+                  <label class="flex items-center gap-1.5 hover:text-white cursor-pointer"><input type="checkbox" name="pDjiModel" value="DJI Inspire 2" onchange="atualizarContadorDji()" class="accent-amber-500"> DJI Inspire 2</label>
+                </div>
+              </div>
+            </div>
+            <input type="hidden" id="pDrones" value="DJI Matrice 350 RTK, DJI Mavic 3 Enterprise, DJI Mavic 3 Pro, DJI Mini 4 Pro">
           </div>
 
           <div>
@@ -1035,7 +1273,149 @@ button, input, select, a { touch-action: manipulation; }
         </form>
       </div>
     </div>
-  </main>
+  
+    
+          <button onclick="alert('Etiqueta ANAC enviada para impressão térmica!')" style="width: 100%; margin-top: 14px; padding: 8px; background: #1e293b; color: #fff; border: 1px solid #334155; border-radius: 8px; font-size: 11px; font-weight: 600; cursor: pointer;">
+            🖨️ Imprimir Etiqueta para Chassi do Drone
+          </button>
+        </div>
+
+        <!-- ORÇAMENTO 3 OPÇÕES -->
+        <div style="background: #111c35; border: 1px solid #1e3a5f; border-radius: 14px; padding: 18px;">
+          <b style="font-size: 14px; color: #38bdf8; display: block; margin-bottom: 12px;">Orçamento de Missão em 3 Opções</b>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px;">
+            
+            <div style="background: #090e1a; border: 1px solid #1e293b; border-radius: 10px; padding: 10px;">
+              <span style="font-size: 9px; color: #94a3b8; font-weight: bold; text-transform: uppercase;">Opção 1</span>
+              <div style="font-weight: bold; font-size: 12px; margin: 2px 0;">Fotos Aéreas</div>
+              <div style="font-size: 15px; font-weight: 800; color: #38bdf8; margin: 4px 0;">R$ 450</div>
+              <div style="font-size: 10px; color: #94a3b8;">15 fotos 4K + vídeo bruto 60fps</div>
+            </div>
+
+            <div style="background: rgba(16, 185, 129, 0.1); border: 1.5px solid #10b981; border-radius: 10px; padding: 10px; position: relative;">
+              <span style="font-size: 9px; color: #34d399; font-weight: bold; text-transform: uppercase;">Opção 2 (Recomendada)</span>
+              <div style="font-weight: bold; font-size: 12px; margin: 2px 0;">Topografia &amp; Ortofoto</div>
+              <div style="font-size: 15px; font-weight: 800; color: #34d399; margin: 4px 0;">R$ 1.250</div>
+              <div style="font-size: 10px; color: #e2e8f0;">Nuvem de pontos, curva de nível e ART</div>
+            </div>
+
+            <div style="background: #090e1a; border: 1px solid #1e293b; border-radius: 10px; padding: 10px;">
+              <span style="font-size: 9px; color: #94a3b8; font-weight: bold; text-transform: uppercase;">Opção 3</span>
+              <div style="font-weight: bold; font-size: 12px; margin: 2px 0;">Inspeção Termográfica</div>
+              <div style="font-size: 15px; font-weight: 800; color: #38bdf8; margin: 4px 0;">R$ 2.400</div>
+              <div style="font-size: 10px; color: #94a3b8;">Câmera térmica radiométrica + laudo elétrico</div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+    
+
+    <!-- PADRÃO TAPA DE LUVA: ORÇAMENTO 3 OPÇÕES, QR CODE VITALÍCIO ANAC & RAIO 50KM CANOAS -->
+    <section id="tapa-de-luva-dronehub" style="margin: 40px auto; max-width: 1140px; padding: 26px; background: #0c1427; border: 1.5px solid #1e3a5f; border-radius: 18px; color: #f8fafc; font-family: system-ui, sans-serif; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+      <div style="text-align: center; margin-bottom: 24px;">
+        <span style="display: inline-block; padding: 5px 14px; background: rgba(56, 189, 248, 0.15); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); border-radius: 99px; font-size: 11px; font-weight: 800; text-transform: uppercase;">
+          ★ Padrão Tapa de Luva ANAC / DECEA / SISANT
+        </span>
+        <h2 style="font-size: 24px; margin: 8px 0; color: #fff; font-weight: 800;">Etiqueta QR Code no Drone, Orçamento 3 Opções &amp; Raio 50 km</h2>
+        <p style="font-size: 13px; color: #94a3b8; margin: 0;">Rastreabilidade oficial SISANT/ANAC por aeronave, 14 cidades atendidas a partir de Canoas/RS e proposta transparente.</p>
+      </div>
+
+      <!-- GRID PRINCIPAL: QR CODE NO DRONE + ORÇAMENTO 3 OPÇÕES -->
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; margin-bottom: 20px;">
+        
+        <!-- CARD ETIQUETA QR CODE ANAC -->
+        <div style="background: #111c35; border: 1px solid #1e3a5f; border-radius: 14px; padding: 18px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; border-bottom: 1px solid #1e293b; padding-bottom: 8px;">
+            <b style="font-size: 14px; color: #38bdf8;">Etiqueta QR Code Aeronave #DJI-M300-2026</b>
+            <span style="font-size: 10px; background: rgba(16, 185, 129, 0.2); color: #34d399; padding: 2px 8px; border-radius: 6px; font-weight: bold;">ANAC VÁLIDA</span>
+          </div>
+
+          <div style="display: flex; gap: 16px; align-items: center;">
+            <div style="background: #fff; padding: 8px; border-radius: 10px; flex-shrink: 0;">
+              <svg width="105" height="105" viewBox="0 0 100 100" fill="#0c1427">
+                <path d="M0,0 h30 v30 h-30 z M5,5 v20 h20 v-20 z M10,10 h10 v10 h-10 z M70,0 h30 v30 h-30 z M75,5 v20 h20 v-20 z M80,10 h10 v10 h-10 z M0,70 h30 v30 h-30 z M5,75 v20 h20 v-20 z M10,80 h10 v10 h-10 z M40,10 h10 v10 h-10 z M55,5 h10 v15 h-10 z M40,35 h20 v10 h-20 z M10,45 h15 v10 h-15 z M70,40 h15 v20 h-15 z M35,60 h15 v15 h-15 z M60,65 h15 v10 h-15 z M80,75 h15 v15 h-15 z M45,85 h20 v10 h-20 z"/>
+              </svg>
+            </div>
+            <div style="font-size: 11.5px; color: #cbd5e1; line-height: 1.6;">
+              <div><b>Aeronave:</b> DJI Matrice 300 RTK</div>
+              <div><b>Registro SISANT:</b> PP-849201938</div>
+              <div><b>Seguro RETA:</b> Apólice #9482-A (Ativo)</div>
+              <div><b>Piloto em Comando:</b> André Luís (ANAC / DECEA)</div>
+              <div><b>SARPAS / DECEA:</b> Voo Autorizado em Canoas/POA</div>
+            </div>
+          </div>
+          <button onclick="alert('Etiqueta adesiva ANAC enviada para impressora térmica vinil!')" style="width: 100%; margin-top: 14px; padding: 8px; background: #1e293b; color: #fff; border: 1px solid #334155; border-radius: 8px; font-size: 11.5px; font-weight: 600; cursor: pointer;">
+            🖨️ Imprimir Etiqueta para Chassi do Drone
+          </button>
+        </div>
+
+        <!-- ORÇAMENTO 3 OPÇÕES -->
+        <div style="background: #111c35; border: 1px solid #1e3a5f; border-radius: 14px; padding: 18px;">
+          <b style="font-size: 14px; color: #38bdf8; display: block; margin-bottom: 12px;">Orçamento de Missão em 3 Opções</b>
+          <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;">
+            
+            <div style="background: #090e1a; border: 1px solid #1e293b; border-radius: 10px; padding: 10px;">
+              <span style="font-size: 9px; color: #94a3b8; font-weight: bold; text-transform: uppercase;">Opção 1</span>
+              <div style="font-weight: bold; font-size: 12px; margin: 2px 0;">Fotos Aéreas</div>
+              <div style="font-size: 15px; font-weight: 800; color: #38bdf8; margin: 4px 0;">R$ 450</div>
+              <div style="font-size: 10px; color: #94a3b8;">15 fotos 4K + vídeo bruto 60fps</div>
+            </div>
+
+            <div style="background: rgba(16, 185, 129, 0.1); border: 1.5px solid #10b981; border-radius: 10px; padding: 10px;">
+              <span style="font-size: 9px; color: #34d399; font-weight: bold; text-transform: uppercase;">Opção 2 (Recomendada)</span>
+              <div style="font-weight: bold; font-size: 12px; margin: 2px 0;">Topografia &amp; Ortofoto</div>
+              <div style="font-size: 15px; font-weight: 800; color: #34d399; margin: 4px 0;">R$ 1.250</div>
+              <div style="font-size: 10px; color: #e2e8f0;">Nuvem de pontos + ART CREA</div>
+            </div>
+
+            <div style="background: #090e1a; border: 1px solid #1e293b; border-radius: 10px; padding: 10px;">
+              <span style="font-size: 9px; color: #94a3b8; font-weight: bold; text-transform: uppercase;">Opção 3</span>
+              <div style="font-weight: bold; font-size: 12px; margin: 2px 0;">Inspeção Termográfica</div>
+              <div style="font-size: 15px; font-weight: 800; color: #38bdf8; margin: 4px 0;">R$ 2.400</div>
+              <div style="font-size: 10px; color: #94a3b8;">Câmera térmica radiométrica</div>
+            </div>
+
+          </div>
+          <div style="margin-top: 14px; font-size: 11.5px; color: #34d399; font-weight: bold;">
+            ✓ Proposta formalizada com emissão de ART e relatório técnico assinado.
+          </div>
+        </div>
+
+      </div>
+
+      <!-- SELEÇÃO DAS 14 CIDADES NO RAIO DE 50 KM DE CANOAS/RS -->
+      <div style="background: #111c35; border: 1px solid #1e3a5f; border-radius: 14px; padding: 18px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+          <div>
+            <b style="font-size: 14px; color: #38bdf8;">📍 Cobertura Regional: 14 Cidades no Raio de 50 km de Canoas/RS</b>
+            <div style="font-size: 11.5px; color: #94a3b8; margin-top: 2px;">Deslocamento rápido (&lt; 60 minutos) com base operacional em Canoas</div>
+          </div>
+          <span style="font-size: 11px; background: rgba(56, 189, 248, 0.2); color: #38bdf8; padding: 3px 10px; border-radius: 99px; font-weight: bold;">BASE CANOAS</span>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 8px; font-size: 11.5px;">
+          <div style="background: #090e1a; padding: 6px 10px; border-radius: 6px; border: 1px solid #10b981; color: #34d399; font-weight: bold;">1. Canoas (Base)</div>
+          <div style="background: #090e1a; padding: 6px 10px; border-radius: 6px; border: 1px solid #1e293b;">2. Porto Alegre (12km)</div>
+          <div style="background: #090e1a; padding: 6px 10px; border-radius: 6px; border: 1px solid #1e293b;">3. Nova Santa Rita (15km)</div>
+          <div style="background: #090e1a; padding: 6px 10px; border-radius: 6px; border: 1px solid #1e293b;">4. Esteio (8km)</div>
+          <div style="background: #090e1a; padding: 6px 10px; border-radius: 6px; border: 1px solid #1e293b;">5. Sapucaia do Sul (14km)</div>
+          <div style="background: #090e1a; padding: 6px 10px; border-radius: 6px; border: 1px solid #1e293b;">6. São Leopoldo (22km)</div>
+          <div style="background: #090e1a; padding: 6px 10px; border-radius: 6px; border: 1px solid #1e293b;">7. Novo Hamburgo (30km)</div>
+          <div style="background: #090e1a; padding: 6px 10px; border-radius: 6px; border: 1px solid #1e293b;">8. Gravataí (25km)</div>
+          <div style="background: #090e1a; padding: 6px 10px; border-radius: 6px; border: 1px solid #1e293b;">9. Cachoeirinha (16km)</div>
+          <div style="background: #090e1a; padding: 6px 10px; border-radius: 6px; border: 1px solid #1e293b;">10. Alvorada (20km)</div>
+          <div style="background: #090e1a; padding: 6px 10px; border-radius: 6px; border: 1px solid #1e293b;">11. Viamão (35km)</div>
+          <div style="background: #090e1a; padding: 6px 10px; border-radius: 6px; border: 1px solid #1e293b;">12. Eldorado do Sul (24km)</div>
+          <div style="background: #090e1a; padding: 6px 10px; border-radius: 6px; border: 1px solid #1e293b;">13. Guaíba (32km)</div>
+          <div style="background: #090e1a; padding: 6px 10px; border-radius: 6px; border: 1px solid #1e293b;">14. Portão (38km)</div>
+        </div>
+      </div>
+    </section>
+
+</main>
 
   <!-- ================= BOTTOM NAVIGATION BAR (5 ABAS) ================= -->
   <nav class="bottom-nav">
@@ -1561,7 +1941,7 @@ button, input, select, a { touch-action: manipulation; }
 
       <!-- Botão de Contratação Expressa -->
       <div data-clima-perfil="dronehub" style="margin:14px 0;"></div>
-<a href="https://wa.me/5511998765432?text=Ol%C3%A1!%20Gostaria%20de%20emitir%20o%20Seguro%20RETA%20obrigat%C3%B3rio%20para%20meu%20drone%20pelo%20DroneHub%20Brasil." 
+      <a href="https://wa.me/5511998765432?text=Ol%C3%A1!%20Gostaria%20de%20emitir%20o%20Seguro%20RETA%20obrigat%C3%B3rio%20para%20meu%20drone%20pelo%20DroneHub%20Brasil." 
          target="_blank" 
          class="w-full py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-emerald-500 text-slate-950 font-bold text-xs flex items-center justify-center gap-1.5 shadow-lg shadow-cyan-500/20 active:scale-95 transition">
         <span>Emitir Apólice Digital via WhatsApp</span>
@@ -3016,22 +3396,168 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('offline', checkOnlineStatus);
   checkOnlineStatus();
 });
+
+  // =========================================================================
+  // MÓDULO PEDIDOS DO JC (DOC 89): CIDADES VIZINHAS (~50 KM) & CATÁLOGO DJI
+  // =========================================================================
+  const MAPA_VIZINHAS_50KM = {
+    "canoas": [
+      { nome: "Porto Alegre", km: 15 },
+      { nome: "Esteio", km: 8 },
+      { nome: "Sapucaia do Sul", km: 14 },
+      { nome: "São Leopoldo", km: 22 },
+      { nome: "Novo Hamburgo", km: 30 },
+      { nome: "Gravataí", km: 20 },
+      { nome: "Cachoeirinha", km: 12 },
+      { nome: "Viamão", km: 38 },
+      { nome: "Alvorada", km: 18 },
+      { nome: "Nova Santa Rita", km: 15 },
+      { nome: "Eldorado do Sul", km: 25 },
+      { nome: "Guaíba", km: 42 },
+      { nome: "Campo Bom", km: 38 },
+      { nome: "Portão", km: 35 }
+    ],
+    "porto alegre": [
+      { nome: "Canoas", km: 15 },
+      { nome: "Cachoeirinha", km: 16 },
+      { nome: "Alvorada", km: 18 },
+      { nome: "Viamão", km: 24 },
+      { nome: "Guaíba", km: 28 },
+      { nome: "Eldorado do Sul", km: 16 },
+      { nome: "Esteio", km: 22 },
+      { nome: "Gravataí", km: 26 },
+      { nome: "Sapucaia do Sul", km: 28 },
+      { nome: "São Leopoldo", km: 35 }
+    ],
+    "caxias do sul": [
+      { nome: "Farroupilha", km: 18 },
+      { nome: "Flores da Cunha", km: 20 },
+      { nome: "Bento Gonçalves", km: 42 },
+      { nome: "São Marcos", km: 32 },
+      { nome: "Carlos Barbosa", km: 48 },
+      { nome: "Garibaldi", km: 40 }
+    ],
+    "campinas": [
+      { nome: "Valinhos", km: 10 },
+      { nome: "Vinhedo", km: 18 },
+      { nome: "Paulínia", km: 20 },
+      { nome: "Sumaré", km: 25 },
+      { nome: "Hortolândia", km: 20 },
+      { nome: "Indaiatuba", km: 28 },
+      { nome: "Jaguariúna", km: 32 },
+      { nome: "Americana", km: 38 }
+    ],
+    "sao paulo": [
+      { nome: "Guarulhos", km: 15 },
+      { nome: "Osasco", km: 18 },
+      { nome: "Santo André", km: 18 },
+      { nome: "São Bernardo do Campo", km: 22 },
+      { nome: "São Caetano do Sul", km: 14 },
+      { nome: "Diadema", km: 16 },
+      { nome: "Barueri", km: 28 },
+      { nome: "Taboão da Serra", km: 18 }
+    ]
+  };
+
+  function atualizarCidadesVizinhas(cidadeNome) {
+    const limpo = (cidadeNome || "").toLowerCase().trim();
+    const container = document.getElementById("listaCidadesVizinhas");
+    if (!container) return;
+
+    let vizinhas = MAPA_VIZINHAS_50KM[limpo];
+    if (!vizinhas) {
+      // Procura por substring
+      const key = Object.keys(MAPA_VIZINHAS_50KM).find(k => limpo.includes(k) || k.includes(limpo));
+      if (key) vizinhas = MAPA_VIZINHAS_50KM[key];
+    }
+
+    if (!vizinhas) {
+      vizinhas = [
+        { nome: "Região Metropolitana (Raio 15 km)", km: 15 },
+        { nome: "Polo Regional (Raio 30 km)", km: 30 },
+        { nome: "Cidades Limítrofes (Raio 45 km)", km: 45 },
+        { nome: "Entorno Operacional (Raio 50 km)", km: 50 }
+      ];
+    }
+
+    container.innerHTML = vizinhas.map(v => `
+      <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-cyan-950/60 border border-cyan-500/30 text-cyan-200 text-[10px]">
+        <span>${v.nome}</span>
+        <strong class="text-cyan-400 font-mono text-[9px]">${v.km} km</strong>
+      </span>
+    `).join("");
+  }
+
+  function atualizarContadorDji() {
+    const selecionados = Array.from(document.querySelectorAll('input[name="pDjiModel"]:checked')).map(i => i.value);
+    const contador = document.getElementById("contadorDji");
+    const hiddenInput = document.getElementById("pDrones");
+    if (contador) contador.textContent = `${selecionados.length} selecionado(s)`;
+    if (hiddenInput) hiddenInput.value = selecionados.join(", ");
+  }
+
+  // Inicializa ao carregar a página
+  window.addEventListener("DOMContentLoaded", () => {
+    atualizarCidadesVizinhas("Canoas");
+    atualizarContadorDji();
+  });
+
 </script>
 
-<!-- AL_MARCA_REGISTRADA_R78 -->
-<div style="max-width:920px;margin:24px auto 16px;padding:14px 18px;border-radius:14px;border:1px solid #38bdf8;background:linear-gradient(135deg,#09111f,#0f172a);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;box-shadow:0 6px 20px rgba(6,182,212,0.18);">
-  <div style="display:flex;align-items:center;gap:12px;">
-    <img src="logo_AL_transparente.png" alt="AL Oficial" style="height:40px;width:auto;display:block;">
-    <div style="color:#f8fafc;font-family:system-ui,sans-serif;">
-      <div style="font-weight:800;font-size:14px;letter-spacing:0.02em;">Marca Registrada • Patrocinado e Desenvolvido por AL</div>
-      <div style="font-size:12px;color:#94a3b8;">Ecossistema Oficial AL Soluções · Canoas/RS</div>
+  <!-- ======================================================= -->
+  <!-- MODAL DE LOGIN B2B (E-mail e Senha) — DroneHub Brasil   -->
+  <!-- ======================================================= -->
+  <div id="modalLoginDrone" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-md p-4">
+    <div class="w-full max-w-md rounded-2xl bg-slate-950 border-2 border-cyan-500/50 p-6 space-y-5 shadow-2xl relative">
+      <button onclick="closeLoginModalDrone()" class="absolute right-4 top-4 w-7 h-7 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center text-xs font-bold">
+        ✕
+      </button>
+
+      <div class="space-y-1">
+        <div class="inline-flex items-center gap-1.5 text-[10px] font-mono text-cyan-400 font-bold uppercase">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+          Portal Corporativo B2B
+        </div>
+        <h3 class="text-xl font-extrabold text-white">Login do Cliente B2B</h3>
+        <p class="text-xs text-slate-400">Acesse seus ortomosaicos, laudos periciais e autorizações DECEA SARPAS.</p>
+      </div>
+
+      <div id="loginFeedbackDrone" class="hidden p-3 rounded-xl text-xs font-semibold"></div>
+
+      <form id="formLoginDrone" onsubmit="realizarLoginDrone(event)" class="space-y-3.5">
+        <div>
+          <label class="block text-xs font-bold text-slate-300 mb-1">E-mail Corporativo</label>
+          <input type="email" id="loginEmailDrone" required placeholder="diretoria@empresa.com.br" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-xs focus:outline-none focus:border-cyan-400" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-300 mb-1">Senha de Acesso</label>
+          <input type="password" id="loginSenhaDrone" required placeholder="••••••••••••" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-xs focus:outline-none focus:border-cyan-400" />
+        </div>
+
+        <div class="flex items-center justify-between text-xs">
+          <label class="flex items-center gap-2 text-slate-400 cursor-pointer">
+            <input type="checkbox" id="chkLembrarDrone" class="rounded bg-slate-900 border-slate-700 text-cyan-500" />
+            <span class="text-[11px]">Lembrar sessão B2B</span>
+          </label>
+          <a href="https://wa.me/5551981668484?text=Ol%C3%A1!%20Esqueci%20minha%20senha%20do%20Portal%20B2B%20DroneHub." target="_blank" class="text-cyan-400 hover:underline text-[11px]">
+            Recuperar senha
+          </a>
+        </div>
+
+        <button type="submit" id="btnSubmitLoginDrone" class="w-full py-3 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-extrabold text-xs flex items-center justify-center gap-2 shadow-lg shadow-cyan-500/25 transition">
+          <span>Entrar no Portal B2B</span>
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+        </button>
+      </form>
+
+      <div class="p-2.5 rounded-xl bg-slate-900/80 border border-slate-800 text-[10px] text-slate-400 flex items-center gap-2">
+        <span>🔒</span>
+        <span>Acesso restrito a clientes corporativos. Dados criptografados no servidor.</span>
+      </div>
     </div>
   </div>
-  <img src="banner_patrocinado_AL.jpg" alt="Patrocinado por AL" style="height:48px;width:auto;border-radius:8px;border:1px solid rgba(56,189,248,0.4);">
-</div>
 
-<script src="../../assets/al_clima_shared.js" defer></script>
-<script src="../../al_clone_shield.js" defer></script>
-<script src="../../assets/al_assistente_vendas.js" defer></script>
+  <script src="../../assets/al_clima_shared.js" defer></script>
 </body>
 </html>

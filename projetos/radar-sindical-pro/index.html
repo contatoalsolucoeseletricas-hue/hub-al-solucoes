@@ -23,7 +23,7 @@
     <a href="#matriz-risco"><i data-lucide="alert-triangle"></i> <span class="nav-extenso">Matriz de Risco CCT</span></a>
     <a href="#assinatura-sindical"><i data-lucide="pen-tool"></i> <span class="nav-extenso">Assinatura Digital</span></a>
     <a href="#adicionais"><i data-lucide="shield-alert"></i> <span class="nav-extenso">Adicionais</span></a>
-    <button onclick="abrirModalLoginEnv()" class="btn-claro" style="border: 1px solid #10b981; color: #10b981; font-weight: 700;"><i data-lucide="lock"></i> Entrar (.env)</button>
+    <button onclick="abrirModalLoginEnv()" class="btn-claro" style="border: 1px solid #10b981; color: #10b981; font-weight: 700; display: inline-flex; align-items: center; gap: 6px;"><i data-lucide="lock"></i> Entrar</button>
   </nav>
 </header>
 
@@ -189,18 +189,18 @@
   </div>
 </section>
 
-<!-- MODAL LOGIN .ENV -->
+<!-- MODAL LOGIN ADMINISTRATIVO -->
 <div id="modalLoginEnv" class="modal oculto" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.8); z-index: 9999; align-items: center; justify-content: center;">
   <div style="background: #fff; border-radius: 12px; padding: 24px; width: 90%; max-width: 380px; box-shadow: 0 10px 25px rgba(0,0,0,0.4);">
     <h3 style="margin-top: 0; font-size: 18px; color: #0f172a; display: flex; align-items: center; gap: 8px;">
-      <i data-lucide="lock"></i> Login Administrativo (.env)
+      <i data-lucide="lock"></i> Login Administrativo
     </h3>
     <p style="font-size: 12px; color: #64748b; margin-bottom: 16px;">Radar Sindical Pro — Acesso Gerencial à Base MTE</p>
     
     <label style="font-size: 11px; font-weight: 600; color: #475569; display: block; margin-bottom: 4px;">E-mail Corporativo:</label>
     <input type="text" id="logUserEnv" value="admin@radarsindical.com.br" style="width: 100%; box-sizing: border-box; padding: 8px; border: 1px solid #cbd5e1; border-radius: 6px; margin-bottom: 12px; font-size: 13px;">
     
-    <label style="font-size: 11px; font-weight: 600; color: #475569; display: block; margin-bottom: 4px;">Senha de Acesso (.env):</label>
+    <label style="font-size: 11px; font-weight: 600; color: #475569; display: block; margin-bottom: 4px;">Senha de Acesso:</label>
     <input type="password" id="logPassEnv" value="••••••••" style="width: 100%; box-sizing: border-box; padding: 8px; border: 1px solid #cbd5e1; border-radius: 6px; margin-bottom: 18px; font-size: 13px;">
 
     <div style="display: flex; gap: 8px; justify-content: flex-end;">
@@ -218,7 +218,7 @@
     document.getElementById('modalLoginEnv').style.display = 'none';
   }
   function efetuarLoginEnv() {
-    alert('✅ Login autenticado via variáveis do .env! Painel Radar Sindical Pro liberado.');
+    alert('✅ Login autenticado! Painel Radar Sindical Pro liberado.');
     fecharModalLoginEnv();
   }
   function ativarAlertaWhats() {
