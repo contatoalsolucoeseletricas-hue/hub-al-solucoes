@@ -260,9 +260,11 @@
     function renderizarVagasML(dados) {
       const container = document.getElementById('vagas-container');
       container.innerHTML = '';
+      if (!dados || typeof dados !== 'object' || Array.isArray(dados)) dados = {};
 
       Object.keys(dados).forEach(cidadeKey => {
         const item = dados[cidadeKey];
+        if (!item || typeof item !== 'object') return;
         if (item.status === 'SEM_VAGA_ABERTA_HOJE') {
           container.innerHTML += `
             <div class="al-vaga-card al-empty-card">

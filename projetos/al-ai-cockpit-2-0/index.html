@@ -221,7 +221,7 @@
         </div>
         <div class="kpi-card">
           <div class="kpi-value" id="kpi-active-providers">-</div>
-          <div class="kpi-label">Ativos no .env</div>
+          <div class="kpi-label">Provedores Ativos</div>
         </div>
         <div class="kpi-card">
           <div class="kpi-value" id="kpi-active-models">-</div>
@@ -498,7 +498,7 @@ function copyToClipboard(text) {
 
 async function fetchJSON(path) {
   if (location.hostname.includes('github.io') || (location.hostname === '127.0.0.1' && location.port !== '8787' && location.port !== '8790')) {
-    return { providers: [], sectors: {}, usage: {}, kpis: {}, config: { annotations: {} }, items: [], ok: true };
+    return { providers: [], sectors: {}, setores: {}, usage: {}, kpis: {}, config: { annotations: {} }, items: [], setores_ativados: [], respostas: {}, ok: true };
   }
   const r = await fetch(API_BASE + path);
   if (!r.ok) throw new Error(`HTTP ${r.status}`);
@@ -1094,7 +1094,7 @@ async function runPlayground(e) {
 async function atualizarStatusSetores() {
   try {
     const j = await fetchJSON('/sectors/status');
-    for (const [setor, status] of Object.entries(j.setores)) {
+    for (const [setor, status] of Object.entries(j.setores || j.sectors || {})) {
       const el = document.getElementById('status-' + setor);
       if (el) {
         el.textContent = (status === 'Ativo' ? '🟢' : '💤') + ' ' + status;

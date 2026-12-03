@@ -29,6 +29,10 @@
 
     .container { display: grid; grid-template-columns: 390px 1fr; gap: 16px; padding: 16px; flex: 1; max-width: 1440px; width: 100%; margin: 0 auto; }
     @media (max-width: 920px) { .container { grid-template-columns: 1fr; padding: 12px; } }
+/* R148: o .hourly-strip (flex com scroll horizontal) inflava a coluna do grid para 1732px
+   no celular, porque itens de grid tem min-width:auto. min-width:0 deixa a faixa rolar
+   dentro de 390px em vez de esticar a pagina. */
+.container > * { min-width: 0; }
 
     .panel { background: var(--panel-bg); border: 1px solid var(--panel-border); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 12px; }
     .search-box { display: flex; gap: 8px; position: relative; }
@@ -509,7 +513,18 @@ async function executeSearch() {
   }
 }
 
-window.onload = initMap;
+window.onload = function () {
+  initMap();
+  // R148: a pagina abria presa em "Consultando Open-Meteo..." pois loadLocation()
+  // so era chamada por executeSearch(). Carrega Canoas/RS (base da frota) por padrao.
+  loadLocation(-29.9178, -51.1792, 'Canoas', 'RS').catch(function (e) {
+    var ab = document.getElementById('alert-box');
+    if (ab) {
+      ab.className = 'alert-banner alert-INDISP';
+      ab.innerText = '⚠️ Feed indisponível — falha ao montar o painel: ' + (e && e.message ? e.message : e);
+    }
+  });
+};
 </script>
 </body>
 </html>

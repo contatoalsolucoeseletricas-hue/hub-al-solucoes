@@ -1,1 +1,23 @@
-[]
+{
+  "nova_santa_rita": {
+    "status": "SEM_VAGA_ABERTA_HOJE",
+    "cidade": "Nova Santa Rita (CD)",
+    "url_busca_oficial": "https://mercadolivre.gupy.io/",
+    "fonte": "Portal Oficial Mercado Livre",
+    "data_captura": "2026-12-02"
+  },
+  "sapucaia_do_sul": {
+    "status": "SEM_VAGA_ABERTA_HOJE",
+    "cidade": "Sapucaia do Sul",
+    "url_busca_oficial": "https://mercadolivre.gupy.io/",
+    "fonte": "Portal Oficial Mercado Livre",
+    "data_captura": "2026-12-02"
+  },
+  "porto_alegre": {
+    "status": "SEM_VAGA_ABERTA_HOJE",
+    "cidade": "Porto Alegre",
+    "url_busca_oficial": "https://mercadolivre.gupy.io/",
+    "fonte": "Portal Oficial Mercado Livre",
+    "data_captura": "2026-12-02"
+  }
+}
