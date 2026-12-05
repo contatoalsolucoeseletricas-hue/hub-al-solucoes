@@ -1,13 +1,13 @@
 {
-  "atualizado_em": "2026-12-04 16:51:17 BRT",
+  "atualizado_em": "2026-12-04 23:21:23 BRT",
   "cidade": "Canoas/RS",
   "fonte": "Open-Meteo + INMET RSS",
-  "temp_c": 25.6,
-  "vento_10m_kmh": 10.5,
-  "rajada_10m_kmh": 23.0,
+  "temp_c": 17.0,
+  "vento_10m_kmh": 9.9,
+  "rajada_10m_kmh": 22.7,
   "vento_120m_kmh": 17.3,
   "precipitacao_mm": 0.0,
-  "wmo_code": 1,
+  "wmo_code": 0,
   "inmet_severidade": "SEM_ALERTA",
   "inmet_titulo": "Sem alertas ativos para Canoas/RS no feed INMET.",
   "enso": "Neutro (NOAA)"
